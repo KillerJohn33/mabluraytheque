@@ -30,11 +30,30 @@
  if(a3) root.classList.add('a3');
  let light=false; try{ light=localStorage.getItem('app_theme')==='theme-light'; }catch(_){}
  root.style.backgroundColor=light?'#f3f6f8':'#050505';
- setTimeout(()=>{ root.classList.remove('booting'); root.style.backgroundColor=''; },3000);
+ // Écran de chargement : posé hors du <body> (masqué pendant le démarrage), retiré par brReveal.
+ const sp=document.createElement('div'); sp.id='brSplash'; sp.setAttribute('aria-hidden','true');
+ sp.innerHTML='<div class="brs-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div><p class="brs-name">Blu-raythèque</p><div class="brs-bar"><i></i></div>';
+ if(light) sp.classList.add('is-light');
+ root.appendChild(sp);
+ window.__brSplashFallback=setTimeout(()=>{ try{ window.brRevealed=false; window.brReveal(true); }catch(_){ root.classList.remove('booting'); root.style.backgroundColor=''; sp.remove(); } },7000);
 })();
 </script>
 <style>
 html.booting body { visibility: hidden; }
+#brSplash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #050505; color: #f5f7fa; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; transition: opacity .28s ease; }
+#brSplash.is-light { background: #f3f6f8; color: #0f172a; }
+#brSplash .brs-logo { width: 68px; height: 68px; border-radius: 20px; display: grid; place-items: center; color: rgb(34,211,238); background: rgba(34,211,238,.1); box-shadow: inset 0 0 0 1px rgba(34,211,238,.22); animation: brsPulse 1.6s ease-in-out infinite; }
+#brSplash.is-light .brs-logo { color: rgb(8,145,178); background: rgba(8,145,178,.1); box-shadow: inset 0 0 0 1px rgba(8,145,178,.22); }
+#brSplash .brs-logo svg { width: 34px; height: 34px; animation: brsSpin 2.4s linear infinite; }
+#brSplash .brs-name { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+#brSplash .brs-bar { width: 120px; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(127,127,127,.2); }
+#brSplash .brs-bar i { display: block; width: 40%; height: 100%; border-radius: 3px; background: rgb(34,211,238); animation: brsSlide 1.1s cubic-bezier(.45,0,.55,1) infinite; }
+#brSplash.is-light .brs-bar i { background: rgb(8,145,178); }
+#brSplash.is-out { opacity: 0; pointer-events: none; }
+@keyframes brsSpin { to { transform: rotate(360deg); } }
+@keyframes brsPulse { 50% { transform: scale(.94); } }
+@keyframes brsSlide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { #brSplash *, #brSplash .brs-bar i { animation: none !important; } }
 html.no-enter body *, html.no-enter body *::before, html.no-enter body *::after { animation: none !important; transition: none !important; }
 html.quiet-render body > main *, html.quiet-render body > main *::before, html.quiet-render body > main *::after { animation: none !important; }
 </style>
@@ -8531,11 +8550,30 @@ let db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // ——— Ouverture de l'application : affichage direct, sans animation d'entrée ———
 // La page est révélée dès que les données en cache sont dessinées ; les animations
 // reprennent une fois la première synchronisation terminée (et rien ne « se recharge » à l'écran).
-function brReveal() {
+// Affichage d'un coup : on attend que les affiches visibles soient décodées (1,5 s max),
+// puis la page apparaît entière et l'écran de chargement s'efface.
+var brRevealed = false;
+async function brReveal(force = false) {
+ if (brRevealed) return; brRevealed = true;
  const root = document.documentElement;
+ if (!force) {
+  try {
+   const vh = window.innerHeight;
+   const imgs = [...document.querySelectorAll('body img')].filter(img => {
+    if (!img.src || img.closest('.hidden')) return false;
+    const r = img.getBoundingClientRect(); return r.width > 0 && r.top < vh && r.bottom > 0;
+   }).slice(0, 18);
+   imgs.forEach(img => { img.loading = 'eager'; });
+   await Promise.race([Promise.allSettled(imgs.map(img => img.decode())), new Promise(r => setTimeout(r, 1500))]);
+  } catch (_) {}
+ }
+ clearTimeout(window.__brSplashFallback);
  root.classList.remove('booting');
  root.style.backgroundColor = '';
+ const sp = document.getElementById('brSplash');
+ if (sp) requestAnimationFrame(() => { sp.classList.add('is-out'); setTimeout(() => sp.remove(), 320); });
 }
+window.brReveal = brReveal;
 function brEnableMotion() {
  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('no-enter')));
 }
@@ -8910,7 +8948,8 @@ searchInput.addEventListener('keypress', (e) => {
 if (e.key === 'Enter') triggerNewSearch();
 });
 
-if (loadCollectionFromCache()) {
+const brHadCache = loadCollectionFromCache();
+if (brHadCache) {
  applyHomeLayout();
  renderCollection();
  renderWishlist();
@@ -8921,8 +8960,10 @@ if (loadCollectionFromCache()) {
  updateSettingsCounters();
  hasCompletedInitialSync = true; // la synchronisation ne redessine plus que si quelque chose a changé
 }
-brReveal();
+// Avec une copie locale : affichage dès qu'elle est posée. Sans (première ouverture) : après la synchronisation.
+if (brHadCache) brReveal();
 await syncAllData(true);
+brReveal();
 plexResumePendingLogin();
 brEnableMotion();
 setTimeout(() => loadReleases(false, { silent: true }), 2500);
