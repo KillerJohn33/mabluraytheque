@@ -7698,6 +7698,12 @@ html.desk-v2 #deskHome .nh-scn-head h1 { font-size: 34px; } html.desk-v2 #deskHo
 /* Wishlist harmonisée avec le reste de l'app */
 #wishlistTotalCount.wish-count { color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); }
 #tabWishlist :is(.wishlist-filter-toggle, .wishlist-calendar-toggle) { color: var(--v2-text) !important; }
+/* Accueil : moins d'espace autour des onglets Accueil / À voir / Références */
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome { row-gap: 0 !important; gap: 0 !important; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-scn { margin-bottom: 0; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tabs { margin: 18px 0 0; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tabs + * { margin-top: 16px !important; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tabs + .nh-sec .nh-sechead { margin-top: 0 !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
