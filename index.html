@@ -7695,6 +7695,9 @@ html:is(.ui-v2,#vb1):is(.ui-v2,#vb2):is(.ui-v2,#vb3):is(.ui-v2,#vb4):is(.ui-v2,#
 html:is(.desk-v2, .is-ipad) #deskHome .nh-strip { height: 210px; margin: 0; border-radius: 18px; overflow: hidden; }
 html:is(.desk-v2, .is-ipad) #deskHome .nh-scn-head { margin-top: -40px; padding-left: 18px; } html:is(.desk-v2, .is-ipad) #deskHome .nh-kp { padding-left: 18px; }
 html.desk-v2 #deskHome .nh-scn-head h1 { font-size: 34px; } html.desk-v2 #deskHome .nh-kp b { font-size: 26px; } html.desk-v2 #deskHome .nh-kp small { font-size: 13px; } html.desk-v2 #deskHome .nh-kp { gap: 32px; }
+/* Wishlist harmonisée avec le reste de l'app */
+#wishlistTotalCount.wish-count { color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); }
+#tabWishlist :is(.wishlist-filter-toggle, .wishlist-calendar-toggle) { color: var(--v2-text) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -8155,15 +8158,15 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 </div>
 <div id="releasesList" class="space-y-4"></div>
 </div>
-<div class="glass-card p-3 rounded-2xl border border-pink-500/30 flex items-center justify-between">
+<div class="glass-card p-3 rounded-2xl flex items-center justify-between">
 <div class="flex items-center gap-2.5">
 <span class="icon-chip chip-sm" data-icon="sparkles"></span>
 <div>
-<h2 class="text-xs font-bold text-pink-300">Ma Liste de Souhaits</h2>
+<h2 class="text-xs font-bold text-white">Ma Liste de Souhaits</h2>
 <p class="text-[10px] text-gray-400">Les films que vous prévoyez d'acheter.</p>
 </div>
 </div>
-<span id="wishlistTotalCount" class="bg-pink-500/20 text-pink-300 font-black text-xs px-2.5 py-1 rounded-xl border border-pink-500/30">0 film</span>
+<span id="wishlistTotalCount" class="wish-count font-black text-xs px-2.5 py-1 rounded-xl">0 film</span>
 </div>
 
 <div id="wishlistFilterRow" class="flex items-center gap-2">
@@ -10435,7 +10438,7 @@ function mdv2Html(movie) {
  return `<section class="mdv2" aria-label="Fiche du film">
  <div class="mdv2-bg" style="background-image:url('${safeImageUrl(bg)}')"></div>
  <header class="mdv2-hero">
-  <div class="mdv2-acts"><button type="button" class="mdv2-act ${movie.seen ? 'is-seen' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-4 h-4')}<span class="mdv2-lbl">${movie.seen ? 'Vu' : 'Non vu'}</span></button><button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
+  <div class="mdv2-acts">${movie.isWishlist ? `<button type="button" class="mdv2-act ${movie.preordered ? 'is-seen' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="Précommande">${ic('package', 'w-4 h-4')}<span class="mdv2-lbl">${movie.preordered ? 'Précommandé' : 'Précommander'}</span></button><button type="button" class="mdv2-act" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-4 h-4')}<span class="mdv2-lbl">Acheté</span></button>` : `<button type="button" class="mdv2-act ${movie.seen ? 'is-seen' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-4 h-4')}<span class="mdv2-lbl">${movie.seen ? 'Vu' : 'Non vu'}</span></button>`}<button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
   <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
   ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g">★ Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
   ${movie.poster ? `<img class="mdv2-poster" src="${safeImageUrl(movie.poster)}" alt="" onerror="this.remove()">` : ''}
@@ -13436,10 +13439,11 @@ ${wishlistPersonalRatingBadge(m)}
 `;
 } else {
 card.className = "pcard is-wish";
-card.innerHTML = posterCardHTML({ poster: m.poster, title: m.title, top: '<i class="pc-fmt is-wish">Wishlist</i>', chips: [
+const ofw = ownedFormatsFor(m.tmdb_id || m.tmdbId, isSeries(m));
+card.innerHTML = posterCardHTML({ poster: m.poster, title: m.title, top: pcFormatTag(m) || '<i class="pc-fmt is-wish">Wishlist</i>', chips: [ ofw.length ? pcChip('Déjà en ' + ofw.map(x => String(x).replace(' UHD', '').replace(' 1080p', '')).join(' + ')) : '',
  totals.totalPurchase > 0 ? pcChip(`${totals.totalPurchase.toFixed(2).replace('.', ',')} €`, 'is-price') : '', m.preordered ? pcChip('Précommandé', 'is-pre') : (() => { const d = typeof effectiveReleaseDate === 'function' ? effectiveReleaseDate(m) : ''; return d ? pcChip(new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })) : ''; })(), pcRating(m) ] });
 }
-{ const of = ownedFormatsFor(m.tmdb_id || m.tmdbId, isSeries(m)); if (of.length) { const f = document.createElement('span'); f.className = 'upgrade-flag'; f.textContent = 'Déjà en ' + ownedFormatsLabel(of); f.title = 'Vous possédez déjà ce film : cette entrée est une mise à niveau'; card.appendChild(f); } }
+{ const of = card.classList.contains('pcard') ? [] : ownedFormatsFor(m.tmdb_id || m.tmdbId, isSeries(m)); if (of.length) { const f = document.createElement('span'); f.className = 'upgrade-flag'; f.textContent = 'Déjà en ' + ownedFormatsLabel(of); f.title = 'Vous possédez déjà ce film : cette entrée est une mise à niveau'; card.appendChild(f); } }
 fragment.appendChild(card);
 });
 grid.appendChild(fragment);
@@ -14177,7 +14181,7 @@ if (openingDifferentMovie) {
  const hasEditionCover = movie.editions.some(edition => hasDisplayedThumbnail(edition.image));
  const touchTablet = window.matchMedia('(min-width: 768px) and (max-width: 1366px) and (any-pointer: coarse)').matches;
  const incompleteOnTablet = touchTablet && getIncompleteReasons(movie).length > 0;
- movieDetailEditMode = movie.isWishlist ? (!hasEditionCover || incompleteOnTablet) : false; // fiche v2 : toujours en consultation
+ movieDetailEditMode = false; // fiche v2 : toujours en consultation
 }
 movieDetailEditMovieId = String(movie.id);
 content.dataset.movieId = String(movie.id);
@@ -14334,8 +14338,8 @@ const ratingHtml = imdbRating !== null ? `<div class="movie-imdb-rating flex ite
 const seenHtml = `<button onclick="toggleMovieSeen(${movieIdArg})" class="movie-seen-toggle app-action ${movie.seen ? 'app-action-green' : 'app-action-slate'} px-2.5 py-1.5 text-[10px]">${movie.seen ? ic('check','w-3.5 h-3.5') + ' Vu' : ic('eye','w-3.5 h-3.5') + ' Non vu'}</button>`;
 
 content.innerHTML = `
-<div class="movie-detail-shell ${detailEditing ? 'movie-detail-editing' : 'movie-detail-view'} ${movie.isWishlist ? '' : 'has-v2'} space-y-4">
-${movie.isWishlist ? '' : mdv2Html(movie)}
+<div class="movie-detail-shell ${detailEditing ? 'movie-detail-editing' : 'movie-detail-view'} has-v2 space-y-4">
+${mdv2Html(movie)}
 <!-- HERO -->
 <div class="movie-detail-hero relative overflow-hidden rounded-3xl border border-white/10 bg-black/30">
 <div id="movieDetailHero" class="absolute inset-0 opacity-30 pointer-events-none" style="background-image:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.35)),url('${safeImageUrl(movie.poster)}');background-size:cover;background-position:center;filter:blur(18px);transform:scale(1.08)"></div>
@@ -14820,6 +14824,16 @@ if (more) more.innerHTML = [
  rank('sv-r-people', 'Réalisateurs', directorsMap, 5),
  rank('sv-r-people', 'Acteurs', actorsMap, 5)
 ].join('');
+svReorder();
+}
+// Ordre des stats : Formats › Boîtiers › … › petites tuiles › Genres › classements › Ajouts sur 12 mois (tout en bas)
+function svReorder() {
+ const vis = document.getElementById('statsVisual'), more = document.getElementById('statsMore'); if (!vis || !more) return;
+ const fm = vis.querySelector('.sv-formats'), cases = more.querySelector('.sv-r-cases') || vis.querySelector('.sv-r-cases');
+ if (fm && cases) fm.after(cases);
+ const genres = vis.querySelector('.sv-genres') || more.querySelector('.sv-genres'), firstRank = more.querySelector('.sv-rank');
+ if (genres) firstRank ? more.insertBefore(genres, firstRank) : more.appendChild(genres);
+ const months = vis.querySelector('.sv-months') || more.querySelector('.sv-months'); if (months) more.appendChild(months);
 }
 
 function renderStatListAndChart(labelKey, dataMap, listElemId, chartContainerId, canvasId, limit = null) {
