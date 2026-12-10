@@ -7750,6 +7750,13 @@ html:is(.ui-v2,#pc1):is(.ui-v2,#pc2):is(.ui-v2,#pc3):is(.ui-v2,#pc4):is(.ui-v2,#
 .sv-cases .svc-cols small { font-size: 10.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); margin-top: -4px; }
 @keyframes svcUp { from { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) { .sv-cases .svc-cols i { animation: none; } }
+/* Fermeture de la fiche (téléphone / iPad) : glisse vers le bas en rétrécissant, fond qui s'estompe */
+html:not(.desk-v2) #detailModal.detail-modal-closing { animation: dmBackOut .34s ease both !important; }
+html:not(.desk-v2) #detailModal.detail-modal-closing > div { animation: dmSheetOut .34s cubic-bezier(.32,.72,0,1) both !important; }
+html:not(.desk-v2) #detailModal.detail-modal-closing[data-swiped] > div { animation: none !important; }
+@keyframes dmSheetOut { to { transform: translateY(55%) scale(.92); opacity: 0; border-radius: 36px; } }
+@keyframes dmBackOut { to { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) { html:not(.desk-v2) #detailModal.detail-modal-closing, html:not(.desk-v2) #detailModal.detail-modal-closing > div { animation: none !important; } }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -14506,7 +14513,9 @@ function closeModal() {
  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
  else {
   modal.classList.add('detail-modal-closing');
-  setTimeout(finish, 150);
+  const desk = document.documentElement.classList.contains('desk-v2');
+  if (!desk && typeof appHaptic === 'function') try { appHaptic('light'); } catch (_) {}
+  setTimeout(() => { finish(); delete modal.dataset.swiped; const p = modal.firstElementChild; if (p) { p.style.transition = p.style.transform = p.style.opacity = p.style.borderRadius = ''; } modal.style.backgroundColor = modal.style.transition = ''; }, desk ? 150 : 340);
  }
 }
 
@@ -16779,19 +16788,27 @@ async function backfillCollectionInfo() {
    else mode = mode === 'v-only' ? 'off' : 'side';
    if (mode !== 'off') { panel.style.transition = 'none'; }
   }
-  if (mode === 'down') { e.preventDefault(); const d = Math.max(0, dy); panel.style.transform = `translateY(${d}px) scale(${1 - Math.min(d, 400) / 4000})`; modal.style.backgroundColor = `rgba(0,0,0,${.6 * (1 - Math.min(d / 500, 1))})`; }
+  if (mode === 'down') { e.preventDefault(); const d = dy > 0 ? dy : -Math.sqrt(-dy) * 2; panel.style.transform = `translateY(${d}px) scale(${1 - Math.min(Math.max(d, 0), 400) / 3000})`; panel.style.borderRadius = `${Math.min(36, 24 + Math.max(d, 0) / 20)}px`; modal.style.backgroundColor = `rgba(0,0,0,${.6 * (1 - Math.min(d / 500, 1))})`; }
   else if (mode === 'side') { e.preventDefault(); panel.style.transform = `translateX(${dx}px) rotate(${dx / 60}deg)`; modal.style.backgroundColor = `rgba(0,0,0,${.6 * (1 - Math.min(Math.abs(dx) / 500, 1))})`; }
  }, { passive: false });
  const end = () => {
   if (mode !== 'down' && mode !== 'side') { mode = ''; return; }
   const dist = mode === 'down' ? dy : Math.abs(dx), v = dist / Math.max(1, Date.now() - t0);
   const close = dist > 110 || v > .6;
-  panel.style.transition = 'transform .28s cubic-bezier(.32,.72,0,1), opacity .28s ease';
   if (close) {
-   panel.style.transform = mode === 'down' ? `translateY(${window.innerHeight}px)` : `translateX(${Math.sign(dx) * window.innerWidth}px) rotate(${Math.sign(dx) * 8}deg)`;
+   const dur = Math.round(Math.max(180, Math.min(340, 320 - v * 120)));
+   panel.style.transition = `transform ${dur}ms cubic-bezier(.2,.8,.2,1), opacity ${dur}ms ease`;
+   panel.style.transform = mode === 'down' ? `translateY(${window.innerHeight * .9}px) scale(.9)` : `translateX(${Math.sign(dx) * window.innerWidth * 1.1}px) rotate(${Math.sign(dx) * 10}deg) scale(.92)`;
    panel.style.opacity = '0';
-   setTimeout(() => { try { closeModal(); } finally { panel.style.transition = panel.style.transform = panel.style.opacity = ''; modal.style.backgroundColor = ''; } }, 260);
-  } else { panel.style.transform = ''; modal.style.backgroundColor = ''; setTimeout(() => { panel.style.transition = ''; }, 300); }
+   modal.dataset.swiped = '1';
+   modal.style.transition = `background-color ${dur}ms ease`; modal.style.backgroundColor = 'rgba(0,0,0,0)';
+   closeModal();
+  } else {
+   panel.style.transition = 'transform .5s cubic-bezier(.32,1.28,.5,1)';
+   modal.style.transition = 'background-color .3s ease';
+   panel.style.transform = ''; panel.style.borderRadius = ''; modal.style.backgroundColor = '';
+   setTimeout(() => { panel.style.transition = ''; modal.style.transition = ''; }, 520);
+  }
   mode = '';
  };
  panel.addEventListener('touchend', end); panel.addEventListener('touchcancel', end);
