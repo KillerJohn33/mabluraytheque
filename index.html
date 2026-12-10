@@ -7443,7 +7443,7 @@ html.ui-v2:not(.desk-v2):is([data-tab="collection"],[data-tab="digital"]) body >
 html.ui-v2.is-ipad:not(.desk-v2):is([data-tab="collection"],[data-tab="digital"]) body > header .global-filter-trigger { right: 146px; }
 html.ui-v2:not(.desk-v2) body #tabDigital .hero-filter-btn { display: none !important; }
 html .global-filter-trigger .gft-dot { display: none; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--rgb-accent)); }
-html:is(.filters-on-c[data-tab="collection"],.filters-on-d[data-tab="digital"]) .global-filter-trigger .gft-dot { display: block; }
+html:is(.filters-on-c[data-tab="collection"],.filters-on-r[data-tab="collection"],.filters-on-d[data-tab="digital"]) .global-filter-trigger .gft-dot { display: block; }
 html.ui-v2:not(.desk-v2) body :is(#collectionFilterRow,#digitalQuickRow) { display: none !important; }
 
 /* Statistiques : tuiles chiffres + classements (barres et valeurs réunies). */
@@ -7473,6 +7473,77 @@ html:is(.ui-v2,#fl1):is(.ui-v2,#fl2):is(.ui-v2,#fl3):is(.ui-v2,#fl4):is(.ui-v2,#
 html:is(.ui-v2,#fl1):is(.ui-v2,#fl2):is(.ui-v2,#fl3):is(.ui-v2,#fl4):is(.ui-v2,#fl5):is(.ui-v2,#fl6) body .tab-rise { will-change: opacity, transform; }
 html.tab-entering html:is(.ui-v2,#fl1):is(.ui-v2,#fl2):is(.ui-v2,#fl3):is(.ui-v2,#fl4):is(.ui-v2,#fl5):is(.ui-v2,#fl6) body .tab-rise { animation: tabRise .42s cubic-bezier(.22, 1, .36, 1) both !important; animation-delay: calc(var(--i, 0) * 32ms) !important; }
 @media (prefers-reduced-motion: reduce) { html.tab-entering html:is(.ui-v2,#fl1):is(.ui-v2,#fl2):is(.ui-v2,#fl3):is(.ui-v2,#fl4):is(.ui-v2,#fl5):is(.ui-v2,#fl6) body .tab-rise { animation: none !important; } }
+
+/* Fiche film (consultation) : image du film en fond, infos en transparence, sections Technique · Film · Prix. */
+.movie-detail-shell.has-v2.movie-detail-view > :not(.mdv2) { display: none !important; }
+#detailModal > div:has(.movie-detail-view.has-v2) { padding: 0 !important; }
+#modalContent:has(> .movie-detail-view.has-v2) { padding-top: 0 !important; }
+
+.movie-detail-shell.movie-detail-editing > .mdv2 { display: none !important; }
+:root { --rgb-bg: 5, 5, 5; } body.theme-light { --rgb-bg: 238, 240, 243; }
+body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text, #0f172a); text-shadow: 0 1px 10px rgba(255,255,255,.6); }
+.mdv2 { position: relative; isolation: isolate; color: var(--v2-text, #f4f6f8); background: rgb(var(--rgb-bg)); min-height: 100%; }
+.mdv2-bg { position: absolute; left: 0; right: 0; top: 0; height: 560px; z-index: -1; background: #111 center top / cover no-repeat; }
+.mdv2-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--rgb-bg, 5,5,5), .05) 0, rgba(var(--rgb-bg, 5,5,5), .3) 22%, rgba(var(--rgb-bg, 5,5,5), .74) 40%, rgba(var(--rgb-bg, 5,5,5), .92) 62%, rgb(var(--rgb-bg, 5,5,5)) 100%); }
+.mdv2-hero { position: relative; display: flex; align-items: flex-end; gap: 14px; min-height: 200px; padding: 56px 20px 12px; }
+.mdv2-ht { flex: 1; min-width: 0; }
+.mdv2-ht h2 { margin: 0; font-size: 28px; line-height: 1.06; font-weight: 800; letter-spacing: -.025em; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+.mdv2-ht p { margin: 6px 0 0; font-size: 13px; color: rgba(255,255,255,.82); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.mdv2-refline { display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 700; font-size: 12.5px !important; }
+.mdv2 .g { color: rgb(245,199,107); } .mdv2 .c { color: rgb(var(--rgb-accent)); }
+.mdv2-poster { flex: none; width: 70px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 9px; box-shadow: 0 12px 26px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.14); }
+.mdv2-bar { position: sticky; top: 0; z-index: 3; background: rgba(var(--rgb-bg), .82); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid rgba(var(--rgb-neutral, 255,255,255), .1); }
+.mdv2-nav { position: relative; display: flex; gap: 20px; flex: 1; min-width: 0; }
+.mdv2-nav button { padding: 11px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: var(--v2-muted, #9aa0a8); transition: color .2s ease; }
+.mdv2-nav button.is-active { color: var(--v2-text, #fff); }
+.mdv2-ink { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; border-radius: 2px; background: var(--v2-text, #fff); transition: transform 360ms cubic-bezier(.32,1.28,.5,1), width 360ms cubic-bezier(.32,1.28,.5,1); }
+.mdv2-acts { display: flex; gap: 6px; flex: none; }
+.mdv2-act { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 34px; min-width: 34px; padding: 0 9px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; color: var(--v2-text, #fff); background: rgba(var(--rgb-neutral, 255,255,255), .1); }
+@media (max-width: 767px) { .mdv2-act .mdv2-lbl { display: none; } }
+.mdv2-act.is-seen { color: var(--v2-green, #34c759); background: rgba(52,199,89,.16); }
+.mdv2-body { padding: 0 20px 24px; }
+.mdv2-sec { padding-top: 24px; scroll-margin-top: 56px; }
+.mdv2-sec h3 { margin: 0 0 12px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.mdv2-h { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--v2-muted, #9aa0a8); }
+.mdv2-refb { border: 0; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 700; text-transform: none; letter-spacing: 0; padding: 5px 11px; border-radius: 999px; color: var(--v2-muted, #9aa0a8); background: transparent; box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral, 255,255,255), .16); transition: background .2s ease, color .2s ease; }
+.mdv2-refb.g.is-on { color: rgb(245,199,107); background: rgba(245,199,107,.15); box-shadow: none; }
+.mdv2-refb.c.is-on { color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); box-shadow: none; }
+.mdv2-kv { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(var(--rgb-neutral, 255,255,255), .08); font-size: 14px; }
+.mdv2-h + .mdv2-kv, .mdv2-h + .mdv2-trk { border-top: 0; }
+.mdv2-kv span { flex: none; color: var(--v2-muted, #9aa0a8); } .mdv2-kv b { font-weight: 500; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.mdv2-trk { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(var(--rgb-neutral, 255,255,255), .08); font-size: 14px; }
+.mdv2-trk span { width: 26px; flex: none; font-size: 12px; font-weight: 700; color: var(--v2-muted, #9aa0a8); }
+.mdv2-trk b { flex: 1; min-width: 0; font-weight: 500; }
+.mdv2-trk i { font-style: normal; font-size: 9.5px; font-weight: 800; padding: 3px 6px; border-radius: 5px; background: var(--v2-text, #f4f6f8); color: var(--v2-bg, #000); }
+.mdv2-trk em { font-style: normal; font-size: 12.5px; color: var(--v2-muted, #9aa0a8); }
+.mdv2-empty { margin: 6px 0 0; font-size: 13px; color: var(--v2-muted, #9aa0a8); }
+.mdv2-eds { margin: 0 0 12px; }
+.mdv2-ed { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 16px; background: rgba(var(--rgb-neutral, 255,255,255), .07); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.mdv2-ed img { width: 48px; height: 60px; flex: none; object-fit: cover; border-radius: 8px; }
+.mdv2-ed b { display: block; font-size: 16px; } .mdv2-ed p { margin: 3px 0 0; font-size: 12.5px; color: var(--v2-muted, #9aa0a8); }
+.mdv2-syn { margin: 0; font-size: 14px; line-height: 1.55; color: var(--v2-text, #e4e7ea); opacity: .88; }
+.mdv2-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; }
+.mdv2-facts div + div { padding-left: 14px; border-left: 1px solid rgba(var(--rgb-neutral, 255,255,255), .1); }
+.mdv2-facts small, .mdv2-vals small { display: block; font-size: 11px; color: var(--v2-muted, #9aa0a8); } .mdv2-facts b { font-size: 16px; }
+.mdv2-cast { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.mdv2-cast span { width: 62px; flex: none; text-align: center; font-size: 11px; line-height: 1.25; font-weight: 600; }
+.mdv2-cast i { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 50%; font-style: normal; font-size: 15px; font-weight: 700; color: var(--v2-muted, #9aa0a8); background: rgba(var(--rgb-neutral, 255,255,255), .08); }
+.mdv2-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.mdv2-big b { font-size: 34px; font-weight: 800; letter-spacing: -.03em; } .mdv2-big span { font-size: 13px; color: var(--v2-muted, #9aa0a8); }
+.mdv2-vals { display: grid; grid-template-columns: 1fr 1fr; margin: 14px 0 6px; }
+.mdv2-vals div + div { padding-left: 16px; border-left: 1px solid rgba(var(--rgb-neutral, 255,255,255), .1); } .mdv2-vals b { font-size: 18px; }
+.mdv2 .up { color: var(--v2-green, #34c759); } .mdv2 .down { color: var(--v2-red, #ff453a); }
+.mdv2-vals + .mdv2-kv { border-top: 1px solid rgba(var(--rgb-neutral, 255,255,255), .08); }
+/* Vignettes : petites marques Référence */
+.pcard .pc-ref { display: inline-flex; gap: 3px; font-style: normal; margin-left: auto; padding: 3px 6px; border-radius: 7px; background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pcard .pc-ref b { font-size: 11px; line-height: 1; } .pcard .pc-ref .is-img { color: rgb(245,199,107); } .pcard .pc-ref .is-snd { color: rgb(34,211,238); }
+/* iPad et ordinateur : image plus haute, Technique et Film côte à côte, Prix sous Technique */
+@media (min-width: 768px) {
+ .mdv2-hero { min-height: 240px; padding: 64px 28px 16px; }
+ .mdv2-ht h2 { font-size: 34px; } .mdv2-poster { width: 92px; }
+ .mdv2-bar { padding: 0 28px; } .mdv2-body { padding: 0 28px 28px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; align-items: start; }
+ .mdv2-sec[data-sec="tech"] { grid-column: 1; grid-row: 1; } .mdv2-sec[data-sec="prix"] { grid-column: 1; grid-row: 2; } .mdv2-sec[data-sec="film"] { grid-column: 2; grid-row: 1 / span 2; }
+}
 
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
@@ -9029,6 +9100,7 @@ function toggleMovieDetailEdit(button) {
  button.setAttribute('title', editing ? 'Terminer' : 'Modifier');
  if (editing) shell.querySelectorAll('.edition-more-details').forEach(details => details.open = true);
  showToast(editing ? 'Mode modification activé' : 'Modifications enregistrées');
+ if (!editing && shell.classList.contains('has-v2')) { const id = document.getElementById('modalContent')?.dataset.movieId; const m = collection.find(x => String(x.id) === String(id)); if (m) openMovieDetail(m.id, true); }
 }
 
 // Liste des boîtiers : types habituels + ceux réellement présents dans la collection.
@@ -10158,6 +10230,130 @@ async function plexResumePendingLogin() {
  showToast('⚠️ Connexion Plex non validée. Réessayez « Se reconnecter et tout synchroniser ».');
 }
 // ——— Feuille de choix générique (bouton « + », serveur Plex…) ———
+// ——— Fiche film (consultation) : Technique · Film · Prix ———
+let collectionRefFilter = false;
+let mdv2EditionIdx = 0, mdv2MovieId = null;
+const MDV2_LANG = [[/fran[cç]ais|french|\bvf\b|\bvff\b|\bvfq\b/i, 'VF'], [/anglais|english/i, 'EN'], [/allemand|german|deutsch/i, 'DE'], [/italien|italian/i, 'IT'], [/espagnol|spanish|castellano/i, 'ES'], [/japonais|japanese/i, 'JA'], [/n[ée]erlandais|dutch/i, 'NL'], [/portugais|portuguese/i, 'PT'], [/cor[ée]en|korean/i, 'KO'], [/chinois|mandarin|cantonese|chinese/i, 'ZH'], [/\bvo\b|originale?/i, 'VO']];
+const MDV2_ISO = { en: 'EN', fr: 'VF', de: 'DE', it: 'IT', es: 'ES', ja: 'JA', nl: 'NL', pt: 'PT', ko: 'KO', zh: 'ZH' };
+const MDV2_LANG_WORDS = /fran[cç]ais|french|anglais|english|allemand|german|deutsch|italien|italian|espagnol|spanish|castellano|japonais|japanese|n[ée]erlandais|dutch|portugais|portuguese|cor[ée]en|korean|chinois|mandarin|cantonese|\bvf[fq]?\b|\bvo\b|version originale/ig;
+function mdv2Tracks(ed, movie) {
+ const orig = MDV2_ISO[String(movie.originalLanguage || 'en').toLowerCase()] || 'EN';
+ return String(ed.audioTracks || '').replace(/\(\s*more\s*\)/ig, '').split(/\s*(?:·|\n|;|\|)\s*/).map(t => t.trim()).filter(t => t.length > 1).map(t => {
+  let lang = ''; for (const [re, code] of MDV2_LANG) if (re.test(t)) { lang = code; break; }
+  if (lang && lang === orig && lang !== 'VF') lang = 'VO';
+  const ch = (t.match(/\b(\d\.\d(?:\.\d)?)\b/) || [])[1] || (/st[ée]r[ée]o/i.test(t) ? '2.0' : (/mono/i.test(t) ? '1.0' : ''));
+  const codec = t.replace(MDV2_LANG_WORDS, '').replace(/\b\d\.\d(?:\.\d)?\b/, '').replace(/st[ée]r[ée]o|mono/ig, '')
+   .replace(/^[\s:–-]+|[\s:–-]+$/g, '').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+  return { lang: lang || '·', codec: codec || t, ch };
+ });
+}
+function mdv2Hdr(ed) {
+ const txt = [ed.videoCodec, ed.title, ed.physicalDescription].join(' ');
+ const out = [];
+ if (/dolby\s*vision|\bDV\b/i.test(txt)) out.push('Dolby Vision');
+ if (/hdr10\+|hdr10 plus/i.test(txt)) out.push('HDR10+');
+ else if (/hdr/i.test(txt)) out.push('HDR10');
+ return out.join(' · ');
+}
+function mdv2Discs(ed) {
+ const c = normalizeDiscComposition(ed.discComposition); const lab = { bluray4k: '4K UHD', bluray: 'Blu-ray', bluray3d: 'Blu-ray 3D', dvd: 'DVD', bonus: 'Bonus' };
+ return Object.keys(lab).filter(k => c[k] > 0).map(k => `${c[k]} × ${lab[k]}`).join(' · ');
+}
+function mdv2Money(v) { return (Number(v) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+function mdv2Html(movie) {
+ if (String(mdv2MovieId) !== String(movie.id)) { mdv2MovieId = movie.id; mdv2EditionIdx = 0; }
+ const eds = movie.editions || []; if (mdv2EditionIdx >= eds.length) mdv2EditionIdx = 0;
+ const ed = eds[mdv2EditionIdx] || {};
+ const idArg = escapeHtml(JSON.stringify(String(movie.id)));
+ const year = movie.releaseDate ? String(movie.releaseDate).slice(0, 4) : '';
+ const series = isSeries(movie);
+ const meta = [year, formatRuntime(movie.runtime), (movie.genres || [])[0], movie.director].filter(Boolean).map(escapeHtml).join(' · ');
+ const kv = (k, v) => v ? `<div class="mdv2-kv"><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
+ const fmt = ed.format === '4K UHD' ? '4K Ultra HD · 2160p' : ed.format === 'DVD' ? 'DVD · 576p' : ed.format ? 'Blu-ray · 1080p' : '';
+ const tracks = mdv2Tracks(ed, movie);
+ const subs = String(ed.subtitles || '').replace(/\s*\n\s*/g, ', ');
+ const buy = parseFloat(ed.purchasePrice) || 0, est = parseFloat(ed.estimatedPrice) || 0, gain = est - buy;
+ const totals = calculateMovieTotals(movie);
+ let plex = null; try { plex = plexMatchFor(movie); } catch (_) {}
+ const cast = (movie.cast || []).slice(0, 10);
+ const date = ed.purchaseDate ? new Date(ed.purchaseDate + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+ const refBtn = (key, on, icon, cls) => `<button type="button" class="mdv2-refb ${cls} ${on ? 'is-on' : ''}" aria-pressed="${on}" onclick="toggleMovieRef(${idArg}, '${key}')">${icon} Référence</button>`;
+ const bg = movie.backdrop || movie.poster;
+ const publisher = ed.publisher ? String(ed.publisher).replace(/\s+(Home Entertainment|Pictures|Video|Vidéo|Entertainment).*$/i, '') : '';
+ const facts = [movie.imdbUserRating ? ['IMDb', String(movie.imdbUserRating).replace('.', ',')] : null, movie.voteAverage > 0 ? ['TMDB', movie.voteAverage.toFixed(1).replace('.', ',')] : null, movie.runtime ? ['Durée', formatRuntime(movie.runtime)] : null, year ? ['Sortie', year] : null].filter(Boolean).slice(0, 3);
+ return `<section class="mdv2" aria-label="Fiche du film">
+ <div class="mdv2-bg" style="background-image:url('${safeImageUrl(bg)}')"></div>
+ <header class="mdv2-hero">
+  <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
+  ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g">★ Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
+  ${movie.poster ? `<img class="mdv2-poster" src="${safeImageUrl(movie.poster)}" alt="" onerror="this.remove()">` : ''}
+ </header>
+ <div class="mdv2-bar">
+  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="is-active" onclick="mdv2Go(this,'tech')">Technique</button><button type="button" onclick="mdv2Go(this,'film')">${series ? 'Série' : 'Film'}</button><button type="button" onclick="mdv2Go(this,'prix')">Prix</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
+  <div class="mdv2-acts"><button type="button" class="mdv2-act ${movie.seen ? 'is-seen' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-4 h-4')}<span class="mdv2-lbl">${movie.seen ? 'Vu' : 'Non vu'}</span></button><button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
+ </div>
+ <div class="mdv2-body">
+  <div class="mdv2-sec" data-sec="tech"><h3>Technique</h3>
+   ${eds.length > 1 ? `<div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, i) => `<button type="button" class="choice-option ${i === mdv2EditionIdx ? 'is-active' : ''}" aria-pressed="${i === mdv2EditionIdx}" onclick="mdv2PickEdition(${idArg}, ${i})">${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</button>`).join('')}</div>` : ''}
+   <div class="mdv2-ed">${ed.image ? `<img src="${safeImageUrl(ed.image)}" alt="" onerror="this.remove()">` : ''}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
+   <p class="mdv2-h"><span>Image</span>${refBtn('refImage', !!movie.refImage, '★', 'g')}</p>
+   ${kv('Format', fmt)}${kv('HDR', mdv2Hdr(ed))}${kv('Codec', ed.videoCodec)}${kv('Disques', mdv2Discs(ed))}
+   <p class="mdv2-h"><span>Son</span>${refBtn('refSound', !!movie.refSound, '♪', 'c')}</p>
+   ${tracks.length ? tracks.map(t => `<div class="mdv2-trk"><span>${escapeHtml(t.lang)}</span><b>${escapeHtml(t.codec)}</b>${/atmos/i.test(t.codec) ? '<i>ATMOS</i>' : /dts\s*:?\s*x\b/i.test(t.codec) ? '<i>DTS:X</i>' : ''}<em>${escapeHtml(t.ch)}</em></div>`).join('') : '<p class="mdv2-empty">Pistes son non renseignées. Touchez « Modifier » pour les ajouter.</p>'}
+   ${subs ? `<p class="mdv2-h"><span>Sous-titres</span></p>${kv('Langues', subs)}` : ''}
+  </div>
+  <div class="mdv2-sec" data-sec="film"><h3>${series ? 'La série' : 'Le film'}</h3>
+   ${movie.overview ? `<p class="mdv2-syn">${escapeHtml(movie.overview)}</p>` : ''}
+   ${facts.length ? `<div class="mdv2-facts">${facts.map(([k, v]) => `<div><small>${k}</small><b>${escapeHtml(v)}</b></div>`).join('')}</div>` : ''}
+   ${cast.length ? `<p class="mdv2-h"><span>Casting</span></p><div class="mdv2-cast">${cast.map(n => `<span><i>${escapeHtml(String(n).split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase())}</i>${escapeHtml(n)}</span>`).join('')}</div>` : ''}
+   <p class="mdv2-h"><span>Infos</span></p>
+   ${kv(series ? 'Création' : 'Réalisation', movie.director)}${kv('Genres', (movie.genres || []).join(', '))}${kv('Sortie', movie.releaseDate ? new Date(movie.releaseDate + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '')}${movie.originalTitle && normalizeTitleForCompare(movie.originalTitle) !== normalizeTitleForCompare(movie.title) ? kv('Titre original', movie.originalTitle) : ''}${kv('Pays', (movie.countries || []).join(', '))}${kv('Studios', (movie.studios || []).slice(0, 3).join(', '))}${movie.certificationFR ? kv('Âge', /^\d+$/.test(movie.certificationFR) ? `-${movie.certificationFR} ans` : movie.certificationFR) : ''}
+   ${plex ? kv('Plex', 'Disponible' + (plexQualityLabel(plex) ? ' · ' + plexQualityLabel(plex) : '')) : ''}
+  </div>
+  <div class="mdv2-sec" data-sec="prix"><h3>Prix</h3>
+   <div class="mdv2-big"><b>${mdv2Money(buy)}</b><span>${['payé' + (date ? ' le ' + date : ''), ed.purchaseLocation].filter(Boolean).map(escapeHtml).join(' · ')}</span></div>
+   <div class="mdv2-vals"><div><small>Valeur estimée</small><b>${mdv2Money(est)}</b></div><div><small>Plus-value</small><b class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${mdv2Money(Math.abs(gain))}</b></div></div>
+   ${eds.length > 1 ? kv(`Total des ${eds.length} éditions`, mdv2Money(totals.totalPurchase) + ' · valeur ' + mdv2Money(totals.totalEstimated)) : ''}
+   ${kv('Code-barres', ed.barcode)}
+  </div>
+ </div>
+</section>`;
+}
+function mdv2Scroller(el) { let n = el?.parentElement; while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) return n; n = n.parentElement; } return null; }
+function mdv2Go(btn, key) {
+ const root = btn.closest('.mdv2'); const sec = root?.querySelector(`[data-sec="${key}"]`); if (!sec) return;
+ root.querySelectorAll('.mdv2-nav button').forEach(b => b.classList.toggle('is-active', b === btn)); mdv2Ink(root); root.__mdv2Lock = Date.now() + 700;
+ const sc = mdv2Scroller(root), bar = root.querySelector('.mdv2-bar');
+ if (sc) sc.scrollTo({ top: sc.scrollTop + sec.getBoundingClientRect().top - sc.getBoundingClientRect().top - (bar?.offsetHeight || 0) - 8, behavior: 'smooth' });
+ else sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function mdv2Init() {
+ const root = document.querySelector('#modalContent .mdv2'); if (!root) return;
+ requestAnimationFrame(() => mdv2Ink(root));
+ const sc = mdv2Scroller(root) || root.closest('#detailModal > div'); if (!sc || sc.__mdv2Spy) return;
+ sc.__mdv2Spy = true;
+ sc.addEventListener('scroll', () => {
+  const r = document.querySelector('#modalContent .mdv2'); if (!r || r.__mdv2Lock > Date.now()) return;
+  const bar = r.querySelector('.mdv2-bar'), lim = (bar?.getBoundingClientRect().bottom || 0) + 40;
+  let cur = 'tech'; r.querySelectorAll('.mdv2-sec').forEach(sec => { if (sec.getBoundingClientRect().top <= lim) cur = sec.dataset.sec; });
+  if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) cur = 'prix';
+  const btns = [...r.querySelectorAll('.mdv2-nav button')], idx = { tech: 0, film: 1, prix: 2 }[cur];
+  if (btns[idx] && !btns[idx].classList.contains('is-active')) { btns.forEach((b, i) => b.classList.toggle('is-active', i === idx)); mdv2Ink(r); }
+ }, { passive: true });
+}
+function mdv2Ink(root) { const a = root?.querySelector('.mdv2-nav .is-active'), ink = root?.querySelector('.mdv2-ink'); if (a && ink) { ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft}px)`; } }
+function mdv2KeepScroll(fn) { const sc = mdv2Scroller(document.querySelector('#modalContent .mdv2')); const y = sc ? sc.scrollTop : 0; fn(); const s2 = mdv2Scroller(document.querySelector('#modalContent .mdv2')); if (s2) s2.scrollTop = y; }
+function mdv2PickEdition(movieId, i) { mdv2EditionIdx = i; mdv2KeepScroll(() => openMovieDetail(movieId, true)); }
+async function toggleMovieRef(movieId, key) {
+ const movie = collection.find(m => String(m.id) === String(movieId)); if (!movie) return;
+ const prev = !!movie[key]; movie[key] = !prev;
+ mdv2KeepScroll(() => openMovieDetail(movie.id, true));
+ const r = await updateMovieInCloud(movie);
+ if (!r?.success) { movie[key] = prev; mdv2KeepScroll(() => openMovieDetail(movie.id, true)); showToast('⚠️ Impossible d’enregistrer pour le moment.'); return; }
+ renderCollection(); try { renderHomeRecent(); } catch (_) {}
+}
+function toggleRefFilter() { collectionRefFilter = !collectionRefFilter; document.documentElement.classList.toggle('filters-on-r', collectionRefFilter); renderCollection(); showToast(collectionRefFilter ? 'Seules les références image / son sont affichées' : 'Toute la collection est affichée'); }
+
 // Bouton unique « Filtrer » (téléphone/iPad) : regroupe toutes les options de la page Collection / Digital
 function openFilterSheet() {
  const digital = currentTab === 'digital';
@@ -10169,6 +10365,7 @@ function openFilterSheet() {
   const inc = document.getElementById('incompleteQuickBtn');
   if (inc && !inc.classList.contains('hidden')) opts.push({ icon: 'alert', label: 'À compléter', hint: `${document.getElementById('incompleteQuickCount')?.textContent || 0} film(s) avec des infos manquantes`, run: () => toggleIncompleteQuick() });
   opts.push({ icon: 'clapper', label: collectionGroupBySaga ? 'Ne plus regrouper par saga' : 'Regrouper par saga', hint: collectionGroupBySaga ? 'Regroupement activé' : 'Regroupement désactivé', run: () => toggleCollectionGrouping() });
+  opts.push({ icon: 'star', label: collectionRefFilter ? 'Afficher toute la collection' : 'Références image / son', hint: collectionRefFilter ? 'Filtre Références actif' : 'Seulement les films marqués ★ ou ♪', run: () => toggleRefFilter() });
   opts.push({ icon: 'list', label: 'Sélectionner', hint: 'Modifier plusieurs films à la fois', run: () => toggleBulkMode() });
  }
  brChoiceSheet(digital ? 'Digital' : 'Ma collection', 'Filtrer, trier et organiser', opts).then(o => o?.run());
@@ -12377,7 +12574,8 @@ function pcRating(m) {
  const t = Number(m.imdbRating || m.voteAverage);
  return Number.isFinite(t) && t > 0 ? pcChip(`★ ${t.toFixed(1)}`, 'is-tmdb') : '';
 }
-function pcFormatTag(m) { const f = deskBestFormat(m); return f ? `<i class="pc-fmt" style="--fmt:${f[2]}">${f[1]}</i>` : ''; }
+function pcFormatTag(m) { const f = deskBestFormat(m); return (f ? `<i class="pc-fmt" style="--fmt:${f[2]}">${f[1]}</i>` : '') + pcRefTag(m); }
+function pcRefTag(m) { return (m && (m.refImage || m.refSound)) ? `<i class="pc-ref">${m.refImage ? '<b class="is-img">★</b>' : ''}${m.refSound ? '<b class="is-snd">♪</b>' : ''}</i>` : ''; }
 function buildCollectionCardsFragment(list, modeOverride) {
 const mode = modeOverride || collectionViewMode;
 const fragment = document.createDocumentFragment();
@@ -12586,6 +12784,7 @@ if (collSeriesPluralEl) collSeriesPluralEl.textContent = collSeriesCount > 1 ? '
 renderCollectionOverview();
 
 let filtered = [...collection];
+if (collectionRefFilter) filtered = filtered.filter(m => m.refImage || m.refSound);
 const mediaTypeFilter = document.getElementById('filterMediaType')?.value || 'all';
 const formatFilter = document.getElementById('filterFormat').value;
 const seenFilter = document.getElementById('filterSeen').value;
@@ -13783,7 +13982,7 @@ if (openingDifferentMovie) {
  const hasEditionCover = movie.editions.some(edition => hasDisplayedThumbnail(edition.image));
  const touchTablet = window.matchMedia('(min-width: 768px) and (max-width: 1366px) and (any-pointer: coarse)').matches;
  const incompleteOnTablet = touchTablet && getIncompleteReasons(movie).length > 0;
- movieDetailEditMode = !hasEditionCover || incompleteOnTablet;
+ movieDetailEditMode = movie.isWishlist ? (!hasEditionCover || incompleteOnTablet) : false; // fiche v2 : toujours en consultation
 }
 movieDetailEditMovieId = String(movie.id);
 content.dataset.movieId = String(movie.id);
@@ -13940,7 +14139,8 @@ const ratingHtml = imdbRating !== null ? `<div class="movie-imdb-rating flex ite
 const seenHtml = `<button onclick="toggleMovieSeen(${movieIdArg})" class="movie-seen-toggle app-action ${movie.seen ? 'app-action-green' : 'app-action-slate'} px-2.5 py-1.5 text-[10px]">${movie.seen ? ic('check','w-3.5 h-3.5') + ' Vu' : ic('eye','w-3.5 h-3.5') + ' Non vu'}</button>`;
 
 content.innerHTML = `
-<div class="movie-detail-shell ${detailEditing ? 'movie-detail-editing' : 'movie-detail-view'} space-y-4">
+<div class="movie-detail-shell ${detailEditing ? 'movie-detail-editing' : 'movie-detail-view'} ${movie.isWishlist ? '' : 'has-v2'} space-y-4">
+${movie.isWishlist ? '' : mdv2Html(movie)}
 <!-- HERO -->
 <div class="movie-detail-hero relative overflow-hidden rounded-3xl border border-white/10 bg-black/30">
 <div id="movieDetailHero" class="absolute inset-0 opacity-30 pointer-events-none" style="background-image:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.35)),url('${safeImageUrl(movie.poster)}');background-size:cover;background-position:center;filter:blur(18px);transform:scale(1.08)"></div>
@@ -14027,6 +14227,7 @@ if (wasHidden) modal.querySelector(':scope > div').scrollTop = 0;
 lockDetailBackgroundScroll();
 if (!movie.backdrop) applyPosterAccent('movieDetailHero', movie.poster);
 try { enhanceMovieDetail(movie); } catch (e) { console.warn('fiche enrichie', e); }
+try { mdv2Init(); } catch (e) { console.warn('fiche v2', e); }
 if (!skipPhysicalLookup) {
  loadPhysicalEditionDetails(movie.id);
  loadMovieFinancials(movie);
