@@ -7668,6 +7668,13 @@ html.desk-v2 #deskHome .nh-hero2 { padding-top: 130px; } html.desk-v2 #deskHome 
 html.desk-v2 #deskHome .nh-wall, html.is-ipad #deskHome .nh-wall { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); grid-auto-rows: 156px; }
 /* Style de vignettes A « Verre dépoli » : tuiles de stats et cartes de sorties (les affiches gardent leur style) */
 html:is(.ui-v2,#vb1):is(.ui-v2,#vb2):is(.ui-v2,#vb3):is(.ui-v2,#vb4):is(.ui-v2,#vb5):is(.ui-v2,#vb6):is(.ui-v2,#vb7):is(.ui-v2,#vb8) body :is(#deskHome .nh-tile, .sv-kpi, .ov-ring-card, .release-card) { border-radius: 18px !important; background: rgba(var(--rgb-neutral), .07) !important; -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral), .14), inset 0 1px 0 rgba(var(--rgb-neutral), .12) !important; }
+/* Fiche : prix de chaque édition */
+.mdv2-edprices { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+.mdv2-edprices button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 14px; border: 0; border-radius: 14px; font: inherit; text-align: left; cursor: pointer; color: var(--v2-text); background: rgba(var(--rgb-neutral), .07); box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral), .12); }
+.mdv2-edprices button.is-active { box-shadow: inset 0 0 0 1.5px rgba(var(--rgb-accent), .7); }
+.mdv2-edprices span { min-width: 0; } .mdv2-edprices strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mdv2-edprices small { display: block; font-size: 11.5px; font-weight: 500; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+.mdv2-edprices b { flex: none; text-align: right; font-size: 16px; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -10437,6 +10444,7 @@ function mdv2Html(movie) {
   <div class="mdv2-sec ${on('prix')}" data-sec="prix"><h3>Prix</h3>
    <div class="mdv2-big"><b>${mdv2Money(buy)}</b><span>${['payé' + (date ? ' le ' + date : ''), ed.purchaseLocation].filter(Boolean).map(escapeHtml).join(' · ')}</span></div>
    <div class="mdv2-vals"><div><small>Valeur estimée</small><b>${mdv2Money(est)}</b></div><div><small>Plus-value</small><b class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${mdv2Money(Math.abs(gain))}</b></div></div>
+   ${eds.length > 1 ? `<div class="mdv2-edprices">${eds.map((e, i) => { const b = parseFloat(e.purchasePrice) || 0, v = parseFloat(e.estimatedPrice) || 0; return `<button type="button" class="${i === mdv2EditionIdx ? 'is-active' : ''}" onclick="mdv2PickEdition(${idArg}, ${i})"><span><strong>${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</strong><small>${escapeHtml([e.format, e.editionType].filter(Boolean).join(' · '))}</small></span><b>${mdv2Money(b)}<small>${v ? 'valeur ' + mdv2Money(v) : ''}</small></b></button>`; }).join('')}</div>` : ''}
    ${eds.length > 1 ? kv(`Total des ${eds.length} éditions`, mdv2Money(totals.totalPurchase) + ' · valeur ' + mdv2Money(totals.totalEstimated)) : ''}
    ${kv('Code-barres', ed.barcode)}
   </div>
