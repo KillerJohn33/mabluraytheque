@@ -7741,6 +7741,15 @@ html:is(.ui-v2,#pc1):is(.ui-v2,#pc2):is(.ui-v2,#pc3):is(.ui-v2,#pc4):is(.ui-v2,#
 .sv-cases .svc-tile small { font-size: 11.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
 .wl-row .pc-ref { display: inline-flex; align-items: center; gap: 3px; font-style: normal; padding: 3px 7px; border-radius: 7px; background: rgba(var(--rgb-neutral), .12); }
 .wl-row .pc-ref b { font-size: 11px; line-height: 1; } .wl-row .pc-ref .is-img { color: rgb(245,199,107); } .wl-row .pc-ref .is-snd { color: rgb(var(--rgb-accent)); }
+.sv-cases .svc-cols { display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; height: 170px; margin-top: 6px; }
+.sv-cases .svc-cols > div { flex: 1; min-width: 0; max-width: 96px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; text-align: center; }
+.sv-cases .svc-cols b { font-size: 15px; font-weight: 800; color: var(--v2-text); font-variant-numeric: tabular-nums; }
+.sv-cases .svc-cols .svc-bw { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; overflow: visible !important; }
+.sv-cases .svc-cols i { display: block; width: 100%; max-height: calc(100% - 24px); border-radius: 10px 10px 4px 4px; transform-origin: bottom; animation: svcUp .7s cubic-bezier(.32,1.28,.5,1) both; }
+.sv-cases .svc-cols span:not(.svc-bw) { max-width: 100%; line-height: 1.35; padding-bottom: 1px; font-size: 11.5px; color: var(--v2-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-cases .svc-cols small { font-size: 10.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); margin-top: -4px; }
+@keyframes svcUp { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .sv-cases .svc-cols i { animation: none; } }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -14884,9 +14893,9 @@ function svCasesCard(map) {
  const tot = rows.reduce((t, [, n]) => t + n, 0);
  if (!tot) return '<div class="sv-card sv-rank sv-r-cases sv-cases"><p class="sv-label">Boîtiers</p><p class="sv-empty">Aucune donnée pour l’instant.</p></div>';
  const col = i => pal[Math.min(i, pal.length - 1)];
+ const mx = rows[0][1];
  return `<div class="sv-card sv-rank sv-r-cases sv-cases"><p class="sv-label">Boîtiers<em>${tot} éditions</em></p>
-  <div class="svc-bar">${rows.map(([, n], i) => `<i style="flex:${n};background:${col(i)}"></i>`).join('')}</div>
-  <div class="svc-grid">${rows.map(([k, n], i) => `<div class="svc-tile"><span><i style="background:${col(i)}"></i>${escapeHtml(k)}</span><b>${n}</b><small>${Math.round(n / tot * 100)} %</small></div>`).join('')}</div></div>`;
+  <div class="svc-cols">${rows.map(([k, n], i) => `<div><span class="svc-bw"><b>${n}</b><i style="height:${Math.max(6, n / mx * 100)}%;background:${col(i)}"></i></span><span title="${escapeHtml(k)}">${escapeHtml(k)}</span><small>${Math.round(n / tot * 100)} %</small></div>`).join('')}</div></div>`;
 }
 // Ordre des stats : Formats › Boîtiers › … › petites tuiles › Genres › classements › Ajouts sur 12 mois (tout en bas)
 function svReorder() {
