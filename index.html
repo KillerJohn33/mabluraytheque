@@ -7678,7 +7678,7 @@ html:is(.ui-v2,#vb1):is(.ui-v2,#vb2):is(.ui-v2,#vb3):is(.ui-v2,#vb4):is(.ui-v2,#
 /* Accueil « Bandeau de scènes » */
 #deskHome .nh-scn { position: relative; z-index: 1; margin: 0 0 8px; }
 #deskHome .nh-strip { display: flex; gap: 4px; height: 150px; margin: 0 -16px; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
-#deskHome .nh-strip i { flex: 1; min-width: 0; background: center / cover no-repeat; }
+#deskHome .nh-strip i { flex: 1; min-width: 0; background: center / cover no-repeat; transition: opacity .6s ease; }
 #deskHome .nh-scn-head { position: relative; display: flex; align-items: center; gap: 12px; margin-top: -34px; }
 #deskHome .nh-scn-logo { flex: none; width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-neutral), .09); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
 #deskHome .nh-scn-logo svg { width: 26px; height: 26px; }
@@ -12492,6 +12492,17 @@ function nhPosterHTML(m, extraChip = '') {
  const y = m.releaseDate ? String(m.releaseDate).slice(0, 4) : '';
  return `<button type="button" class="dh-poster pcard" data-quick-movie="${escapeHtml(String(m.id))}" onclick='openMovieDetail(${JSON.stringify(m.id)})'>${posterCardHTML({ poster: m.poster, title: m.title, top: pcFormatTag(m), chips: [extraChip || (y ? pcChip(escapeHtml(y)) : ''), m.seen ? pcChip('Vu', 'is-seen') : ''] })}</button>`;
 }
+// Bandeau de scènes : roulement aléatoire parmi les films les mieux notés (fondu doux toutes les 15 s)
+setInterval(() => {
+ if (document.hidden || document.documentElement.dataset.tab !== 'home') return;
+ const strip = document.querySelector('#deskHome .nh-strip'), pool = window.nhScenePool || []; if (!strip || pool.length <= 4) return;
+ const cells = [...strip.children], shown = new Set(cells.map(c => c.dataset.id));
+ const next = pool.filter(m => !shown.has(String(m.id))); if (!next.length) return;
+ const cell = cells[Math.floor(Math.random() * cells.length)], m = next[Math.floor(Math.random() * next.length)];
+ const url = safeImageUrl(m.backdrop || m.poster), img = new Image();
+ img.onload = () => { cell.style.opacity = '0'; setTimeout(() => { cell.style.backgroundImage = `url('${url}')`; cell.dataset.id = String(m.id); cell.style.opacity = '1'; }, 600); };
+ img.src = url;
+}, 15000);
 function setDeskHomeTab(tab) { deskHomeTab = tab; renderDeskHome(); }
 function renderDeskHome() {
  const tab = document.getElementById('tabHome'); if (!tab) return;
@@ -12501,10 +12512,14 @@ function renderDeskHome() {
  const sorted = [...collection].sort((a, b) => new Date(b.addedAt || 0) - new Date(a.addedAt || 0));
  const latest = sorted[0];
  const h = new Date().getHours(), hello = h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour';
- const scenes = sorted.filter(m => m.backdrop || m.poster).slice(0, 4);
+ const nhRate = m => Number(m.personalRating ?? m.userRating ?? m.myRating ?? m.imdbUserRating) || Number(m.imdbRating || m.voteAverage) || 0;
+ const topPool = [...collection].filter(m => (m.backdrop || m.poster) && nhRate(m) > 0).sort((a, b) => nhRate(b) - nhRate(a)).slice(0, 24);
+ const pool0 = topPool.length >= 4 ? topPool : sorted.filter(m => m.backdrop || m.poster);
+ window.nhScenePool = pool0;
+ const scenes = [...pool0].sort(() => Math.random() - .5).slice(0, 4);
  const est0 = collection.reduce((t, m) => t + (calculateMovieTotals(m).totalEstimated || calculateMovieTotals(m).totalPurchase || 0), 0);
  const pct0 = collection.length ? Math.round(collection.filter(m => m.seen).length / collection.length * 100) : 0;
- const hero = `<div class="nh-scn">${scenes.length ? `<div class="nh-strip" aria-hidden="true">${scenes.map(m => `<i style="background-image:url('${safeImageUrl(m.backdrop || m.poster)}')"></i>`).join('')}</div>` : ''}
+ const hero = `<div class="nh-scn">${scenes.length ? `<div class="nh-strip" aria-hidden="true">${scenes.map(m => `<i data-id="${escapeHtml(String(m.id))}" style="background-image:url('${safeImageUrl(m.backdrop || m.poster)}')"></i>`).join('')}</div>` : ''}
   <div class="nh-scn-head"><span class="nh-scn-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></span><div><small>${hello}</small><h1>Ma Blu-raythèque</h1></div></div>
   ${latest ? `<div class="nh-kp"><button type="button" onclick="switchTab('collection')"><b>${collection.length}</b><small>œuvre${collection.length > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est0)}</b><small>valeur</small></button><button type="button" onclick="setDeskHomeTab('unseen')"><b>${pct0} %</b><small>vus</small></button></div>` : '<p class="nh-scn-empty">Ajoutez votre premier film avec le bouton « + ».</p>'}</div>`;
  if (deskHomeTab === 'releases') deskHomeTab = 'home';
