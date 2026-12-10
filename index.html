@@ -7548,6 +7548,84 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
  .mdv2-bar { padding: 0 28px; } .mdv2-body { padding: 0 28px 28px; } .mdv2-acts { left: 24px; top: 18px; }
 }
 
+/* ——— Nouvelle interface (accueil, fond d'image, onglets soulignés) ——— */
+#nhBackdrop { position: fixed; z-index: 0; top: 0; left: var(--nh-left, 0); right: 0; height: 74vh; pointer-events: none; opacity: 0; transition: opacity .45s ease; }
+#nhBackdrop i { position: absolute; inset: 0; background: center top / cover no-repeat; }
+#nhBackdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--rgb-bg), .12) 0, rgba(var(--rgb-bg), .4) 30%, rgba(var(--rgb-bg), .82) 58%, rgb(var(--rgb-bg)) 92%); }
+html[data-tab="home"] #nhBackdrop:not(.is-empty) { opacity: 1; }
+html:is([data-tab="collection"], [data-tab="digital"]) #nhBackdrop:not(.is-empty) { opacity: .5; height: 56vh; -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent); mask-image: linear-gradient(180deg, #000 35%, transparent); }
+html:is([data-tab="collection"], [data-tab="digital"]) #nhBackdrop i { filter: blur(44px) saturate(1.3); transform: scale(1.25); }
+html.desk-v2 #nhBackdrop { --nh-left: var(--ds-w, 256px); }
+body > main, body > header, #deskTop, #deskMain { position: relative; z-index: 1; }
+#deskHome, #tabCollection, #tabDigital, #tabWishlist, #tabStats, #tabSettings, #tabReleases { position: relative; z-index: 1; }
+/* Accueil */
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero { padding: 150px 0 0; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero small { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.78); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero h1 { margin: 4px 0 6px; font-size: 32px; line-height: 1.05; font-weight: 800; letter-spacing: -.025em; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero p { margin: 0; font-size: 14px; color: rgba(255,255,255,.85); text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body.theme-light #deskHome .nh-hero :is(small, h1, p) { color: var(--v2-text); text-shadow: 0 1px 10px rgba(255,255,255,.6); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-btns { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; color: #fff; background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-btn.is-main { background: #fff; color: #000; box-shadow: none; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-btn.is-seen { color: #4cd87a; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tabs { position: relative; display: flex; gap: 24px; margin: 26px 0 16px; border-bottom: 1px solid rgba(var(--rgb-neutral), .14); overflow-x: auto; scrollbar-width: none; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tabs button { flex: none; padding: 10px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: var(--v2-muted); transition: color .2s ease; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tabs button.is-active { color: var(--v2-text); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ink { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; border-radius: 2px; background: var(--v2-text); transition: transform 360ms cubic-bezier(.32,1.28,.5,1), width 360ms cubic-bezier(.32,1.28,.5,1); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row { display: flex !important; gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row .dh-poster { flex: none; width: 132px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sum { margin-top: 26px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sumhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sumhead h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sumhead button { border: 0; background: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--v2-muted); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-stat { display: flex; align-items: center; gap: 16px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ring { width: 54px; height: 54px; flex: none; border-radius: 50%; -webkit-mask: radial-gradient(farthest-side, transparent 70%, #000 71%); mask: radial-gradient(farthest-side, transparent 70%, #000 71%); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--v2-muted); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-legend span { display: inline-flex; align-items: center; gap: 6px; } #deskHome .nh-legend i { width: 8px; height: 8px; border-radius: 50%; } #deskHome .nh-legend b { color: var(--v2-text); }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero { padding-top: 190px; } html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero h1 { font-size: 46px; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row .dh-poster { width: 158px; }
+html.is-ipad:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero { padding-top: 200px; } html.is-ipad:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero h1 { font-size: 40px; } html.is-ipad:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row .dh-poster { width: 150px; }
+/* Onglets Ma collection / Digital et Ma wishlist / Sorties : soulignés, comme la fiche film */
+html.ui-v2 body .tab-switcher { background: transparent !important; box-shadow: none !important; border: 0 !important; border-bottom: 1px solid rgba(var(--rgb-neutral), .14) !important; border-radius: 0 !important; padding: 0 !important; display: flex !important; justify-content: flex-start !important; gap: 24px !important; }
+html.ui-v2 body .tab-switcher .choice-option { flex: none !important; width: auto !important; min-height: 0 !important; padding: 10px 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; font-size: 15px !important; font-weight: 600 !important; color: var(--v2-muted) !important; }
+html.ui-v2 body .tab-switcher .choice-option.is-active { color: var(--v2-text) !important; }
+html.ui-v2 body .tab-switcher .slide-pill { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: inset 0 -2px 0 var(--v2-text) !important; }
+/* Ordinateur : barre latérale A (liste épurée) */
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats { display: flex !important; flex-direction: column !important; gap: 0 !important; grid-template-columns: none !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item { height: 34px !important; min-height: 0 !important; padding: 0 10px !important; display: flex !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; border-radius: 10px !important; font-size: 13.5px !important; font-weight: 500 !important; background: transparent !important; box-shadow: none !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item::after, html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item .ds-l::after { display: none !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item svg { width: 14px !important; height: 14px !important; order: 0 !important; position: static !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-dot { position: static !important; width: 8px !important; height: 8px !important; flex: none !important; order: 0 !important; margin: 0 3px !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-l { order: 1 !important; font-size: 13.5px !important; position: static !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats em { order: 2 !important; position: static !important; margin-left: auto !important; font-size: 12px !important; font-weight: 600 !important; color: var(--v2-muted) !important; background: none !important; padding: 0 !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item.on, html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item:hover { background: rgba(var(--rgb-neutral), .08) !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-ref-star { width: 14px; text-align: center; color: rgb(245,199,107); font-size: 12px; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-space { display: flex !important; flex-direction: column !important; gap: 0 !important; grid-template-columns: none !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-space .ds-item { height: 34px !important; flex-direction: row !important; justify-content: flex-start !important; gap: 10px !important; padding: 0 10px !important; font-size: 13.5px !important; background: transparent !important; box-shadow: none !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-space .ds-item svg { width: 16px !important; height: 16px !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-space .ds-item:hover { background: rgba(var(--rgb-neutral), .08) !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-title { font-size: 11px !important; font-weight: 700 !important; letter-spacing: .08em !important; text-transform: uppercase !important; color: var(--v2-muted) !important; opacity: .75; padding: 18px 10px 6px !important; }
+html.is-ipad:root, html.is-ipad:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) { --ipad-rail: 0rem !important; }
+html.is-ipad body > main { padding-bottom: 96px !important; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher, html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body :is(#tabCollection,#tabDigital,#tabWishlist) > .tab-switcher { background: transparent !important; box-shadow: none !important; border: 0 !important; border-bottom: 1px solid rgba(var(--rgb-neutral), .14) !important; border-radius: 0 !important; padding: 0 !important; display: flex !important; justify-content: flex-start !important; gap: 24px !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher .choice-option { flex: none !important; width: auto !important; min-height: 0 !important; padding: 10px 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; font-size: 15px !important; font-weight: 600 !important; color: var(--v2-muted) !important; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher .choice-option.is-active { color: var(--v2-text) !important; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher .slide-pill { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: inset 0 -2px 0 var(--v2-text) !important; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher::before, html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher::after { display: none !important; }
+/* iPad : petit dock flottant en verre en bas (libellé sur la rubrique active seulement) */
+html.is-ipad body #bottomNav.mobile-bottom-nav { top: auto !important; bottom: max(18px, env(safe-area-inset-bottom)) !important; position: fixed !important; z-index: 60 !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: auto !important; max-width: calc(100vw - 40px) !important; height: 56px !important; padding: 6px !important; gap: 4px !important; border-radius: 999px !important; display: flex !important; justify-content: center !important; background: rgba(var(--rgb-bg), .62) !important; -webkit-backdrop-filter: blur(24px) saturate(1.4) !important; backdrop-filter: blur(24px) saturate(1.4) !important; box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral), .14), 0 16px 40px rgba(0,0,0,.35) !important; }
+html.is-ipad body #bottomNav.mobile-bottom-nav { flex-direction: row !important; flex-wrap: nowrap !important; grid-template-columns: none !important; align-items: center !important; }
+html.is-ipad body #bottomNav .bottom-nav-btn .icon-inline { width: 22px !important; height: 22px !important; }
+html.is-ipad body #bottomNav .bottom-nav-btn { position: relative !important; inset: auto !important; transform: none !important; margin: 0 !important; display: inline-flex !important; align-items: center !important; flex: none !important; width: auto !important; min-width: 48px !important; height: 44px !important; padding: 0 14px !important; flex-direction: row !important; gap: 8px !important; border-radius: 999px !important; justify-content: center !important; background: transparent !important; }
+html.is-ipad body #bottomNav .bottom-nav-btn .bottom-nav-label { display: none !important; font-size: 14px !important; margin: 0 !important; }
+html.is-ipad body #bottomNav .bottom-nav-btn.active { background: rgba(var(--rgb-neutral), .14) !important; color: var(--v2-text) !important; }
+html.is-ipad body #bottomNav .bottom-nav-btn.active .bottom-nav-label { display: inline !important; }
+html.is-ipad body #bottomNav .bottom-nav-btn::before, html.is-ipad body #bottomNav .bottom-nav-btn::after, html.is-ipad body #bottomNav::before, html.is-ipad body #bottomNav::after { display: none !important; }
+
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item em, html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item:hover em, html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item.on em { font-size: 12px !important; font-weight: 600 !important; color: var(--v2-muted) !important; background: none !important; padding: 0 !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-space .ds-item .ds-l, html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item .ds-l { font-size: 13.5px !important; font-weight: 500 !important; color: inherit !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item, html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-space .ds-item { color: var(--v2-muted) !important; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item.on { color: var(--v2-text) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -12291,61 +12369,66 @@ function deskAgo(date){
  const m=Math.round(days/30); return m<12?`il y a ${m} mois`:`il y a ${Math.round(days/365)} an${days>=730?'s':''}`;
 }
 function setDeskHomeFilter(value){ deskHomeFilter=value; renderDeskHome(); }
-function renderDeskHome(){
- const tab=document.getElementById('tabHome'); if(!tab)return;
- let box=document.getElementById('deskHome');
- if(!box){ box=document.createElement('section'); box.id='deskHome'; box.setAttribute('aria-label','Accueil'); tab.before(box); }
- const eur=v=>(Number(v)||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
- const sorted=[...collection].sort((a,b)=>new Date(b.addedAt||0)-new Date(a.addedAt||0));
- const latest=sorted[0];
- // Bandeau
- let hero;
- if(latest){
-  const ed=latest.editions||[];
-  const fmts=[...new Set(ed.map(e=>deskFormatKey(e.format)).filter(Boolean))].map(k=>k==='4K UHD'?'4K UHD':k);
-  const chips=[...fmts, ed.some(e=>String(e.editionType||'').toLowerCase()==='steelbook')?'Steelbook':'', latest.seen?'Vu':'Non vu'].filter(Boolean);
-  const year=latest.releaseDate?String(latest.releaseDate).slice(0,4):'';
-  const meta=[latest.director, year, latest.runtime?formatRuntime(latest.runtime):''].filter(Boolean).map(escapeHtml).join(' · ');
-  const bg=latest.backdrop||latest.poster;
-  hero=`<button type="button" class="dh-hero${latest.backdrop?'':' dh-hero-poster'}" onclick='openMovieDetail(${JSON.stringify(latest.id)})'>
-   <img class="dh-hero-bg" src="${safeImageUrl(bg)}" alt="" decoding="async">
-   ${latest.backdrop?'':`<img class="dh-hero-cover" src="${safeImageUrl(latest.poster)}" alt="" decoding="async">`}
-   <span class="dh-hero-copy"><small>Dernier ajout${deskAgo(latest.addedAt)?' · '+deskAgo(latest.addedAt):''}</small><strong>${escapeHtml(latest.title)}</strong>${meta?`<em>${meta}</em>`:''}<span class="dh-chips">${chips.map(c=>`<i>${escapeHtml(c)}</i>`).join('')}</span></span>
-  </button>`;
- } else {
-  hero=`<div class="dh-hero dh-hero-empty"><span class="dh-hero-copy"><small>Bienvenue</small><strong>Votre collection est vide</strong><em>Ajoutez votre premier film avec « Ajouter un titre ».</em></span></div>`;
- }
- // Tuiles
- let editions=0,steel=0,est=0,buy=0; const monthAgo=Date.now()-30*86400000;
- collection.forEach(m=>{const t=calculateMovieTotals(m);est+=t.totalEstimated;buy+=t.totalPurchase;(m.editions||[]).forEach(e=>{editions++;if(String(e.editionType||'').toLowerCase()==='steelbook')steel++;});});
- const recentCount=collection.filter(m=>new Date(m.addedAt||0).getTime()>=monthAgo).length;
- const seen=collection.filter(m=>m.seen).length, pct=collection.length?Math.round(seen/collection.length*100):0;
- const tiles=`<div class="dh-tiles">
-  <button type="button" class="dh-tile" onclick="switchTab('collection')"><small>Œuvres</small><b>${collection.length}</b><span>${recentCount?`+${recentCount} ce mois-ci`:'Aucun ajout ce mois-ci'}</span></button>
-  <button type="button" class="dh-tile" onclick="switchTab('stats')"><small>Éditions</small><b>${editions}</b><span>${steel?`dont ${steel} Steelbook${steel>1?'s':''}`:'&nbsp;'}</span></button>
-  <button type="button" class="dh-tile" onclick="switchTab('stats')"><small>Valeur estimée</small><b>${eur(est||buy)}</b><span>${buy?`${eur(buy)} d’achats`:'&nbsp;'}</span></button>
-  <button type="button" class="dh-tile" onclick="switchTab('stats')"><small>Films vus</small><b>${pct} %</b><span class="dh-progress"><i style="width:${pct}%"></i></span></button>
- </div>`;
- // Derniers ajouts
- const filters=[['all','Tous'],...DESK_FORMATS.map(([k,l])=>[k,l])];
- const filtered=deskHomeFilter==='all'?sorted:sorted.filter(m=>(m.editions||[]).some(e=>deskFormatKey(e.format)===deskHomeFilter));
- const posters=filtered.slice(0,12).map(m=>{const f=deskBestFormat(m);const y=m.releaseDate?String(m.releaseDate).slice(0,4):'';const t=calculateMovieTotals(m);return `<button type="button" class="dh-poster pcard" data-quick-movie="${escapeHtml(String(m.id))}" onclick='openMovieDetail(${JSON.stringify(m.id)})'>${posterCardHTML({ poster: m.poster, title: m.title, top: pcFormatTag(m), chips: [y ? pcChip(escapeHtml(y)) : '', t.totalPurchase > 0 ? pcChip(`${t.totalPurchase.toFixed(0)} €`, 'is-price') : '', m.seen ? pcChip('Vu', 'is-seen') : pcChip('Non vu', 'is-unseen'), pcRating(m)] })}</button>`;}).join('');
- const recent=`<div class="dh-section"><div class="dh-head"><h2>Derniers ajouts</h2><button type="button" class="dh-link" onclick="switchTab('collection')">Tout voir</button></div>
-  <div class="choice-bar dh-filter" role="group" aria-label="Format">${filters.map(([k,l])=>`<button type="button" class="choice-option${deskHomeFilter===k?' is-active':''}" aria-pressed="${deskHomeFilter===k}" onclick="setDeskHomeFilter('${k}')">${l}</button>`).join('')}</div>
-  <div class="dh-posters">${posters||'<p class="dh-empty">Aucun film dans ce format.</p>'}</div></div>`;
- // Prochaines sorties
- const today=new Date();today.setHours(0,0,0,0);
- const events=(typeof homeCalendarEvents==='function'?homeCalendarEvents():[]).filter(e=>new Date(e.date+'T12:00:00')>=today).slice(0,4);
- const rel=`<div class="dh-section"><div class="dh-head"><h2>Prochaines sorties</h2><button type="button" class="dh-link" onclick="switchTab('releases')">Agenda</button></div>
-  <div class="dh-card dh-list">${events.length?events.map(e=>{const d=new Date(e.date+'T12:00:00');return `<button type="button" class="dh-row" onclick='openMovieDetail(${JSON.stringify(e.movieId)})'><img src="${safeImageUrl(e.poster)}" alt="" loading="lazy" decoding="async"><span><strong>${escapeHtml(e.title)} <i>${escapeHtml(e.label)}</i></strong><small>${escapeHtml(e.detail)}</small></span><b>${d.getDate()}<small>${d.toLocaleDateString('fr-FR',{month:'short'})}</small></b></button>`;}).join(''):'<p class="dh-empty">Aucune sortie prévue pour les films de votre wishlist.</p>'}</div></div>`;
- // Formats
- const counts={}; let total=0;
- collection.forEach(m=>(m.editions||[]).forEach(e=>{const k=deskFormatKey(e.format);counts[k]=(counts[k]||0)+1;total++;}));
- const rows=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,n,(DESK_FORMATS.find(f=>f[0]===k)||[,,'rgba(var(--rgb-neutral),.45)'])[2]]);
- const fmt=`<div class="dh-section"><div class="dh-head"><h2>Formats</h2><button type="button" class="dh-link" onclick="switchTab('stats')">Stats</button></div>
-  <div class="dh-card dh-formats">${total?`<div class="dh-bar">${rows.map(([k,n,c])=>`<i style="flex:${n};background:${c}"></i>`).join('')}</div>${rows.map(([k,n,c])=>`<p><i style="background:${c}"></i><span>${escapeHtml(k)}</span><b>${n}</b></p>`).join('')}`:'<p class="dh-empty">Ajoutez une édition pour voir vos formats.</p>'}</div></div>`;
- box.innerHTML=`<div class="dh-top">${hero}${tiles}</div>${recent}<div class="dh-bottom">${rel}${fmt}</div>`;
+// ——— Nouvelle interface : accueil façon fiche film (image du film en fond, onglets soulignés) ———
+let deskHomeTab = 'recent';
+function nhPosterHTML(m, extraChip = '') {
+ const y = m.releaseDate ? String(m.releaseDate).slice(0, 4) : '';
+ return `<button type="button" class="dh-poster pcard" data-quick-movie="${escapeHtml(String(m.id))}" onclick='openMovieDetail(${JSON.stringify(m.id)})'>${posterCardHTML({ poster: m.poster, title: m.title, top: pcFormatTag(m), chips: [extraChip || (y ? pcChip(escapeHtml(y)) : ''), m.seen ? pcChip('Vu', 'is-seen') : ''] })}</button>`;
 }
+function setDeskHomeTab(tab) { deskHomeTab = tab; renderDeskHome(); }
+function renderDeskHome() {
+ const tab = document.getElementById('tabHome'); if (!tab) return;
+ let box = document.getElementById('deskHome');
+ if (!box) { box = document.createElement('section'); box.id = 'deskHome'; box.setAttribute('aria-label', 'Accueil'); tab.before(box); }
+ const eur = v => (Number(v) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+ const sorted = [...collection].sort((a, b) => new Date(b.addedAt || 0) - new Date(a.addedAt || 0));
+ const latest = sorted[0];
+ let hero;
+ if (latest) {
+  const ed = latest.editions || [];
+  const year = latest.releaseDate ? String(latest.releaseDate).slice(0, 4) : '';
+  const fmt = ed[0] ? [deskFormatKey(ed[0].format), ed[0].editionType && ed[0].editionType !== 'Amaray' ? ed[0].editionType : ''].filter(Boolean).join(' ') : '';
+  const meta = [year, latest.runtime ? formatRuntime(latest.runtime) : '', fmt].filter(Boolean).map(escapeHtml).join(' · ');
+  const idArg = escapeHtml(JSON.stringify(latest.id));
+  hero = `<div class="nh-hero"><small>Dernier ajout${deskAgo(latest.addedAt) ? ' · ' + deskAgo(latest.addedAt) : ''}</small><h1>${escapeHtml(latest.title)}</h1>${meta ? `<p>${meta}</p>` : ''}
+   <div class="nh-btns"><button type="button" class="nh-btn is-main" onclick="openMovieDetail(${idArg})">Voir la fiche</button><button type="button" class="nh-btn ${latest.seen ? 'is-seen' : ''}" onclick="toggleMovieSeen(${idArg}).then(() => renderDeskHome())">${ic('check', 'w-4 h-4')} ${latest.seen ? 'Vu' : 'Marquer comme vu'}</button></div></div>`;
+ } else {
+  hero = `<div class="nh-hero"><small>Bienvenue</small><h1>Votre collection est vide</h1><p>Ajoutez votre premier film avec le bouton « + ».</p></div>`;
+ }
+ const tabs = [['recent', 'Récents'], ['unseen', 'À voir'], ['refs', 'Références'], ['releases', 'Sorties à venir']];
+ let row = '';
+ if (deskHomeTab === 'releases') {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const events = (typeof homeCalendarEvents === 'function' ? homeCalendarEvents() : []).filter(e => new Date(e.date + 'T12:00:00') >= today).slice(0, 14);
+  row = events.map(e => { const m = collection.find(x => x.id === e.movieId) || wishlist.find(x => x.id === e.movieId) || { id: e.movieId, title: e.title, poster: e.poster }; const d = new Date(e.date + 'T12:00:00'); return nhPosterHTML(m, pcChip(d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), 'is-price')); }).join('');
+  if (!row) row = '<p class="dh-empty">Aucune sortie à venir dans votre wishlist.</p>';
+ } else {
+  const list = deskHomeTab === 'unseen' ? sorted.filter(m => !m.seen) : deskHomeTab === 'refs' ? sorted.filter(m => m.refImage || m.refSound) : sorted;
+  row = list.slice(0, 16).map(m => nhPosterHTML(m)).join('') || `<p class="dh-empty">${deskHomeTab === 'refs' ? 'Aucune référence pour l’instant : allumez ★ ou ♪ dans la fiche d’un film.' : 'Tout est vu, bravo !'}</p>`;
+ }
+ const counts = {}; let total = 0, est = 0, buy = 0;
+ collection.forEach(m => { const t = calculateMovieTotals(m); est += t.totalEstimated; buy += t.totalPurchase; (m.editions || []).forEach(e => { const k = deskFormatKey(e.format); counts[k] = (counts[k] || 0) + 1; total++; }); });
+ const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, n, (DESK_FORMATS.find(f => f[0] === k) || [, , 'rgba(var(--rgb-neutral),.45)'])[2]]);
+ let acc = 0; const stops = rows.map(([, n, c]) => { const a = acc / total * 360, b = (acc += n) / total * 360; return `${c} ${a}deg ${b}deg`; }).join(',');
+ const seen = collection.filter(m => m.seen).length, pct = collection.length ? Math.round(seen / collection.length * 100) : 0;
+ const sum = `<div class="nh-sum"><div class="nh-sumhead"><h2>Ma collection</h2><button type="button" onclick="switchTab('collection')">${collection.length} film${collection.length > 1 ? 's' : ''} · ${eur(est || buy)} ›</button></div>
+  <div class="nh-stat"><span class="nh-ring" style="background:${total ? `conic-gradient(${stops})` : 'rgba(var(--rgb-neutral),.2)'}"></span><span class="nh-legend">${rows.map(([k, n, c]) => `<span><i style="background:${c}"></i>${escapeHtml(k)} <b>${n}</b></span>`).join('')}<span><i style="background:var(--v2-green,#34c759)"></i>Vus <b>${pct} %</b></span></span></div></div>`;
+ box.innerHTML = `${hero}<nav class="nh-tabs" aria-label="Accueil">${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav><div class="dh-posters nh-row">${row}</div>${sum}`;
+ requestAnimationFrame(() => { const a = box.querySelector('.nh-tabs .is-active'), ink = box.querySelector('.nh-ink'); if (a && ink) { ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft}px)`; } });
+ nhUpdateBackdrop();
+}
+// Image du film en fond de page (Accueil : dernier ajout net ; Collection / Digital : floutée).
+function nhUpdateBackdrop() {
+ let bg = document.getElementById('nhBackdrop');
+ if (!bg) { bg = document.createElement('div'); bg.id = 'nhBackdrop'; bg.setAttribute('aria-hidden', 'true'); bg.innerHTML = '<i></i>'; document.body.prepend(bg); }
+ const sorted = [...collection].sort((a, b) => new Date(b.addedAt || 0) - new Date(a.addedAt || 0));
+ const m = sorted.find(x => x.backdrop) || sorted[0];
+ const url = m ? safeImageUrl(m.backdrop || m.poster) : '';
+ const img = bg.querySelector('i');
+ if (url && img.dataset.src !== url) { img.dataset.src = url; img.style.backgroundImage = `url('${url}')`; }
+ bg.classList.toggle('is-empty', !url);
+}
+
 function pickRandomMovie() {
 if (collection.length === 0) return showToast("Votre collection est vide.");
 const filter = document.getElementById('randomFilter').value;
@@ -16180,6 +16263,7 @@ async function backfillCollectionInfo() {
     <button type="button" class="ds-item small" data-format="Blu-ray 1080p"><span class="ds-dot" style="background:#a79bff"></span><span class="ds-l">Blu-ray</span><em data-count="Blu-ray 1080p"></em></button>
     <button type="button" class="ds-item small" data-format="DVD"><span class="ds-dot" style="background:#f6c18a"></span><span class="ds-l">DVD</span><em data-count="DVD"></em></button>
     <button type="button" class="ds-item small" data-case="Steelbook">${svg('package')}<span class="ds-l">Steelbooks</span><em data-count="Steelbook"></em></button>
+    <button type="button" class="ds-item small" data-ref="1"><span class="ds-ref-star">★</span><span class="ds-l">Références</span><em data-count="refs"></em></button>
    </div>
    <button type="button" class="ds-value" data-tab="stats"><small>Valeur estimée</small><b data-value="estimated">—</b><span data-value="purchase"></span></button>
    <div class="ds-title">Mon espace</div>
@@ -16214,7 +16298,9 @@ async function backfillCollectionInfo() {
    }
    if (el.dataset.tab) return switchTab(el.dataset.tab);
    if (el.dataset.space) return openSpaceSection(el.dataset.space);
+   if (el.dataset.ref) { resetCollectionFilters(); collectionRefFilter = true; document.documentElement.classList.add('filters-on-r'); switchTab('collection'); renderCollection(); refresh(); return; }
    if (el.dataset.format || el.dataset.case) {
+    collectionRefFilter = false; document.documentElement.classList.remove('filters-on-r');
     resetCollectionFilters();
     if (el.dataset.format) document.getElementById('filterFormat').value = el.dataset.format;
     if (el.dataset.case) { syncCollectionCaseOptions(); document.getElementById('filterCase').value = el.dataset.case; }
@@ -16249,6 +16335,7 @@ async function backfillCollectionInfo() {
   side.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('on', !el.classList.contains('ds-value') && el.dataset.tab === tab && !(tab === 'collection' && (format !== 'all' || caseValue !== 'all'))));
   side.querySelectorAll('[data-format]').forEach(el => el.classList.toggle('on', tab === 'collection' && el.dataset.format === format));
   side.querySelectorAll('[data-case]').forEach(el => el.classList.toggle('on', tab === 'collection' && el.dataset.case === caseValue));
+  side.querySelectorAll('[data-ref]').forEach(el => el.classList.toggle('on', tab === 'collection' && typeof collectionRefFilter !== 'undefined' && collectionRefFilter));
   const space = typeof activeSpaceSection !== 'undefined' ? activeSpaceSection : '';
   side.querySelectorAll('[data-space]').forEach(el => el.classList.toggle('on', tab === 'settings' && el.dataset.space === space));
 
@@ -16260,6 +16347,7 @@ async function backfillCollectionInfo() {
   };
   ['4K UHD', 'Blu-ray 1080p', 'DVD'].forEach(f => { counts[f] = collection.filter(m => (m.editions || []).some(e => e.format === f)).length; });
   counts.Steelbook = collection.filter(m => (m.editions || []).some(e => e.editionType === 'Steelbook')).length;
+  counts.refs = collection.filter(m => m.refImage || m.refSound).length;
   side.querySelectorAll('[data-count]').forEach(el => { const n = counts[el.dataset.count]; el.textContent = n ? String(n) : ''; });
   // Part de chaque format (et des Steelbooks) dans la collection : barre fine sous le libellé.
   side.querySelectorAll('[data-format], [data-case]').forEach(el => {
