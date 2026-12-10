@@ -7675,6 +7675,26 @@ html:is(.ui-v2,#vb1):is(.ui-v2,#vb2):is(.ui-v2,#vb3):is(.ui-v2,#vb4):is(.ui-v2,#
 .mdv2-edprices span { min-width: 0; } .mdv2-edprices strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mdv2-edprices small { display: block; font-size: 11.5px; font-weight: 500; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
 .mdv2-edprices b { flex: none; text-align: right; font-size: 16px; }
+/* Accueil « Bandeau de scènes » */
+#deskHome .nh-scn { position: relative; z-index: 1; margin: 0 0 8px; }
+#deskHome .nh-strip { display: flex; gap: 4px; height: 150px; margin: 0 -16px; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+#deskHome .nh-strip i { flex: 1; min-width: 0; background: center / cover no-repeat; }
+#deskHome .nh-scn-head { position: relative; display: flex; align-items: center; gap: 12px; margin-top: -34px; }
+#deskHome .nh-scn-logo { flex: none; width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-neutral), .09); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
+#deskHome .nh-scn-logo svg { width: 26px; height: 26px; }
+#deskHome .nh-scn-head small { font-size: 12px; font-weight: 600; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#deskHome .nh-scn-head h1 { margin: 1px 0 0; font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: var(--v2-text); }
+#deskHome .nh-kp { display: flex; gap: 22px; margin-top: 14px; }
+#deskHome .nh-kp button, #deskHome .nh-fpills button { border: 0; background: none; padding: 0; font: inherit; color: var(--v2-text); text-align: left; cursor: pointer; }
+#deskHome .nh-kp b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+#deskHome :is(.nh-kp, .nh-fpills) small { display: block; font-size: 11.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#deskHome .nh-scn-empty { margin: 12px 0 0; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#deskHome .nh-fpills { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+#deskHome .nh-fpills button { text-align: center; padding: 10px 8px; border-radius: 16px; background: rgba(var(--rgb-neutral), .07); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
+#deskHome .nh-fpills b { display: block; font-size: 19px; font-weight: 800; }
+html:is(.desk-v2, .is-ipad) #deskHome .nh-strip { height: 210px; margin: 0; border-radius: 18px; overflow: hidden; }
+html:is(.desk-v2, .is-ipad) #deskHome .nh-scn-head { margin-top: -40px; padding-left: 18px; } html:is(.desk-v2, .is-ipad) #deskHome .nh-kp { padding-left: 18px; }
+html.desk-v2 #deskHome .nh-scn-head h1 { font-size: 34px; } html.desk-v2 #deskHome .nh-kp b { font-size: 26px; } html.desk-v2 #deskHome .nh-kp small { font-size: 13px; } html.desk-v2 #deskHome .nh-kp { gap: 32px; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -12435,9 +12455,12 @@ function renderDeskHome() {
  const sorted = [...collection].sort((a, b) => new Date(b.addedAt || 0) - new Date(a.addedAt || 0));
  const latest = sorted[0];
  const h = new Date().getHours(), hello = h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour';
- const wp0 = sorted.filter(m => m.poster).slice(0, 30); const wallPics = wp0.length ? Array.from({ length: 30 }, (_, i) => wp0[i % wp0.length]) : [];
- const wall = wallPics.length ? `<div class="nh-wall" aria-hidden="true">${wallPics.map(m => `<img src="${safeImageUrl(m.poster)}" alt="" loading="lazy" decoding="async">`).join('')}</div>` : '';
- const hero = `<div class="nh-hero2">${wall}<div class="nh-hero2-txt"><small>${hello}</small><h1>Ma Blu-raythèque</h1><p>${latest ? `${collection.length} film${collection.length > 1 ? 's' : ''} dans la collection${latest ? ` · dernier ajout ${escapeHtml(deskAgo(latest.addedAt) || '')}`.replace(/ · dernier ajout $/, '') : ''}` : 'Ajoutez votre premier film avec le bouton « + ».'}</p></div></div>`;
+ const scenes = sorted.filter(m => m.backdrop || m.poster).slice(0, 4);
+ const est0 = collection.reduce((t, m) => t + (calculateMovieTotals(m).totalEstimated || calculateMovieTotals(m).totalPurchase || 0), 0);
+ const pct0 = collection.length ? Math.round(collection.filter(m => m.seen).length / collection.length * 100) : 0;
+ const hero = `<div class="nh-scn">${scenes.length ? `<div class="nh-strip" aria-hidden="true">${scenes.map(m => `<i style="background-image:url('${safeImageUrl(m.backdrop || m.poster)}')"></i>`).join('')}</div>` : ''}
+  <div class="nh-scn-head"><span class="nh-scn-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></span><div><small>${hello}</small><h1>Ma Blu-raythèque</h1></div></div>
+  ${latest ? `<div class="nh-kp"><button type="button" onclick="switchTab('collection')"><b>${collection.length}</b><small>œuvre${collection.length > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est0)}</b><small>valeur</small></button><button type="button" onclick="setDeskHomeTab('unseen')"><b>${pct0} %</b><small>vus</small></button></div>` : '<p class="nh-scn-empty">Ajoutez votre premier film avec le bouton « + ».</p>'}</div>`;
  if (deskHomeTab === 'releases') deskHomeTab = 'home';
  const tabs = [['home', 'Accueil'], ['unseen', 'À voir'], ['refs', 'Références']];
  const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -12478,9 +12501,9 @@ function renderDeskHome() {
   const fmtCard = `<div class="nh-card nh-fmt"><span class="nh-ring big" style="background:${total ? `conic-gradient(${stops})` : 'rgba(var(--rgb-neutral),.2)'}"><span class="nh-ringtxt"><b>${total}</b><small>éditions</small></span></span><div>${rows.map(([k, n, c]) => `<p><i style="background:${c}"></i><span>${escapeHtml(k)}</span><b>${n}</b></p>`).join('') || '<p class="dh-empty">Aucune édition.</p>'}</div></div>`;
   const dig = Array.isArray(typeof digitalLibrary !== 'undefined' ? digitalLibrary : null) ? digitalLibrary : [];
   const digRow = dig.length ? sec('Sur Plex', lk(`${dig.length} titres`, "switchTab('digital')"), `<div class="dh-posters nh-row">${dig.slice(0, 14).map(d => `<button type="button" class="dh-poster pcard is-digital" onclick="openDigitalDetail('${escapeHtml(String(d.id))}')">${posterCardHTML({ poster: d.posterData || d.poster, title: d.title, top: '<i class="pc-fmt is-plex">Plex</i>', chips: [d.year ? pcChip(String(d.year)) : ''] })}</button>`).join('')}</div>`) : '';
-  body = tiles
+  body = ''
    + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow)
-   + sec('Formats', lk('Statistiques', "switchTab('stats')"), fmtCard)
+   + sec('Formats', lk('Statistiques', "switchTab('stats')"), `<div class="nh-fpills">${rows.map(([k, n, c]) => `<button type="button" onclick="switchTab('stats')"><b style="color:${c}">${n}</b><small>${escapeHtml(k)}</small></button>`).join('') || '<p class="dh-empty">Aucune édition.</p>'}</div>`)
    + (pick.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setDeskHomeTab('unseen')"), `<div class="dh-posters nh-row">${pick.map(m => nhPosterHTML(m)).join('')}</div>`) : '')
    + (refs.length ? sec('Mes références image & son', lk('Toutes', "setDeskHomeTab('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`) : '')
    + digRow;
