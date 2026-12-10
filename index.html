@@ -7478,6 +7478,7 @@ html.tab-entering html:is(.ui-v2,#fl1):is(.ui-v2,#fl2):is(.ui-v2,#fl3):is(.ui-v2
 .movie-detail-shell.has-v2.movie-detail-view > :not(.mdv2) { display: none !important; }
 #detailModal > div:has(.movie-detail-view.has-v2) { padding: 0 !important; }
 #modalContent:has(> .movie-detail-view.has-v2) { padding-top: 0 !important; }
+#detailModal > div:has(.movie-detail-view.has-v2) > .detail-modal-close { color: #fff !important; background: rgba(0,0,0,.38) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important; }
 
 .movie-detail-shell.movie-detail-editing > .mdv2 { display: none !important; }
 :root { --rgb-bg: 5, 5, 5; } body.theme-light { --rgb-bg: 238, 240, 243; }
@@ -7492,18 +7493,19 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 .mdv2-refline { display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 700; font-size: 12.5px !important; }
 .mdv2 .g { color: rgb(245,199,107); } .mdv2 .c { color: rgb(var(--rgb-accent)); }
 .mdv2-poster { flex: none; width: 70px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 9px; box-shadow: 0 12px 26px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.14); }
-.mdv2-bar { position: sticky; top: 0; z-index: 3; background: rgba(var(--rgb-bg), .82); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid rgba(var(--rgb-neutral, 255,255,255), .1); }
+.mdv2-bar { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid rgba(var(--rgb-neutral, 255,255,255), .1); }
 .mdv2-nav { position: relative; display: flex; gap: 20px; flex: 1; min-width: 0; }
 .mdv2-nav button { padding: 11px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: var(--v2-muted, #9aa0a8); transition: color .2s ease; }
 .mdv2-nav button.is-active { color: var(--v2-text, #fff); }
 .mdv2-ink { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; border-radius: 2px; background: var(--v2-text, #fff); transition: transform 360ms cubic-bezier(.32,1.28,.5,1), width 360ms cubic-bezier(.32,1.28,.5,1); }
-.mdv2-acts { display: flex; gap: 6px; flex: none; }
-.mdv2-act { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 34px; min-width: 34px; padding: 0 9px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; color: var(--v2-text, #fff); background: rgba(var(--rgb-neutral, 255,255,255), .1); }
+.mdv2-acts { position: absolute; top: 14px; left: 16px; z-index: 4; display: flex; gap: 8px; }
+.mdv2-sec:not(.is-active) { display: none !important; }
+.mdv2-act { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; min-width: 36px; padding: 0 10px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600; color: #fff; background: rgba(0,0,0,.38); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
 @media (max-width: 767px) { .mdv2-act .mdv2-lbl { display: none; } }
-.mdv2-act.is-seen { color: var(--v2-green, #34c759); background: rgba(52,199,89,.16); }
+.mdv2-act.is-seen { color: #4cd87a; background: rgba(20,60,32,.55); }
 .mdv2-body { padding: 0 20px 24px; }
-.mdv2-sec { padding-top: 24px; scroll-margin-top: 56px; }
-.mdv2-sec h3 { margin: 0 0 12px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.mdv2-sec { padding-top: 22px; }
+.mdv2-sec h3 { display: none; margin: 0 0 12px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
 .mdv2-h { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--v2-muted, #9aa0a8); }
 .mdv2-refb { border: 0; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 700; text-transform: none; letter-spacing: 0; padding: 5px 11px; border-radius: 999px; color: var(--v2-muted, #9aa0a8); background: transparent; box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral, 255,255,255), .16); transition: background .2s ease, color .2s ease; }
 .mdv2-refb.g.is-on { color: rgb(245,199,107); background: rgba(245,199,107,.15); box-shadow: none; }
@@ -7541,8 +7543,7 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 @media (min-width: 768px) {
  .mdv2-hero { min-height: 240px; padding: 64px 28px 16px; }
  .mdv2-ht h2 { font-size: 34px; } .mdv2-poster { width: 92px; }
- .mdv2-bar { padding: 0 28px; } .mdv2-body { padding: 0 28px 28px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; align-items: start; }
- .mdv2-sec[data-sec="tech"] { grid-column: 1; grid-row: 1; } .mdv2-sec[data-sec="prix"] { grid-column: 1; grid-row: 2; } .mdv2-sec[data-sec="film"] { grid-column: 2; grid-row: 1 / span 2; }
+ .mdv2-bar { padding: 0 28px; } .mdv2-body { padding: 0 28px 28px; } .mdv2-acts { left: 24px; top: 18px; }
 }
 
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
@@ -10232,7 +10233,7 @@ async function plexResumePendingLogin() {
 // ——— Feuille de choix générique (bouton « + », serveur Plex…) ———
 // ——— Fiche film (consultation) : Technique · Film · Prix ———
 let collectionRefFilter = false;
-let mdv2EditionIdx = 0, mdv2MovieId = null;
+let mdv2EditionIdx = 0, mdv2MovieId = null, mdv2Tab = 'tech';
 const MDV2_LANG = [[/fran[cç]ais|french|\bvf\b|\bvff\b|\bvfq\b/i, 'VF'], [/anglais|english/i, 'EN'], [/allemand|german|deutsch/i, 'DE'], [/italien|italian/i, 'IT'], [/espagnol|spanish|castellano/i, 'ES'], [/japonais|japanese/i, 'JA'], [/n[ée]erlandais|dutch/i, 'NL'], [/portugais|portuguese/i, 'PT'], [/cor[ée]en|korean/i, 'KO'], [/chinois|mandarin|cantonese|chinese/i, 'ZH'], [/\bvo\b|originale?/i, 'VO']];
 const MDV2_ISO = { en: 'EN', fr: 'VF', de: 'DE', it: 'IT', es: 'ES', ja: 'JA', nl: 'NL', pt: 'PT', ko: 'KO', zh: 'ZH' };
 const MDV2_LANG_WORDS = /fran[cç]ais|french|anglais|english|allemand|german|deutsch|italien|italian|espagnol|spanish|castellano|japonais|japanese|n[ée]erlandais|dutch|portugais|portuguese|cor[ée]en|korean|chinois|mandarin|cantonese|\bvf[fq]?\b|\bvo\b|version originale/ig;
@@ -10261,7 +10262,8 @@ function mdv2Discs(ed) {
 }
 function mdv2Money(v) { return (Number(v) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
 function mdv2Html(movie) {
- if (String(mdv2MovieId) !== String(movie.id)) { mdv2MovieId = movie.id; mdv2EditionIdx = 0; }
+ if (String(mdv2MovieId) !== String(movie.id)) { mdv2MovieId = movie.id; mdv2EditionIdx = 0; mdv2Tab = 'tech'; }
+ const on = k => mdv2Tab === k ? 'is-active' : '';
  const eds = movie.editions || []; if (mdv2EditionIdx >= eds.length) mdv2EditionIdx = 0;
  const ed = eds[mdv2EditionIdx] || {};
  const idArg = escapeHtml(JSON.stringify(String(movie.id)));
@@ -10284,16 +10286,16 @@ function mdv2Html(movie) {
  return `<section class="mdv2" aria-label="Fiche du film">
  <div class="mdv2-bg" style="background-image:url('${safeImageUrl(bg)}')"></div>
  <header class="mdv2-hero">
+  <div class="mdv2-acts"><button type="button" class="mdv2-act ${movie.seen ? 'is-seen' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-4 h-4')}<span class="mdv2-lbl">${movie.seen ? 'Vu' : 'Non vu'}</span></button><button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
   <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
   ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g">★ Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
   ${movie.poster ? `<img class="mdv2-poster" src="${safeImageUrl(movie.poster)}" alt="" onerror="this.remove()">` : ''}
  </header>
  <div class="mdv2-bar">
-  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="is-active" onclick="mdv2Go(this,'tech')">Technique</button><button type="button" onclick="mdv2Go(this,'film')">${series ? 'Série' : 'Film'}</button><button type="button" onclick="mdv2Go(this,'prix')">Prix</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
-  <div class="mdv2-acts"><button type="button" class="mdv2-act ${movie.seen ? 'is-seen' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-4 h-4')}<span class="mdv2-lbl">${movie.seen ? 'Vu' : 'Non vu'}</span></button><button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
+  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="mdv2Go(this,'film')">${series ? 'Série' : 'Film'}</button><button type="button" class="${on('prix')}" onclick="mdv2Go(this,'prix')">Prix</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
  </div>
  <div class="mdv2-body">
-  <div class="mdv2-sec" data-sec="tech"><h3>Technique</h3>
+  <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
    ${eds.length > 1 ? `<div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, i) => `<button type="button" class="choice-option ${i === mdv2EditionIdx ? 'is-active' : ''}" aria-pressed="${i === mdv2EditionIdx}" onclick="mdv2PickEdition(${idArg}, ${i})">${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</button>`).join('')}</div>` : ''}
    <div class="mdv2-ed">${ed.image ? `<img src="${safeImageUrl(ed.image)}" alt="" onerror="this.remove()">` : ''}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
    <p class="mdv2-h"><span>Image</span>${refBtn('refImage', !!movie.refImage, '★', 'g')}</p>
@@ -10302,7 +10304,7 @@ function mdv2Html(movie) {
    ${tracks.length ? tracks.map(t => `<div class="mdv2-trk"><span>${escapeHtml(t.lang)}</span><b>${escapeHtml(t.codec)}</b>${/atmos/i.test(t.codec) ? '<i>ATMOS</i>' : /dts\s*:?\s*x\b/i.test(t.codec) ? '<i>DTS:X</i>' : ''}<em>${escapeHtml(t.ch)}</em></div>`).join('') : '<p class="mdv2-empty">Pistes son non renseignées. Touchez « Modifier » pour les ajouter.</p>'}
    ${subs ? `<p class="mdv2-h"><span>Sous-titres</span></p>${kv('Langues', subs)}` : ''}
   </div>
-  <div class="mdv2-sec" data-sec="film"><h3>${series ? 'La série' : 'Le film'}</h3>
+  <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>${series ? 'La série' : 'Le film'}</h3>
    ${movie.overview ? `<p class="mdv2-syn">${escapeHtml(movie.overview)}</p>` : ''}
    ${facts.length ? `<div class="mdv2-facts">${facts.map(([k, v]) => `<div><small>${k}</small><b>${escapeHtml(v)}</b></div>`).join('')}</div>` : ''}
    ${cast.length ? `<p class="mdv2-h"><span>Casting</span></p><div class="mdv2-cast">${cast.map(n => `<span><i>${escapeHtml(String(n).split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase())}</i>${escapeHtml(n)}</span>`).join('')}</div>` : ''}
@@ -10310,7 +10312,7 @@ function mdv2Html(movie) {
    ${kv(series ? 'Création' : 'Réalisation', movie.director)}${kv('Genres', (movie.genres || []).join(', '))}${kv('Sortie', movie.releaseDate ? new Date(movie.releaseDate + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '')}${movie.originalTitle && normalizeTitleForCompare(movie.originalTitle) !== normalizeTitleForCompare(movie.title) ? kv('Titre original', movie.originalTitle) : ''}${kv('Pays', (movie.countries || []).join(', '))}${kv('Studios', (movie.studios || []).slice(0, 3).join(', '))}${movie.certificationFR ? kv('Âge', /^\d+$/.test(movie.certificationFR) ? `-${movie.certificationFR} ans` : movie.certificationFR) : ''}
    ${plex ? kv('Plex', 'Disponible' + (plexQualityLabel(plex) ? ' · ' + plexQualityLabel(plex) : '')) : ''}
   </div>
-  <div class="mdv2-sec" data-sec="prix"><h3>Prix</h3>
+  <div class="mdv2-sec ${on('prix')}" data-sec="prix"><h3>Prix</h3>
    <div class="mdv2-big"><b>${mdv2Money(buy)}</b><span>${['payé' + (date ? ' le ' + date : ''), ed.purchaseLocation].filter(Boolean).map(escapeHtml).join(' · ')}</span></div>
    <div class="mdv2-vals"><div><small>Valeur estimée</small><b>${mdv2Money(est)}</b></div><div><small>Plus-value</small><b class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${mdv2Money(Math.abs(gain))}</b></div></div>
    ${eds.length > 1 ? kv(`Total des ${eds.length} éditions`, mdv2Money(totals.totalPurchase) + ' · valeur ' + mdv2Money(totals.totalEstimated)) : ''}
@@ -10321,26 +10323,14 @@ function mdv2Html(movie) {
 }
 function mdv2Scroller(el) { let n = el?.parentElement; while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) return n; n = n.parentElement; } return null; }
 function mdv2Go(btn, key) {
- const root = btn.closest('.mdv2'); const sec = root?.querySelector(`[data-sec="${key}"]`); if (!sec) return;
- root.querySelectorAll('.mdv2-nav button').forEach(b => b.classList.toggle('is-active', b === btn)); mdv2Ink(root); root.__mdv2Lock = Date.now() + 700;
+ const root = btn.closest('.mdv2'); if (!root) return; mdv2Tab = key;
+ root.querySelectorAll('.mdv2-nav button').forEach(b => b.classList.toggle('is-active', b === btn));
+ root.querySelectorAll('.mdv2-sec').forEach(sec => sec.classList.toggle('is-active', sec.dataset.sec === key));
+ mdv2Ink(root);
  const sc = mdv2Scroller(root), bar = root.querySelector('.mdv2-bar');
- if (sc) sc.scrollTo({ top: sc.scrollTop + sec.getBoundingClientRect().top - sc.getBoundingClientRect().top - (bar?.offsetHeight || 0) - 8, behavior: 'smooth' });
- else sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ if (sc && bar) { const top = sc.scrollTop + bar.getBoundingClientRect().top - sc.getBoundingClientRect().top; if (sc.scrollTop > top) sc.scrollTo({ top, behavior: 'smooth' }); }
 }
-function mdv2Init() {
- const root = document.querySelector('#modalContent .mdv2'); if (!root) return;
- requestAnimationFrame(() => mdv2Ink(root));
- const sc = mdv2Scroller(root) || root.closest('#detailModal > div'); if (!sc || sc.__mdv2Spy) return;
- sc.__mdv2Spy = true;
- sc.addEventListener('scroll', () => {
-  const r = document.querySelector('#modalContent .mdv2'); if (!r || r.__mdv2Lock > Date.now()) return;
-  const bar = r.querySelector('.mdv2-bar'), lim = (bar?.getBoundingClientRect().bottom || 0) + 40;
-  let cur = 'tech'; r.querySelectorAll('.mdv2-sec').forEach(sec => { if (sec.getBoundingClientRect().top <= lim) cur = sec.dataset.sec; });
-  if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) cur = 'prix';
-  const btns = [...r.querySelectorAll('.mdv2-nav button')], idx = { tech: 0, film: 1, prix: 2 }[cur];
-  if (btns[idx] && !btns[idx].classList.contains('is-active')) { btns.forEach((b, i) => b.classList.toggle('is-active', i === idx)); mdv2Ink(r); }
- }, { passive: true });
-}
+function mdv2Init() { const root = document.querySelector('#modalContent .mdv2'); if (root) requestAnimationFrame(() => mdv2Ink(root)); }
 function mdv2Ink(root) { const a = root?.querySelector('.mdv2-nav .is-active'), ink = root?.querySelector('.mdv2-ink'); if (a && ink) { ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft}px)`; } }
 function mdv2KeepScroll(fn) { const sc = mdv2Scroller(document.querySelector('#modalContent .mdv2')); const y = sc ? sc.scrollTop : 0; fn(); const s2 = mdv2Scroller(document.querySelector('#modalContent .mdv2')); if (s2) s2.scrollTop = y; }
 function mdv2PickEdition(movieId, i) { mdv2EditionIdx = i; mdv2KeepScroll(() => openMovieDetail(movieId, true)); }
