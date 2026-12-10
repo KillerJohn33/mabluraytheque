@@ -7552,7 +7552,7 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 #nhBackdrop { position: fixed; z-index: 0; top: 0; left: var(--nh-left, 0); right: 0; height: 74vh; pointer-events: none; opacity: 0; transition: opacity .45s ease; }
 #nhBackdrop i { position: absolute; inset: 0; background: center top / cover no-repeat; }
 #nhBackdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--rgb-bg), .12) 0, rgba(var(--rgb-bg), .4) 30%, rgba(var(--rgb-bg), .82) 58%, rgb(var(--rgb-bg)) 92%); }
-html[data-tab="home"] #nhBackdrop:not(.is-empty) { opacity: 1; }
+html[data-tab="home"] #nhBackdrop:not(.is-empty) { opacity: var(--nh-fade, 1); transition: none; }
 html:is([data-tab="collection"], [data-tab="digital"]) #nhBackdrop:not(.is-empty) { opacity: .5; height: 56vh; -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent); mask-image: linear-gradient(180deg, #000 35%, transparent); }
 html:is([data-tab="collection"], [data-tab="digital"]) #nhBackdrop i { filter: blur(44px) saturate(1.3); transform: scale(1.25); }
 html.desk-v2 #nhBackdrop { --nh-left: var(--ds-w, 256px); }
@@ -7612,6 +7612,35 @@ html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher .choice-option.is-active { color: var(--v2-text) !important; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher .slide-pill { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: inset 0 -2px 0 var(--v2-text) !important; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher::before, html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body .tab-switcher::after { display: none !important; }
+
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sec { margin-top: 28px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sechead h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.015em; color: var(--v2-text); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-link { border: 0; background: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--v2-muted); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile { text-align: left; border: 0; cursor: pointer; font: inherit; padding: 14px 16px; border-radius: 18px; color: var(--v2-text); background: rgba(var(--rgb-neutral), .08); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral), .1); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile small { font-size: 12px; font-weight: 600; color: var(--v2-muted); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile b { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile span { font-size: 12px; color: var(--v2-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile em { font-style: normal; font-weight: 700; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile .up { color: var(--v2-green, #34c759); } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile .down { color: var(--v2-red, #ff453a); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-progress { display: block; height: 6px; margin-top: 6px; border-radius: 6px; background: rgba(var(--rgb-neutral), .16); overflow: hidden; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-progress i { display: block; height: 100%; border-radius: 6px; background: var(--v2-green, #34c759); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-cols { display: grid; grid-template-columns: 1fr; gap: 0 18px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-card { border-radius: 18px; padding: 8px 14px; background: rgba(var(--rgb-neutral), .06); box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral), .09); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--v2-text); text-align: left; border-top: 1px solid rgba(var(--rgb-neutral), .08); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li:first-child { border-top: 0; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li img { width: 38px; height: 56px; object-fit: cover; border-radius: 7px; flex: none; background: rgba(var(--rgb-neutral), .1); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li span { flex: 1; min-width: 0; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li small { font-size: 12px; color: var(--v2-muted); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li > b { flex: none; text-align: center; font-size: 18px; font-weight: 800; line-height: 1; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li > b small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt { display: flex; align-items: center; gap: 18px; padding: 16px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt > div { flex: 1; min-width: 0; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt p { display: flex; align-items: center; gap: 9px; margin: 0; padding: 5px 0; font-size: 14px; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt p i { width: 9px; height: 9px; border-radius: 50%; flex: none; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt p span { flex: 1; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt p b { color: var(--v2-muted); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ring.big { width: 104px; height: 104px; position: relative; -webkit-mask: none; mask: none; display: grid; place-items: center; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ring.big::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: rgb(var(--rgb-bg)); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ringtxt { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.1; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ringtxt b { font-size: 22px; font-weight: 800; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ringtxt small { font-size: 10.5px; color: var(--v2-muted); }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ring.big { grid-template-rows: auto auto; align-content: center; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
+html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-grid .dh-poster { width: auto !important; }
+@media (min-width: 768px) { html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-cols { grid-template-columns: 1.3fr 1fr; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; } }
 /* iPad : petit dock flottant en verre en bas (libellé sur la rubrique active seulement) */
 html.is-ipad body #bottomNav.mobile-bottom-nav { top: auto !important; bottom: max(18px, env(safe-area-inset-bottom)) !important; position: fixed !important; z-index: 60 !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: auto !important; max-width: calc(100vw - 40px) !important; height: 56px !important; padding: 6px !important; gap: 4px !important; border-radius: 999px !important; display: flex !important; justify-content: center !important; background: rgba(var(--rgb-bg), .62) !important; -webkit-backdrop-filter: blur(24px) saturate(1.4) !important; backdrop-filter: blur(24px) saturate(1.4) !important; box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral), .14), 0 16px 40px rgba(0,0,0,.35) !important; }
 html.is-ipad body #bottomNav.mobile-bottom-nav { flex-direction: row !important; flex-wrap: nowrap !important; grid-template-columns: none !important; align-items: center !important; }
@@ -12370,7 +12399,7 @@ function deskAgo(date){
 }
 function setDeskHomeFilter(value){ deskHomeFilter=value; renderDeskHome(); }
 // ——— Nouvelle interface : accueil façon fiche film (image du film en fond, onglets soulignés) ———
-let deskHomeTab = 'recent';
+let deskHomeTab = 'home';
 function nhPosterHTML(m, extraChip = '') {
  const y = m.releaseDate ? String(m.releaseDate).slice(0, 4) : '';
  return `<button type="button" class="dh-poster pcard" data-quick-movie="${escapeHtml(String(m.id))}" onclick='openMovieDetail(${JSON.stringify(m.id)})'>${posterCardHTML({ poster: m.poster, title: m.title, top: pcFormatTag(m), chips: [extraChip || (y ? pcChip(escapeHtml(y)) : ''), m.seen ? pcChip('Vu', 'is-seen') : ''] })}</button>`;
@@ -12395,16 +12424,18 @@ function renderDeskHome() {
  } else {
   hero = `<div class="nh-hero"><small>Bienvenue</small><h1>Votre collection est vide</h1><p>Ajoutez votre premier film avec le bouton « + ».</p></div>`;
  }
- const tabs = [['recent', 'Récents'], ['unseen', 'À voir'], ['refs', 'Références'], ['releases', 'Sorties à venir']];
+ const tabs = [['home', 'Accueil'], ['unseen', 'À voir'], ['refs', 'Références'], ['releases', 'Sorties à venir']];
+ const today = new Date(); today.setHours(0, 0, 0, 0);
+ const events = (typeof homeCalendarEvents === 'function' ? homeCalendarEvents() : []).filter(e => new Date(e.date + 'T12:00:00') >= today);
+ const grid = list => `<div class="nh-grid">${list}</div>`;
+ const sec = (title, link, body, cls = '') => `<section class="nh-sec ${cls}"><div class="nh-sechead"><h2>${title}</h2>${link || ''}</div>${body}</section>`;
+ const lk = (label, js) => `<button type="button" class="nh-link" onclick="${js}">${label} ›</button>`;
  let row = '';
  if (deskHomeTab === 'releases') {
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const events = (typeof homeCalendarEvents === 'function' ? homeCalendarEvents() : []).filter(e => new Date(e.date + 'T12:00:00') >= today).slice(0, 14);
-  row = events.map(e => { const m = collection.find(x => x.id === e.movieId) || wishlist.find(x => x.id === e.movieId) || { id: e.movieId, title: e.title, poster: e.poster }; const d = new Date(e.date + 'T12:00:00'); return nhPosterHTML(m, pcChip(d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), 'is-price')); }).join('');
-  if (!row) row = '<p class="dh-empty">Aucune sortie à venir dans votre wishlist.</p>';
- } else {
-  const list = deskHomeTab === 'unseen' ? sorted.filter(m => !m.seen) : deskHomeTab === 'refs' ? sorted.filter(m => m.refImage || m.refSound) : sorted;
-  row = list.slice(0, 16).map(m => nhPosterHTML(m)).join('') || `<p class="dh-empty">${deskHomeTab === 'refs' ? 'Aucune référence pour l’instant : allumez ★ ou ♪ dans la fiche d’un film.' : 'Tout est vu, bravo !'}</p>`;
+  row = events.length ? grid(events.slice(0, 30).map(e => { const m = collection.find(x => x.id === e.movieId) || wishlist.find(x => x.id === e.movieId) || { id: e.movieId, title: e.title, poster: e.poster }; const d = new Date(e.date + 'T12:00:00'); return nhPosterHTML(m, pcChip(d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), 'is-price')); }).join('')) : '<p class="dh-empty">Aucune sortie à venir dans votre wishlist.</p>';
+ } else if (deskHomeTab !== 'home') {
+  const list = deskHomeTab === 'unseen' ? sorted.filter(m => !m.seen) : sorted.filter(m => m.refImage || m.refSound);
+  row = list.length ? grid(list.slice(0, 60).map(m => nhPosterHTML(m)).join('')) : `<p class="dh-empty">${deskHomeTab === 'refs' ? 'Aucune référence pour l’instant : allumez ★ ou ♪ dans la fiche d’un film.' : 'Tout est vu, bravo !'}</p>`;
  }
  const counts = {}; let total = 0, est = 0, buy = 0;
  collection.forEach(m => { const t = calculateMovieTotals(m); est += t.totalEstimated; buy += t.totalPurchase; (m.editions || []).forEach(e => { const k = deskFormatKey(e.format); counts[k] = (counts[k] || 0) + 1; total++; }); });
@@ -12413,11 +12444,43 @@ function renderDeskHome() {
  const seen = collection.filter(m => m.seen).length, pct = collection.length ? Math.round(seen / collection.length * 100) : 0;
  const sum = `<div class="nh-sum"><div class="nh-sumhead"><h2>Ma collection</h2><button type="button" onclick="switchTab('collection')">${collection.length} film${collection.length > 1 ? 's' : ''} · ${eur(est || buy)} ›</button></div>
   <div class="nh-stat"><span class="nh-ring" style="background:${total ? `conic-gradient(${stops})` : 'rgba(var(--rgb-neutral),.2)'}"></span><span class="nh-legend">${rows.map(([k, n, c]) => `<span><i style="background:${c}"></i>${escapeHtml(k)} <b>${n}</b></span>`).join('')}<span><i style="background:var(--v2-green,#34c759)"></i>Vus <b>${pct} %</b></span></span></div></div>`;
- box.innerHTML = `${hero}<nav class="nh-tabs" aria-label="Accueil">${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav><div class="dh-posters nh-row">${row}</div>${sum}`;
+ let body = row;
+ if (deskHomeTab === 'home') {
+  const monthAgo = Date.now() - 30 * 86400000;
+  let editions = 0, steel = 0; collection.forEach(m => (m.editions || []).forEach(e => { editions++; if (String(e.editionType || '').toLowerCase() === 'steelbook') steel++; }));
+  const recentCount = collection.filter(m => new Date(m.addedAt || 0).getTime() >= monthAgo).length;
+  const gain = est - buy;
+  const tiles = `<div class="nh-tiles">
+   <button type="button" class="nh-tile" onclick="switchTab('collection')"><small>Œuvres</small><b>${collection.length}</b><span>${recentCount ? `+${recentCount} ce mois-ci` : 'Aucun ajout ce mois-ci'}</span></button>
+   <button type="button" class="nh-tile" onclick="switchTab('stats')"><small>Éditions</small><b>${editions}</b><span>${steel ? `dont ${steel} Steelbook${steel > 1 ? 's' : ''}` : '&nbsp;'}</span></button>
+   <button type="button" class="nh-tile" onclick="switchTab('stats')"><small>Valeur estimée</small><b>${eur(est || buy)}</b><span>${buy ? `${eur(buy)} d’achats${est ? ` · <em class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${eur(Math.abs(gain))}</em>` : ''}` : '&nbsp;'}</span></button>
+   <button type="button" class="nh-tile" onclick="setDeskHomeTab('unseen')"><small>Films vus</small><b>${pct} %</b><span class="nh-progress"><i style="width:${pct}%"></i></span></button>
+  </div>`;
+  const recentRow = `<div class="dh-posters nh-row">${sorted.slice(0, 16).map(m => nhPosterHTML(m)).join('') || '<p class="dh-empty">Ajoutez votre premier film.</p>'}</div>`;
+  const unseen = sorted.filter(m => !m.seen); const pick = [...unseen].sort(() => Math.random() - .5).slice(0, 10);
+  const refs = sorted.filter(m => m.refImage || m.refSound);
+  const rel = `<div class="nh-card nh-list">${events.length ? events.slice(0, 5).map(e => { const d = new Date(e.date + 'T12:00:00'); return `<button type="button" class="nh-li" onclick='openMovieDetail(${JSON.stringify(e.movieId)})'><img src="${safeImageUrl(e.poster)}" alt="" loading="lazy" decoding="async"><span><strong>${escapeHtml(e.title)}</strong><small>${escapeHtml(e.detail || e.label || '')}</small></span><b>${d.getDate()}<small>${d.toLocaleDateString('fr-FR', { month: 'short' })}</small></b></button>`; }).join('') : '<p class="dh-empty">Aucune sortie prévue pour les films de votre wishlist.</p>'}</div>`;
+  const fmtCard = `<div class="nh-card nh-fmt"><span class="nh-ring big" style="background:${total ? `conic-gradient(${stops})` : 'rgba(var(--rgb-neutral),.2)'}"><span class="nh-ringtxt"><b>${total}</b><small>éditions</small></span></span><div>${rows.map(([k, n, c]) => `<p><i style="background:${c}"></i><span>${escapeHtml(k)}</span><b>${n}</b></p>`).join('') || '<p class="dh-empty">Aucune édition.</p>'}</div></div>`;
+  const dig = Array.isArray(typeof digitalLibrary !== 'undefined' ? digitalLibrary : null) ? digitalLibrary : [];
+  const digRow = dig.length ? sec('Sur Plex', lk(`${dig.length} titres`, "switchTab('digital')"), `<div class="dh-posters nh-row">${dig.slice(0, 14).map(d => `<button type="button" class="dh-poster pcard is-digital" onclick="openDigitalDetail('${escapeHtml(String(d.id))}')">${posterCardHTML({ poster: d.posterData || d.poster, title: d.title, top: '<i class="pc-fmt is-plex">Plex</i>', chips: [d.year ? pcChip(String(d.year)) : ''] })}</button>`).join('')}</div>`) : '';
+  body = tiles
+   + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow)
+   + `<div class="nh-cols">${sec('Prochaines sorties', lk('Agenda', "switchTab('releases')"), rel)}${sec('Formats', lk('Statistiques', "switchTab('stats')"), fmtCard)}</div>`
+   + (pick.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setDeskHomeTab('unseen')"), `<div class="dh-posters nh-row">${pick.map(m => nhPosterHTML(m)).join('')}</div>`) : '')
+   + (refs.length ? sec('Mes références image & son', lk('Toutes', "setDeskHomeTab('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`) : '')
+   + digRow;
+ }
+ box.innerHTML = `${hero}<nav class="nh-tabs" aria-label="Accueil">${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav>${body}`;
  requestAnimationFrame(() => { const a = box.querySelector('.nh-tabs .is-active'), ink = box.querySelector('.nh-ink'); if (a && ink) { ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft}px)`; } });
  nhUpdateBackdrop();
 }
 // Image du film en fond de page (Accueil : dernier ajout net ; Collection / Digital : floutée).
+// L'image de l'accueil s'estompe quand on fait défiler (elle ne reste pas figée derrière le contenu).
+document.addEventListener('scroll', e => {
+ const t = e.target === document ? document.scrollingElement : e.target; if (!t || typeof t.scrollTop !== 'number') return;
+ if (document.documentElement.dataset.tab !== 'home') return;
+ document.documentElement.style.setProperty('--nh-fade', String(Math.max(0, 1 - t.scrollTop / 520).toFixed(3)));
+}, { capture: true, passive: true });
 function nhUpdateBackdrop() {
  let bg = document.getElementById('nhBackdrop');
  if (!bg) { bg = document.createElement('div'); bg.id = 'nhBackdrop'; bg.setAttribute('aria-hidden', 'true'); bg.innerHTML = '<i></i>'; document.body.prepend(bg); }
