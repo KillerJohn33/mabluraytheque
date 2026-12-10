@@ -7529,7 +7529,9 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 .mdv2-facts small, .mdv2-vals small { display: block; font-size: 11px; color: var(--v2-muted, #9aa0a8); } .mdv2-facts b { font-size: 16px; }
 .mdv2-cast { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .mdv2-cast span { width: 62px; flex: none; text-align: center; font-size: 11px; line-height: 1.25; font-weight: 600; }
-.mdv2-cast i { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 50%; font-style: normal; font-size: 15px; font-weight: 700; color: var(--v2-muted, #9aa0a8); background: rgba(var(--rgb-neutral, 255,255,255), .08); }
+.mdv2-cast i img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.mdv2-cast small { display: block; margin-top: 2px; font-weight: 500; color: var(--v2-muted, #9aa0a8); font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mdv2-cast i { overflow: hidden; display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 50%; font-style: normal; font-size: 15px; font-weight: 700; color: var(--v2-muted, #9aa0a8); background: rgba(var(--rgb-neutral, 255,255,255), .08); }
 .mdv2-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
 .mdv2-big b { font-size: 34px; font-weight: 800; letter-spacing: -.03em; } .mdv2-big span { font-size: 13px; color: var(--v2-muted, #9aa0a8); }
 .mdv2-vals { display: grid; grid-template-columns: 1fr 1fr; margin: 14px 0 6px; }
@@ -10307,7 +10309,7 @@ function mdv2Html(movie) {
   <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>${series ? 'La série' : 'Le film'}</h3>
    ${movie.overview ? `<p class="mdv2-syn">${escapeHtml(movie.overview)}</p>` : ''}
    ${facts.length ? `<div class="mdv2-facts">${facts.map(([k, v]) => `<div><small>${k}</small><b>${escapeHtml(v)}</b></div>`).join('')}</div>` : ''}
-   ${cast.length ? `<p class="mdv2-h"><span>Casting</span></p><div class="mdv2-cast">${cast.map(n => `<span><i>${escapeHtml(String(n).split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase())}</i>${escapeHtml(n)}</span>`).join('')}</div>` : ''}
+   ${cast.length ? `<p class="mdv2-h"><span>Casting</span></p><div class="mdv2-cast">${cast.map(n => `<span data-actor="${escapeHtml(String(n))}"><i>${escapeHtml(String(n).split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase())}</i>${escapeHtml(n)}</span>`).join('')}</div>` : ''}
    <p class="mdv2-h"><span>Infos</span></p>
    ${kv(series ? 'Création' : 'Réalisation', movie.director)}${kv('Genres', (movie.genres || []).join(', '))}${kv('Sortie', movie.releaseDate ? new Date(movie.releaseDate + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '')}${movie.originalTitle && normalizeTitleForCompare(movie.originalTitle) !== normalizeTitleForCompare(movie.title) ? kv('Titre original', movie.originalTitle) : ''}${kv('Pays', (movie.countries || []).join(', '))}${kv('Studios', (movie.studios || []).slice(0, 3).join(', '))}${movie.certificationFR ? kv('Âge', /^\d+$/.test(movie.certificationFR) ? `-${movie.certificationFR} ans` : movie.certificationFR) : ''}
    ${plex ? kv('Plex', 'Disponible' + (plexQualityLabel(plex) ? ' · ' + plexQualityLabel(plex) : '')) : ''}
@@ -10330,7 +10332,22 @@ function mdv2Go(btn, key) {
  const sc = mdv2Scroller(root), bar = root.querySelector('.mdv2-bar');
  if (sc && bar) { const top = sc.scrollTop + bar.getBoundingClientRect().top - sc.getBoundingClientRect().top; if (sc.scrollTop > top) sc.scrollTo({ top, behavior: 'smooth' }); }
 }
-function mdv2Init() { const root = document.querySelector('#modalContent .mdv2'); if (root) requestAnimationFrame(() => mdv2Ink(root)); }
+function mdv2Init() { const root = document.querySelector('#modalContent .mdv2'); if (root) { requestAnimationFrame(() => mdv2Ink(root)); mdv2LoadCast(root); } }
+// Photos et rôles des acteurs (TMDB), gardés en mémoire pour ne pas les redemander.
+const mdv2CastCache = new Map();
+function mdv2LoadCast(root) {
+ const movie = collection.find(m => String(m.id) === String(mdv2MovieId)); const tid = movie && (movie.tmdb_id || movie.tmdbId); if (!tid) return;
+ const type = isSeries(movie) ? 'tv' : 'movie', key = type + tid;
+ if (!mdv2CastCache.has(key)) mdv2CastCache.set(key, fetch(`https://api.themoviedb.org/3/${type}/${tid}/credits?api_key=${API_KEY}&language=fr-FR`).then(r => r.ok ? r.json() : {}).then(d => d.cast || []).catch(() => []));
+ mdv2CastCache.get(key).then(list => {
+  const norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  root.querySelectorAll('.mdv2-cast [data-actor]').forEach(el => {
+   const a = list.find(c => norm(c.name) === norm(el.dataset.actor)); if (!a) return;
+   if (a.profile_path) { const img = new Image(); img.alt = ''; img.decoding = 'async'; img.onload = () => { const i = el.querySelector('i'); if (i) { i.textContent = ''; i.appendChild(img); } }; img.src = `https://image.tmdb.org/t/p/w185${a.profile_path}`; }
+   if (a.character && !el.querySelector('small')) el.insertAdjacentHTML('beforeend', `<small>${escapeHtml(a.character)}</small>`);
+  });
+ });
+}
 function mdv2Ink(root) { const a = root?.querySelector('.mdv2-nav .is-active'), ink = root?.querySelector('.mdv2-ink'); if (a && ink) { ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft}px)`; } }
 function mdv2KeepScroll(fn) { const sc = mdv2Scroller(document.querySelector('#modalContent .mdv2')); const y = sc ? sc.scrollTop : 0; fn(); const s2 = mdv2Scroller(document.querySelector('#modalContent .mdv2')); if (s2) s2.scrollTop = y; }
 function mdv2PickEdition(movieId, i) { mdv2EditionIdx = i; mdv2KeepScroll(() => openMovieDetail(movieId, true)); }
