@@ -7803,6 +7803,12 @@ html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection > .installation-heading > div:first-child { display: flex !important; }
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection .installation-empty { padding: 14px !important; min-height: 0 !important; }
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #equipmentList:empty, html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #equipmentFormHome:empty { display: none !important; }
+/* Accueil : bloc « En chiffres » */
+#deskHome .nh-kpis { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)) !important; }
+#deskHome .nh-kpis b { font-size: 20px !important; color: var(--v2-text); }
+/* iPad : vue étagère sur toute la largeur, 10 par rangée */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6):is(.ui-v2,#ip7):is(.ui-v2,#ip8) body :is(#collectionGrid, #wishlistGrid, #digitalGrid).collection-shelf, html.is-ipad .collection-shelf { display: grid !important; grid-template-columns: repeat(10, minmax(0, 1fr)) !important; gap: .6rem !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6):is(.ui-v2,#ip7):is(.ui-v2,#ip8) body .collection-shelf .shelf-item, html.is-ipad .collection-shelf .shelf-item { width: 100% !important; height: auto !important; aspect-ratio: 2 / 3; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -12581,8 +12587,7 @@ function renderDeskHome() {
  const scenes = [...pool0].sort(() => Math.random() - .5).slice(0, 4);
  const est0 = collection.reduce((t, m) => t + (calculateMovieTotals(m).totalEstimated || calculateMovieTotals(m).totalPurchase || 0), 0);
  const pct0 = collection.length ? Math.round(collection.filter(m => m.seen).length / collection.length * 100) : 0;
- const hero = `<div class="nh-scn">${scenes.length ? `<div class="nh-strip" aria-hidden="true">${scenes.map(m => `<i data-id="${escapeHtml(String(m.id))}" style="background-image:url('${safeImageUrl(m.backdrop || m.poster)}')"></i>`).join('')}</div>` : ''}
-  ${latest ? `<div class="nh-kp"><button type="button" onclick="switchTab('collection')"><b>${collection.length}</b><small>œuvre${collection.length > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est0)}</b><small>valeur</small></button><button type="button" onclick="setDeskHomeTab('unseen')"><b>${pct0} %</b><small>vus</small></button></div>` : '<p class="nh-scn-empty">Ajoutez votre premier film avec le bouton « + ».</p>'}</div>`;
+ const hero = '';
  if (deskHomeTab === 'releases') deskHomeTab = 'home';
  const tabs = [['home', 'Accueil'], ['unseen', 'À voir'], ['refs', 'Références']];
  const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -12625,7 +12630,7 @@ function renderDeskHome() {
   const digRow = dig.length ? sec('Sur Plex', lk(`${dig.length} titres`, "switchTab('digital')"), `<div class="dh-posters nh-row">${dig.slice(0, 14).map(d => `<button type="button" class="dh-poster pcard is-digital" onclick="openDigitalDetail('${escapeHtml(String(d.id))}')">${posterCardHTML({ poster: d.posterData || d.poster, title: d.title, top: '<i class="pc-fmt is-plex">Plex</i>', chips: [d.year ? pcChip(String(d.year)) : ''] })}</button>`).join('')}</div>`) : '';
   body = ''
    + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow)
-   + sec('Formats', lk('Statistiques', "switchTab('stats')"), `<div class="nh-fpills">${rows.map(([k, n, c]) => `<button type="button" onclick="switchTab('stats')"><b style="color:${c}">${n}</b><small>${escapeHtml(k)}</small></button>`).join('') || '<p class="dh-empty">Aucune édition.</p>'}</div>`)
+   + sec('En chiffres', lk('Statistiques', "switchTab('stats')"), (() => { const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, n]) => t + n, 0); const others = rows.filter(([k]) => !/4K/i.test(k)); return `<div class="nh-fpills nh-kpis"><button type="button" onclick="switchTab('stats')"><b>${editions}</b><small>éditions</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est || buy)}</b><small>valeur</small></button><button type="button" onclick="switchTab('stats')"><b>${steel}</b><small>Steelbook${steel > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b style="color:#5fb0ff">${k4}</b><small>4K UHD</small></button>${others.map(([k, n, c]) => `<button type="button" onclick="switchTab('stats')"><b style="color:${c}">${n}</b><small>${escapeHtml(k)}</small></button>`).join('')}</div>`; })())
    + (pick.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setDeskHomeTab('unseen')"), `<div class="dh-posters nh-row">${pick.map(m => nhPosterHTML(m)).join('')}</div>`) : '')
    + (refs.length ? sec('Mes références image & son', lk('Toutes', "setDeskHomeTab('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`) : '')
    + digRow;
