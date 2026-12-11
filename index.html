@@ -13342,9 +13342,12 @@ if (countLabel) countLabel.innerText = `${wishlist.length} film${wishlist.length
 
 renderWishlistCalendarGrid();
 
-if (wishlistViewMode === 'list') {
+// iPad : la wishlist s'affiche toujours en liste (vignettes lisibles, calendrier à gauche)
+const wlMode = document.documentElement.classList.contains('is-ipad') ? 'list' : wishlistViewMode;
+
+if (wlMode === 'list') {
 grid.className = "flex flex-col gap-3 coll-list-view";
-} else if (wishlistViewMode === 'shelf') {
+} else if (wlMode === 'shelf') {
 grid.className = "collection-shelf wishlist-shelf";
 } else {
 grid.className = "grid grid-cols-2 gap-4";
@@ -13399,7 +13402,7 @@ card.dataset.quickMovie = m.id;
 
 const priceLabel = totals.totalPurchase > 0 ? `${totals.totalPurchase.toFixed(2)} €` : 'Wishlist';
 
-if (wishlistViewMode === 'shelf') {
+if (wlMode === 'shelf') {
 card.className = "group relative shelf-item overflow-hidden cursor-pointer bg-black border border-pink-500/20 hover:border-pink-400/55 shadow-lg transition-transform";
 card.innerHTML = `
 <img src="${safeImageUrl(m.poster)}" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="${escapeHtml(m.title)}">
@@ -13408,7 +13411,7 @@ card.innerHTML = `
 <h4 class="text-[8px] font-bold text-white truncate min-w-0">${escapeHtml(m.title)}</h4>
 ${wishlistPersonalRatingBadge(m,'w-2.5 h-2.5')}
 </div>`;
-} else if (wishlistViewMode === 'list') {
+} else if (wlMode === 'list') {
 card.className = "wl-row";
 const ofl = ownedFormatsFor(m.tmdb_id || m.tmdbId, isSeries(m));
 const dl = typeof effectiveReleaseDate === 'function' ? effectiveReleaseDate(m) : '';
