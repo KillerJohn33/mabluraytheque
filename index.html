@@ -7820,6 +7820,19 @@ html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #deskHome .nh-
 html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #deskHome .nh-wheel strong { flex: 1; min-height: 0; font-size: 16px; }
 html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #statsVisual { grid-auto-flow: row dense; }
 html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #statsMore .sv-months { grid-column: 1 / -1 !important; }
+/* Badges son bien distincts : Atmos (premium, plein et dégradé), TrueHD (texte fin), DD+ (encadré épais), DD (simple) */
+.mdv2 .mdv2-logo.lg-atmos { height: 30px !important; padding: 0 11px 0 9px; gap: 7px; border: 0 !important; border-radius: 8px; color: #fff !important; background: linear-gradient(135deg, #1b2a6b 0%, #4b2a8f 55%, #0e7490 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.mdv2 .mdv2-logo.lg-atmos svg { width: 22px; height: 13px; flex: none; }
+.mdv2 .mdv2-logo.lg-atmos > span { width: auto !important; color: #fff !important; font-size: inherit !important; display: flex; flex-direction: column; line-height: 1; }
+.mdv2 .mdv2-logo.lg-atmos small { font-size: 6.5px; letter-spacing: .32em; opacity: .85; }
+.mdv2 .mdv2-logo.lg-atmos b { font-size: 13px; letter-spacing: .16em; }
+.mdv2 .mdv2-logo.lg-truehd { flex-direction: column; justify-content: center; gap: 0; line-height: 1; }
+.mdv2 .mdv2-logo.lg-truehd small { font-size: 6.5px; letter-spacing: .3em; }
+.mdv2 .mdv2-logo.lg-truehd b { font-size: 12px; font-weight: 500 !important; font-style: italic; letter-spacing: .02em; }
+.mdv2 .mdv2-logo.lg-ddp { border-width: 2px !important; }
+.mdv2 .mdv2-logo.lg-ddp b { font-size: 12.5px; }
+.mdv2 .mdv2-logo.lg-dd { border-style: dashed !important; }
+.mdv2 .mdv2-logo.lg-dd b { font-size: 12px; font-weight: 600 !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -10603,10 +10616,10 @@ function mdv2Badges(text) {
  if (/dolby\s*vision/i.test(t)) out.push(B('', 'DOLBY<br>VISION', 1));
  if (/hdr10\+/i.test(t)) out.push(B('HDR10+', ''));
  else if (/hdr10/i.test(t)) out.push(B('HDR10', ''));
- if (/atmos/i.test(t)) out.push(B('', 'DOLBY<br>ATMOS', 1));
- else if (/true\s*hd/i.test(t)) out.push(B('', 'DOLBY<br>TRUEHD', 1));
- else if (/digital\s*(plus|\+)|dd\+|e-?ac-?3/i.test(t)) out.push(B('', 'DOLBY<br>DIGITAL+', 1));
- else if (/dolby\s*digital|\bac-?3\b|\bdd\b/i.test(t)) out.push(B('', 'DOLBY<br>DIGITAL', 1));
+ if (/atmos/i.test(t)) out.push('<span class="mdv2-logo lg-atmos"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 13a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 13a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span><small>DOLBY</small><b>ATMOS</b></span></span>');
+ else if (/true\s*hd/i.test(t)) out.push('<span class="mdv2-logo lg-truehd"><small>DOLBY</small><b>TrueHD</b></span>');
+ else if (/digital\s*(plus|\+)|dd\+|e-?ac-?3/i.test(t)) out.push('<span class="mdv2-logo lg-ddp"><b>DD+</b><small>DIGITAL PLUS</small></span>');
+ else if (/dolby\s*digital|\bac-?3\b|\bdd\b/i.test(t)) out.push('<span class="mdv2-logo lg-dd"><b>DD</b><small>DIGITAL</small></span>');
  if (/dts\s*:?\s*x\b/i.test(t)) out.push(B('DTS:X', ''));
  else if (/dts-?hd/i.test(t)) out.push(B('DTS-HD', /\bma\b|master/i.test(t) ? 'MASTER AUDIO' : ''));
  else if (/\bdts\b/i.test(t)) out.push(B('DTS', ''));
