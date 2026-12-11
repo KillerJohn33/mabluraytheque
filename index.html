@@ -7547,23 +7547,10 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
  .mdv2-ht h2 { font-size: 34px; } .mdv2-poster { width: 92px; }
  .mdv2-bar { padding: 0 28px; } .mdv2-body { padding: 0 28px 28px; } .mdv2-acts { left: 24px; top: 18px; }
 }
-
-/* ——— Nouvelle interface (accueil, fond d'image, onglets soulignés) ——— */
-#nhBackdrop { position: fixed; z-index: 0; top: 0; left: var(--nh-left, 0); right: 0; height: 74vh; pointer-events: none; opacity: 0; transition: opacity .45s ease; }
-#nhBackdrop i { position: absolute; inset: 0; background: center top / cover no-repeat; }
-#nhBackdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--rgb-bg), .12) 0, rgba(var(--rgb-bg), .4) 30%, rgba(var(--rgb-bg), .82) 58%, rgb(var(--rgb-bg)) 92%); }
-html[data-tab="home"] #nhBackdrop:not(.is-empty) { opacity: var(--nh-fade, 1); transition: none; }
-html:is([data-tab="collection"], [data-tab="digital"]) #nhBackdrop:not(.is-empty) { opacity: .5; height: 56vh; -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent); mask-image: linear-gradient(180deg, #000 35%, transparent); }
-html:is([data-tab="collection"], [data-tab="digital"]) #nhBackdrop i { filter: blur(44px) saturate(1.3); transform: scale(1.25); }
-html.desk-v2 #nhBackdrop { --nh-left: var(--ds-w, 256px); }
 body > main, body > header, #deskTop, #deskMain { position: relative; z-index: 1; }
+/* ——— Nouvelle interface (accueil, onglets soulignés) ——— */
 #deskHome, #tabCollection, #tabDigital, #tabWishlist, #tabStats, #tabSettings, #tabReleases { position: relative; z-index: 1; }
 /* Accueil */
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero { padding: 150px 0 0; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero small { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.78); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero h1 { margin: 4px 0 6px; font-size: 32px; line-height: 1.05; font-weight: 800; letter-spacing: -.025em; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero p { margin: 0; font-size: 14px; color: rgba(255,255,255,.85); text-shadow: 0 1px 8px rgba(0,0,0,.55); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body.theme-light #deskHome .nh-hero :is(small, h1, p) { color: var(--v2-text); text-shadow: 0 1px 10px rgba(255,255,255,.6); }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-btns { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; color: #fff; background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-btn.is-main { background: #fff; color: #000; box-shadow: none; }
@@ -7574,17 +7561,7 @@ html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ink { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; border-radius: 2px; background: var(--v2-text); transition: transform 360ms cubic-bezier(.32,1.28,.5,1), width 360ms cubic-bezier(.32,1.28,.5,1); }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row { display: flex !important; gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row .dh-poster { flex: none; width: 132px; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sum { margin-top: 26px; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sumhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sumhead h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sumhead button { border: 0; background: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--v2-muted); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-stat { display: flex; align-items: center; gap: 16px; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ring { width: 54px; height: 54px; flex: none; border-radius: 50%; -webkit-mask: radial-gradient(farthest-side, transparent 70%, #000 71%); mask: radial-gradient(farthest-side, transparent 70%, #000 71%); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--v2-muted); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-legend span { display: inline-flex; align-items: center; gap: 6px; } #deskHome .nh-legend i { width: 8px; height: 8px; border-radius: 50%; } #deskHome .nh-legend b { color: var(--v2-text); }
-html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero { padding-top: 190px; } html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero h1 { font-size: 46px; }
-html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row .dh-poster { width: 158px; }
-html.is-ipad:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero { padding-top: 200px; } html.is-ipad:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-hero h1 { font-size: 40px; } html.is-ipad:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row .dh-poster { width: 150px; }
+html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row .dh-poster { width: 158px; } html.is-ipad:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-row .dh-poster { width: 150px; }
 /* Onglets Ma collection / Digital et Ma wishlist / Sorties : soulignés, comme la fiche film */
 html.ui-v2 body .tab-switcher { background: transparent !important; box-shadow: none !important; border: 0 !important; border-bottom: 1px solid rgba(var(--rgb-neutral), .14) !important; border-radius: 0 !important; padding: 0 !important; display: flex !important; justify-content: flex-start !important; gap: 24px !important; }
 html.ui-v2 body .tab-switcher .choice-option { flex: none !important; width: auto !important; min-height: 0 !important; padding: 10px 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; font-size: 15px !important; font-weight: 600 !important; color: var(--v2-muted) !important; }
@@ -7617,30 +7594,10 @@ html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-sechead h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.015em; color: var(--v2-text); }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-link { border: 0; background: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--v2-muted); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile { text-align: left; border: 0; cursor: pointer; font: inherit; padding: 14px 16px; border-radius: 18px; color: var(--v2-text); background: rgba(var(--rgb-neutral), .08); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral), .1); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile small { font-size: 12px; font-weight: 600; color: var(--v2-muted); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile b { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile span { font-size: 12px; color: var(--v2-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile em { font-style: normal; font-weight: 700; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile .up { color: var(--v2-green, #34c759); } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tile .down { color: var(--v2-red, #ff453a); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-progress { display: block; height: 6px; margin-top: 6px; border-radius: 6px; background: rgba(var(--rgb-neutral), .16); overflow: hidden; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-progress i { display: block; height: 100%; border-radius: 6px; background: var(--v2-green, #34c759); }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-cols { display: grid; grid-template-columns: 1fr; gap: 0 18px; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-card { border-radius: 18px; padding: 8px 14px; background: rgba(var(--rgb-neutral), .06); box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral), .09); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--v2-text); text-align: left; border-top: 1px solid rgba(var(--rgb-neutral), .08); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li:first-child { border-top: 0; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li img { width: 38px; height: 56px; object-fit: cover; border-radius: 7px; flex: none; background: rgba(var(--rgb-neutral), .1); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li span { flex: 1; min-width: 0; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li small { font-size: 12px; color: var(--v2-muted); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li > b { flex: none; text-align: center; font-size: 18px; font-weight: 800; line-height: 1; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-li > b small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt { display: flex; align-items: center; gap: 18px; padding: 16px; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt > div { flex: 1; min-width: 0; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt p { display: flex; align-items: center; gap: 9px; margin: 0; padding: 5px 0; font-size: 14px; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt p i { width: 9px; height: 9px; border-radius: 50%; flex: none; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt p span { flex: 1; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-fmt p b { color: var(--v2-muted); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ring.big { width: 104px; height: 104px; position: relative; -webkit-mask: none; mask: none; display: grid; place-items: center; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ring.big::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: rgb(var(--rgb-bg)); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ringtxt { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.1; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ringtxt b { font-size: 22px; font-weight: 800; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ringtxt small { font-size: 10.5px; color: var(--v2-muted); }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-ring.big { grid-template-rows: auto auto; align-content: center; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-grid .dh-poster { width: auto !important; }
-@media (min-width: 768px) { html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-cols { grid-template-columns: 1.3fr 1fr; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; } }
+@media (min-width: 768px) { html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-cols { grid-template-columns: 1.3fr 1fr; } html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; } }
 /* iPad : petit dock flottant en verre en bas (libellé sur la rubrique active seulement) */
 html.is-ipad body #bottomNav.mobile-bottom-nav { top: auto !important; bottom: max(18px, env(safe-area-inset-bottom)) !important; position: fixed !important; z-index: 60 !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: auto !important; max-width: calc(100vw - 40px) !important; height: 56px !important; padding: 6px !important; gap: 4px !important; border-radius: 999px !important; display: flex !important; justify-content: center !important; background: rgba(var(--rgb-bg), .62) !important; -webkit-backdrop-filter: blur(24px) saturate(1.4) !important; backdrop-filter: blur(24px) saturate(1.4) !important; box-shadow: inset 0 0 0 1px rgba(var(--rgb-neutral), .14), 0 16px 40px rgba(0,0,0,.35) !important; }
 html.is-ipad body #bottomNav.mobile-bottom-nav { flex-direction: row !important; flex-wrap: nowrap !important; grid-template-columns: none !important; align-items: center !important; }
@@ -7655,19 +7612,8 @@ html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(
 html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-space .ds-item .ds-l, html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item .ds-l { font-size: 13.5px !important; font-weight: 500 !important; color: inherit !important; }
 html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item, html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-space .ds-item { color: var(--v2-muted) !important; }
 html.desk-v2:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskSide .ds-formats .ds-item.on { color: var(--v2-text) !important; }
-/* Accueil : en-tête « mur d'affiches » (remplace le grand bandeau du dernier film) */
-#nhBackdrop { display: none !important; }
-#deskHome .nh-hero2 { position: relative; z-index: 1; overflow: hidden; margin: 0 0 6px; padding: 96px 0 6px; }
-#deskHome .nh-wall { position: absolute; inset: -40px -30px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); grid-auto-rows: 117px; gap: 8px; transform: rotate(-6deg); opacity: .5; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 10%, transparent 92%); mask-image: linear-gradient(180deg, #000 10%, transparent 92%); }
-#deskHome .nh-wall img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
-#deskHome .nh-hero2-txt { position: relative; }
-#deskHome .nh-hero2 small { font-size: 13px; font-weight: 600; color: var(--v2-muted, rgba(var(--rgb-neutral),.7)); }
-#deskHome .nh-hero2 h1 { margin: 2px 0 6px; font-size: 32px; line-height: 1.05; font-weight: 800; letter-spacing: -.025em; color: var(--v2-text); text-shadow: 0 2px 18px rgb(var(--rgb-bg)); }
-#deskHome .nh-hero2 p { margin: 0; font-size: 14px; color: var(--v2-text); opacity: .85; text-shadow: 0 1px 10px rgb(var(--rgb-bg)); }
-html.desk-v2 #deskHome .nh-hero2 { padding-top: 130px; } html.desk-v2 #deskHome .nh-hero2 h1 { font-size: 44px; }
-html.desk-v2 #deskHome .nh-wall, html.is-ipad #deskHome .nh-wall { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); grid-auto-rows: 156px; }
 /* Style de vignettes A « Verre dépoli » : tuiles de stats et cartes de sorties (les affiches gardent leur style) */
-html:is(.ui-v2,#vb1):is(.ui-v2,#vb2):is(.ui-v2,#vb3):is(.ui-v2,#vb4):is(.ui-v2,#vb5):is(.ui-v2,#vb6):is(.ui-v2,#vb7):is(.ui-v2,#vb8) body :is(#deskHome .nh-tile, #deskHome .nh-card, .sv-kpi, .sv-rank, .sv-card, .ov-ring-card, .release-card, .edition-card, :is(#tabWishlist, #tabCollection, #tabDigital, #tabStats, #tabSettings, #tabHome) :is(.glass-card, .app-empty-state, .modern-panel, .wishlist-filter-card, .space-options-panel, .installation-panel, .home-widget-panel)) { border-radius: 18px !important; background: rgba(var(--rgb-neutral), .07) !important; -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); box-shadow: none !important; border: 0 !important; outline: 0 !important; }
+html:is(.ui-v2,#vb1):is(.ui-v2,#vb2):is(.ui-v2,#vb3):is(.ui-v2,#vb4):is(.ui-v2,#vb5):is(.ui-v2,#vb6):is(.ui-v2,#vb7):is(.ui-v2,#vb8) body :is(.sv-kpi, .sv-rank, .sv-card, .ov-ring-card, .release-card, .edition-card, :is(#tabWishlist, #tabCollection, #tabDigital, #tabStats, #tabSettings, #tabHome) :is(.glass-card, .app-empty-state, .modern-panel, .wishlist-filter-card, .space-options-panel, .installation-panel, .home-widget-panel)) { border-radius: 18px !important; background: rgba(var(--rgb-neutral), .07) !important; -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); box-shadow: none !important; border: 0 !important; outline: 0 !important; }
 /* Fiche : prix de chaque édition */
 .mdv2-edprices { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
 .mdv2-edprices button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 14px; border: 0; border-radius: 14px; font: inherit; text-align: left; cursor: pointer; color: var(--v2-text); background: rgba(var(--rgb-neutral), .07); box-shadow: none; }
@@ -7675,32 +7621,16 @@ html:is(.ui-v2,#vb1):is(.ui-v2,#vb2):is(.ui-v2,#vb3):is(.ui-v2,#vb4):is(.ui-v2,#
 .mdv2-edprices span { min-width: 0; } .mdv2-edprices strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mdv2-edprices small { display: block; font-size: 11.5px; font-weight: 500; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
 .mdv2-edprices b { flex: none; text-align: right; font-size: 16px; }
-/* Accueil « Bandeau de scènes » */
-#deskHome .nh-scn { position: relative; z-index: 1; margin: 0 0 8px; }
-#deskHome .nh-strip { display: flex; gap: 4px; height: 150px; margin: 0 -16px; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
-#deskHome .nh-strip i { flex: 1; min-width: 0; background: center / cover no-repeat; transition: opacity .6s ease; }
-#deskHome .nh-scn-head { position: relative; display: flex; align-items: center; gap: 12px; margin-top: -34px; }
-#deskHome .nh-scn-logo { flex: none; width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-neutral), .09); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
-#deskHome .nh-scn-logo svg { width: 26px; height: 26px; }
-#deskHome .nh-scn-head small { font-size: 12px; font-weight: 600; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
-#deskHome .nh-scn-head h1 { margin: 1px 0 0; font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: var(--v2-text); }
-#deskHome .nh-kp { display: flex; gap: 22px; margin-top: 14px; }
-#deskHome .nh-kp button, #deskHome .nh-fpills button { border: 0; background: none; padding: 0; font: inherit; color: var(--v2-text); text-align: left; cursor: pointer; }
-#deskHome .nh-kp b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
-#deskHome :is(.nh-kp, .nh-fpills) small { display: block; font-size: 11.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
-#deskHome .nh-scn-empty { margin: 12px 0 0; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#deskHome .nh-fpills button { border: 0; background: none; padding: 0; font: inherit; color: var(--v2-text); text-align: left; cursor: pointer; }
+#deskHome .nh-fpills small { display: block; font-size: 11.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
 #deskHome .nh-fpills { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
 #deskHome .nh-fpills button { text-align: center; padding: 10px 8px; border-radius: 16px; background: rgba(var(--rgb-neutral), .07); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
 #deskHome .nh-fpills b { display: block; font-size: 19px; font-weight: 800; }
-html:is(.desk-v2, .is-ipad) #deskHome .nh-strip { height: 210px; margin: 0; border-radius: 18px; overflow: hidden; }
-html:is(.desk-v2, .is-ipad) #deskHome .nh-scn-head { margin-top: -40px; padding-left: 18px; } html:is(.desk-v2, .is-ipad) #deskHome .nh-kp { padding-left: 18px; }
-html.desk-v2 #deskHome .nh-scn-head h1 { font-size: 34px; } html.desk-v2 #deskHome .nh-kp b { font-size: 26px; } html.desk-v2 #deskHome .nh-kp small { font-size: 13px; } html.desk-v2 #deskHome .nh-kp { gap: 32px; }
 /* Wishlist harmonisée avec le reste de l'app */
 #wishlistTotalCount.wish-count { color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); }
 #tabWishlist :is(.wishlist-filter-toggle, .wishlist-calendar-toggle) { color: var(--v2-text) !important; }
 /* Accueil : moins d'espace autour des onglets Accueil / À voir / Références */
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome { row-gap: 0 !important; gap: 0 !important; }
-html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-scn { margin-bottom: 0; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tabs { margin: 18px 0 0; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tabs + * { margin-top: 16px !important; }
 html:is(.ui-v2,#nh1):is(.ui-v2,#nh2):is(.ui-v2,#nh3):is(.ui-v2,#nh4):is(.ui-v2,#nh5):is(.ui-v2,#nh6):is(.ui-v2,#nh7):is(.ui-v2,#nh8) body #deskHome .nh-tabs + .nh-sec .nh-sechead { margin-top: 0 !important; }
@@ -7757,8 +7687,6 @@ html:not(.desk-v2) #detailModal.detail-modal-closing[data-swiped] > div { animat
 @keyframes dmSheetOut { to { transform: translateY(55%) scale(.92); opacity: 0; border-radius: 36px; } }
 @keyframes dmBackOut { to { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) { html:not(.desk-v2) #detailModal.detail-modal-closing, html:not(.desk-v2) #detailModal.detail-modal-closing > div { animation: none !important; } }
-/* Accueil : chiffres clés juste sous le bandeau (plus de titre en doublon) */
-#deskHome .nh-kp { margin-top: -18px; position: relative; }
 /* iPad : barre de navigation plus fine et plus moderne */
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #bottomNav.mobile-bottom-nav { padding: 4px !important; gap: 2px !important; border-radius: 999px !important; border: 0 !important; background: rgba(var(--rgb-neutral), .1) !important; -webkit-backdrop-filter: blur(30px) saturate(1.8) !important; backdrop-filter: blur(30px) saturate(1.8) !important; box-shadow: 0 12px 32px rgba(0,0,0,.35), inset 0 0 0 .5px rgba(255,255,255,.12) !important; }
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #bottomNav .bottom-nav-btn { min-height: 36px !important; height: 36px !important; padding: 0 16px !important; border: 0 !important; border-radius: 999px !important; gap: 7px !important; }
@@ -7787,8 +7715,7 @@ html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(
 html body .pcard .pc-ref { gap: 5px !important; padding: 5px 8px !important; border-radius: 9px !important; background: rgba(0,0,0,.62) !important; }
 html body .pcard .pc-ref b { font-size: 15px !important; line-height: 1 !important; display: inline-flex; align-items: center; }
 html body .pcard .pc-ref .ref-ic { width: 16px; height: 16px; }
-/* iPad : chiffres clés de l'accueil un peu plus bas, sous le bandeau */
-html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #deskHome .nh-kp { margin-top: 14px !important; }
+/* iPad : chiffres clés de l'accueil un peu plus bas { margin-top: 14px !important; }
 /* iPad : la page occupe toute la largeur (pas de bande noire) */
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body > main { width: auto !important; max-width: none !important; margin-left: 16px !important; margin-right: 16px !important; }
 /* iPad : rubriques de Mon espace en onglets soulignés, comme l'accueil */
@@ -11293,7 +11220,6 @@ let currentTab = 'home';
 function switchTab(tab) {
 currentTab = tab;
 document.documentElement.dataset.tab = tab;
-if (typeof nhUpdateBackdrop === 'function' && typeof collection !== 'undefined') try { nhUpdateBackdrop(); } catch (e) {}
 if (tab !== 'home') document.documentElement.classList.remove('desk-adding');
 ['tabHome', 'tabCollection', 'tabWishlist', 'tabDigital', 'tabStats', 'tabSettings'].forEach(id => {
 const el = document.getElementById(id);
@@ -12560,17 +12486,6 @@ function nhPosterHTML(m, extraChip = '') {
  const y = m.releaseDate ? String(m.releaseDate).slice(0, 4) : '';
  return `<button type="button" class="dh-poster pcard" data-quick-movie="${escapeHtml(String(m.id))}" onclick='openMovieDetail(${JSON.stringify(m.id)})'>${posterCardHTML({ poster: m.poster, title: m.title, top: pcFormatTag(m), chips: [extraChip || (y ? pcChip(escapeHtml(y)) : ''), m.seen ? pcChip('Vu', 'is-seen') : ''] })}</button>`;
 }
-// Bandeau de scènes : roulement aléatoire parmi les films les mieux notés (fondu doux toutes les 15 s)
-setInterval(() => {
- if (document.hidden || document.documentElement.dataset.tab !== 'home') return;
- const strip = document.querySelector('#deskHome .nh-strip'), pool = window.nhScenePool || []; if (!strip || pool.length <= 4) return;
- const cells = [...strip.children], shown = new Set(cells.map(c => c.dataset.id));
- const next = pool.filter(m => !shown.has(String(m.id))); if (!next.length) return;
- const cell = cells[Math.floor(Math.random() * cells.length)], m = next[Math.floor(Math.random() * next.length)];
- const url = safeImageUrl(m.backdrop || m.poster), img = new Image();
- img.onload = () => { cell.style.opacity = '0'; setTimeout(() => { cell.style.backgroundImage = `url('${url}')`; cell.dataset.id = String(m.id); cell.style.opacity = '1'; }, 600); };
- img.src = url;
-}, 15000);
 function setDeskHomeTab(tab) { deskHomeTab = tab; renderDeskHome(); }
 function renderDeskHome() {
  const tab = document.getElementById('tabHome'); if (!tab) return;
@@ -12578,54 +12493,24 @@ function renderDeskHome() {
  if (!box) { box = document.createElement('section'); box.id = 'deskHome'; box.setAttribute('aria-label', 'Accueil'); tab.before(box); }
  const eur = v => (Number(v) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
  const sorted = [...collection].sort((a, b) => new Date(b.addedAt || 0) - new Date(a.addedAt || 0));
- const latest = sorted[0];
- const h = new Date().getHours(), hello = h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour';
- const nhRate = m => Number(m.personalRating ?? m.userRating ?? m.myRating ?? m.imdbUserRating) || Number(m.imdbRating || m.voteAverage) || 0;
- const topPool = [...collection].filter(m => (m.backdrop || m.poster) && nhRate(m) > 0).sort((a, b) => nhRate(b) - nhRate(a)).slice(0, 24);
- const pool0 = topPool.length >= 4 ? topPool : sorted.filter(m => m.backdrop || m.poster);
- window.nhScenePool = pool0;
- const scenes = [...pool0].sort(() => Math.random() - .5).slice(0, 4);
- const est0 = collection.reduce((t, m) => t + (calculateMovieTotals(m).totalEstimated || calculateMovieTotals(m).totalPurchase || 0), 0);
- const pct0 = collection.length ? Math.round(collection.filter(m => m.seen).length / collection.length * 100) : 0;
- const hero = '';
- if (deskHomeTab === 'releases') deskHomeTab = 'home';
  const tabs = [['home', 'Accueil'], ['unseen', 'À voir'], ['refs', 'Références']];
- const today = new Date(); today.setHours(0, 0, 0, 0);
- const events = (typeof homeCalendarEvents === 'function' ? homeCalendarEvents() : []).filter(e => new Date(e.date + 'T12:00:00') >= today);
  const grid = list => `<div class="nh-grid">${list}</div>`;
  const sec = (title, link, body, cls = '') => `<section class="nh-sec ${cls}"><div class="nh-sechead"><h2>${title}</h2>${link || ''}</div>${body}</section>`;
  const lk = (label, js) => `<button type="button" class="nh-link" onclick="${js}">${label} ›</button>`;
  let row = '';
- if (deskHomeTab === 'releases') {
-  row = events.length ? grid(events.slice(0, 30).map(e => { const m = collection.find(x => x.id === e.movieId) || wishlist.find(x => x.id === e.movieId) || { id: e.movieId, title: e.title, poster: e.poster }; const d = new Date(e.date + 'T12:00:00'); return nhPosterHTML(m, pcChip(d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), 'is-price')); }).join('')) : '<p class="dh-empty">Aucune sortie à venir dans votre wishlist.</p>';
- } else if (deskHomeTab !== 'home') {
+ if (deskHomeTab !== 'home') {
   const list = deskHomeTab === 'unseen' ? sorted.filter(m => !m.seen) : sorted.filter(m => m.refImage || m.refSound);
   row = list.length ? grid(list.slice(0, 60).map(m => nhPosterHTML(m)).join('')) : `<p class="dh-empty">${deskHomeTab === 'refs' ? 'Aucune référence pour l’instant : allumez ★ ou ♪ dans la fiche d’un film.' : 'Tout est vu, bravo !'}</p>`;
  }
  const counts = {}; let total = 0, est = 0, buy = 0;
  collection.forEach(m => { const t = calculateMovieTotals(m); est += t.totalEstimated; buy += t.totalPurchase; (m.editions || []).forEach(e => { const k = deskFormatKey(e.format); counts[k] = (counts[k] || 0) + 1; total++; }); });
  const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, n, (DESK_FORMATS.find(f => f[0] === k) || [, , 'rgba(var(--rgb-neutral),.45)'])[2]]);
- let acc = 0; const stops = rows.map(([, n, c]) => { const a = acc / total * 360, b = (acc += n) / total * 360; return `${c} ${a}deg ${b}deg`; }).join(',');
- const seen = collection.filter(m => m.seen).length, pct = collection.length ? Math.round(seen / collection.length * 100) : 0;
- const sum = `<div class="nh-sum"><div class="nh-sumhead"><h2>Ma collection</h2><button type="button" onclick="switchTab('collection')">${collection.length} film${collection.length > 1 ? 's' : ''} · ${eur(est || buy)} ›</button></div>
-  <div class="nh-stat"><span class="nh-ring" style="background:${total ? `conic-gradient(${stops})` : 'rgba(var(--rgb-neutral),.2)'}"></span><span class="nh-legend">${rows.map(([k, n, c]) => `<span><i style="background:${c}"></i>${escapeHtml(k)} <b>${n}</b></span>`).join('')}<span><i style="background:var(--v2-green,#34c759)"></i>Vus <b>${pct} %</b></span></span></div></div>`;
  let body = row;
  if (deskHomeTab === 'home') {
-  const monthAgo = Date.now() - 30 * 86400000;
   let editions = 0, steel = 0; collection.forEach(m => (m.editions || []).forEach(e => { editions++; if (String(e.editionType || '').toLowerCase() === 'steelbook') steel++; }));
-  const recentCount = collection.filter(m => new Date(m.addedAt || 0).getTime() >= monthAgo).length;
-  const gain = est - buy;
-  const tiles = `<div class="nh-tiles">
-   <button type="button" class="nh-tile" onclick="switchTab('collection')"><small>Œuvres</small><b>${collection.length}</b><span>${recentCount ? `+${recentCount} ce mois-ci` : 'Aucun ajout ce mois-ci'}</span></button>
-   <button type="button" class="nh-tile" onclick="switchTab('stats')"><small>Éditions</small><b>${editions}</b><span>${steel ? `dont ${steel} Steelbook${steel > 1 ? 's' : ''}` : '&nbsp;'}</span></button>
-   <button type="button" class="nh-tile" onclick="switchTab('stats')"><small>Valeur estimée</small><b>${eur(est || buy)}</b><span>${buy ? `${eur(buy)} d’achats${est ? ` · <em class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${eur(Math.abs(gain))}</em>` : ''}` : '&nbsp;'}</span></button>
-   <button type="button" class="nh-tile" onclick="setDeskHomeTab('unseen')"><small>Films vus</small><b>${pct} %</b><span class="nh-progress"><i style="width:${pct}%"></i></span></button>
-  </div>`;
   const recentRow = `<div class="dh-posters nh-row">${sorted.slice(0, 16).map(m => nhPosterHTML(m)).join('') || '<p class="dh-empty">Ajoutez votre premier film.</p>'}</div>`;
   const unseen = sorted.filter(m => !m.seen); const pick = [...unseen].sort(() => Math.random() - .5).slice(0, 10);
   const refs = sorted.filter(m => m.refImage || m.refSound);
-  const rel = `<div class="nh-card nh-list">${events.length ? events.slice(0, 5).map(e => { const d = new Date(e.date + 'T12:00:00'); return `<button type="button" class="nh-li" onclick='openMovieDetail(${JSON.stringify(e.movieId)})'><img src="${safeImageUrl(e.poster)}" alt="" loading="lazy" decoding="async"><span><strong>${escapeHtml(e.title)}</strong><small>${escapeHtml(e.detail || e.label || '')}</small></span><b>${d.getDate()}<small>${d.toLocaleDateString('fr-FR', { month: 'short' })}</small></b></button>`; }).join('') : '<p class="dh-empty">Aucune sortie prévue pour les films de votre wishlist.</p>'}</div>`;
-  const fmtCard = `<div class="nh-card nh-fmt"><span class="nh-ring big" style="background:${total ? `conic-gradient(${stops})` : 'rgba(var(--rgb-neutral),.2)'}"><span class="nh-ringtxt"><b>${total}</b><small>éditions</small></span></span><div>${rows.map(([k, n, c]) => `<p><i style="background:${c}"></i><span>${escapeHtml(k)}</span><b>${n}</b></p>`).join('') || '<p class="dh-empty">Aucune édition.</p>'}</div></div>`;
   const dig = Array.isArray(typeof digitalLibrary !== 'undefined' ? digitalLibrary : null) ? digitalLibrary : [];
   const digRow = dig.length ? sec('Sur Plex', lk(`${dig.length} titres`, "switchTab('digital')"), `<div class="dh-posters nh-row">${dig.slice(0, 14).map(d => `<button type="button" class="dh-poster pcard is-digital" onclick="openDigitalDetail('${escapeHtml(String(d.id))}')">${posterCardHTML({ poster: d.posterData || d.poster, title: d.title, top: '<i class="pc-fmt is-plex">Plex</i>', chips: [d.year ? pcChip(String(d.year)) : ''] })}</button>`).join('')}</div>`) : '';
   body = ''
@@ -12635,32 +12520,9 @@ function renderDeskHome() {
    + (refs.length ? sec('Mes références image & son', lk('Toutes', "setDeskHomeTab('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`) : '')
    + digRow;
  }
- box.innerHTML = `${hero}<nav class="nh-tabs" aria-label="Accueil">${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav>${body}`;
+ box.innerHTML = `<nav class="nh-tabs" aria-label="Accueil">${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav>${body}`;
  requestAnimationFrame(() => { const a = box.querySelector('.nh-tabs .is-active'), ink = box.querySelector('.nh-ink'); if (a && ink) { ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft}px)`; } });
- nhUpdateBackdrop();
 }
-// Image du film en fond de page (Accueil : dernier ajout net ; Collection / Digital : floutée).
-// L'image de l'accueil s'estompe quand on fait défiler (elle ne reste pas figée derrière le contenu).
-document.addEventListener('scroll', e => {
- const t = e.target === document ? document.scrollingElement : e.target; if (!t || typeof t.scrollTop !== 'number') return;
- if (document.documentElement.dataset.tab !== 'home') return;
- document.documentElement.style.setProperty('--nh-fade', String(Math.max(0, 1 - t.scrollTop / 520).toFixed(3)));
-}, { capture: true, passive: true });
-function nhUpdateBackdrop() {
- let bg = document.getElementById('nhBackdrop');
- if (!bg) { bg = document.createElement('div'); bg.id = 'nhBackdrop'; bg.setAttribute('aria-hidden', 'true'); bg.innerHTML = '<i></i>'; document.body.prepend(bg); }
- const sorted = [...collection].sort((a, b) => new Date(b.addedAt || 0) - new Date(a.addedAt || 0));
- const m = sorted.find(x => x.backdrop) || sorted[0];
- const url = m ? safeImageUrl(m.backdrop || m.poster) : '';
- const img = bg.querySelector('i');
- if (url && img.dataset.src !== url) { img.dataset.src = url; img.style.backgroundImage = `url('${url}')`; }
- bg.classList.toggle('is-empty', !url);
- const root = document.documentElement;
- if (!root.dataset.tab) root.dataset.tab = currentTab || 'home';
- const sc = (typeof getAppScroller === 'function' && getAppScroller()) || document.scrollingElement;
- root.style.setProperty('--nh-fade', String(Math.max(0, 1 - ((sc && sc.scrollTop) || 0) / 520).toFixed(3)));
-}
-
 function pickRandomMovie() {
 if (collection.length === 0) return showToast("Votre collection est vide.");
 const filter = document.getElementById('randomFilter').value;
