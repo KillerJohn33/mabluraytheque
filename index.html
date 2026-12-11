@@ -7492,7 +7492,6 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 .mdv2-ht p { margin: 6px 0 0; font-size: 13px; color: rgba(255,255,255,.82); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 .mdv2-refline { display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 700; font-size: 12.5px !important; }
 .mdv2 .g { color: rgb(245,199,107); } .mdv2 .c { color: rgb(var(--rgb-accent)); }
-.mdv2-poster { flex: none; width: 70px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 9px; box-shadow: 0 12px 26px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.14); }
 .mdv2-bar { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid rgba(var(--rgb-neutral, 255,255,255), .1); }
 .mdv2-nav { position: relative; display: flex; gap: 20px; flex: 1; min-width: 0; }
 .mdv2-nav button { padding: 11px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: var(--v2-muted, #9aa0a8); transition: color .2s ease; }
@@ -7544,8 +7543,7 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 /* iPad et ordinateur : image plus haute, Technique et Film côte à côte, Prix sous Technique */
 @media (min-width: 768px) {
  .mdv2-hero { min-height: 240px; padding: 64px 28px 16px; }
- .mdv2-ht h2 { font-size: 34px; } .mdv2-poster { width: 92px; }
- .mdv2-bar { padding: 0 28px; } .mdv2-body { padding: 0 28px 28px; } .mdv2-acts { left: 24px; top: 18px; }
+ .mdv2-ht h2 { font-size: 34px; } .mdv2-bar { padding: 0 28px; } .mdv2-body { padding: 0 28px 28px; } .mdv2-acts { left: 24px; top: 18px; }
 }
 body > main, body > header, #deskTop, #deskMain { position: relative; z-index: 1; }
 /* ——— Nouvelle interface (accueil, onglets soulignés) ——— */
@@ -10479,7 +10477,6 @@ function mdv2Html(movie) {
   <div class="mdv2-acts">${movie.isWishlist ? `<button type="button" class="mdv2-act ${movie.preordered ? 'is-seen' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="Précommande">${ic('package', 'w-4 h-4')}<span class="mdv2-lbl">${movie.preordered ? 'Précommandé' : 'Précommander'}</span></button><button type="button" class="mdv2-act" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-4 h-4')}<span class="mdv2-lbl">Acheté</span></button>` : `<button type="button" class="mdv2-act ${movie.seen ? 'is-seen' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-4 h-4')}<span class="mdv2-lbl">${movie.seen ? 'Vu' : 'Non vu'}</span></button>`}<button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
   <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
   ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg> Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
-  ${movie.poster ? `<img class="mdv2-poster" src="${safeImageUrl(movie.poster)}" alt="" onerror="this.remove()">` : ''}
  </header>
  <div class="mdv2-bar">
   <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="mdv2Go(this,'film')">${series ? 'Série' : 'Film'}</button><button type="button" class="${on('prix')}" onclick="mdv2Go(this,'prix')">Prix</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
