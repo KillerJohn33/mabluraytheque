@@ -7757,6 +7757,30 @@ html:not(.desk-v2) #detailModal.detail-modal-closing[data-swiped] > div { animat
 @keyframes dmSheetOut { to { transform: translateY(55%) scale(.92); opacity: 0; border-radius: 36px; } }
 @keyframes dmBackOut { to { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) { html:not(.desk-v2) #detailModal.detail-modal-closing, html:not(.desk-v2) #detailModal.detail-modal-closing > div { animation: none !important; } }
+/* Accueil : chiffres clés juste sous le bandeau (plus de titre en doublon) */
+#deskHome .nh-kp { margin-top: -18px; position: relative; }
+/* iPad : barre de navigation plus fine et plus moderne */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #bottomNav.mobile-bottom-nav { padding: 4px !important; gap: 2px !important; border-radius: 999px !important; border: 0 !important; background: rgba(var(--rgb-neutral), .1) !important; -webkit-backdrop-filter: blur(30px) saturate(1.8) !important; backdrop-filter: blur(30px) saturate(1.8) !important; box-shadow: 0 12px 32px rgba(0,0,0,.35), inset 0 0 0 .5px rgba(255,255,255,.12) !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #bottomNav .bottom-nav-btn { min-height: 36px !important; height: 36px !important; padding: 0 16px !important; border: 0 !important; border-radius: 999px !important; gap: 7px !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #bottomNav .bottom-nav-btn .icon-inline { width: 1.15rem !important; height: 1.15rem !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #bottomNav .bottom-nav-label { font-size: .82rem !important; font-weight: 650 !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #bottomNav .bottom-nav-btn.active { color: rgb(var(--rgb-accent)) !important; background: rgba(var(--rgb-accent), .16) !important; box-shadow: none !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #bottomNav .bottom-nav-btn.active::after { display: none !important; }
+/* iPad : choix Ma collection / Digital et Ma wishlist / Sorties alignés à gauche */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body .tab-switcher { width: auto !important; margin-left: 0 !important; margin-right: 0 !important; align-self: flex-start !important; justify-content: flex-start !important; }
+/* iPad : le bouton Filtrer ne chevauche plus la recherche */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body > header .global-search-trigger { width: 11rem !important; min-width: 11rem !important; }
+html.ui-v2.is-ipad:not(.desk-v2):is([data-tab="collection"],[data-tab="digital"]) body > header .global-filter-trigger { right: calc(1.1rem + 11rem + 10px) !important; }
+/* iPad : stats sans espace vide (grille de 6 colonnes) */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body :is(#statsVisual, #statsMore) { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 14px !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body :is(#statsVisual, #statsMore) > * { grid-column: span 2 !important; min-width: 0; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body :is(#statsVisual, #statsMore) > :is(.sv-formats, .sv-r-cases) { grid-column: span 3 !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body :is(#statsVisual, #statsMore) > .sv-seen { grid-column: span 2 !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body :is(#statsVisual, #statsMore) > .sv-value { grid-column: span 4 !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body :is(#statsVisual, #statsMore) > .sv-r-people { grid-column: span 3 !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body :is(#statsVisual, #statsMore) > .sv-months { grid-column: 1 / -1 !important; }
+/* iPad : vignettes de la wishlist en grille large (elles étaient écrasées à côté du calendrier) */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #wishlistGrid.grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -12536,7 +12560,6 @@ function renderDeskHome() {
  const est0 = collection.reduce((t, m) => t + (calculateMovieTotals(m).totalEstimated || calculateMovieTotals(m).totalPurchase || 0), 0);
  const pct0 = collection.length ? Math.round(collection.filter(m => m.seen).length / collection.length * 100) : 0;
  const hero = `<div class="nh-scn">${scenes.length ? `<div class="nh-strip" aria-hidden="true">${scenes.map(m => `<i data-id="${escapeHtml(String(m.id))}" style="background-image:url('${safeImageUrl(m.backdrop || m.poster)}')"></i>`).join('')}</div>` : ''}
-  <div class="nh-scn-head"><span class="nh-scn-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></span><div><small>${hello}</small><h1>Ma Blu-raythèque</h1></div></div>
   ${latest ? `<div class="nh-kp"><button type="button" onclick="switchTab('collection')"><b>${collection.length}</b><small>œuvre${collection.length > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est0)}</b><small>valeur</small></button><button type="button" onclick="setDeskHomeTab('unseen')"><b>${pct0} %</b><small>vus</small></button></div>` : '<p class="nh-scn-empty">Ajoutez votre premier film avec le bouton « + ».</p>'}</div>`;
  if (deskHomeTab === 'releases') deskHomeTab = 'home';
  const tabs = [['home', 'Accueil'], ['unseen', 'À voir'], ['refs', 'Références']];
