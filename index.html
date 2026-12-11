@@ -11555,8 +11555,23 @@ item.innerHTML = `
   <button type="button" data-search-action="collection" class="app-action app-action-cyan min-h-[42px] px-3 py-2 text-[11px]">${ic('plus','w-3.5 h-3.5')} Collection</button>
   <button type="button" data-search-action="wishlist" class="app-action app-action-pink min-h-[42px] px-3 py-2 text-[11px]">${ic('plus','w-3.5 h-3.5')} Wishlist</button>
 </div>`;
-item.querySelector('[data-search-action="collection"]').addEventListener('click', () => addMovieFromTMDB(m, false));
-item.querySelector('[data-search-action="wishlist"]').addEventListener('click', () => addMovieFromTMDB(m, true));
+// Ajout depuis la recherche : bouton « Ajout… » pendant l'enregistrement, puis fermeture des résultats et ouverture de la fiche
+item.querySelectorAll('[data-search-action]').forEach(btn => btn.addEventListener('click', async () => {
+ if (btn.disabled) return;
+ const wish = btn.dataset.searchAction === 'wishlist', label = btn.innerHTML;
+ item.querySelectorAll('[data-search-action]').forEach(b => { b.disabled = true; });
+ btn.innerHTML = 'Ajout…';
+ let res; try { res = await addMovieFromTMDB(m, wish); } catch (e) { console.error(e); showToast('⚠️ Ajout impossible, réessaie.'); }
+ item.querySelectorAll('[data-search-action]').forEach(b => { b.disabled = false; });
+ btn.innerHTML = label;
+ if (res === 'added') {
+  const added = (wish ? wishlist : collection).slice().reverse().find(x => String(x.tmdb_id) === String(m.id));
+  document.getElementById('searchResultsContainer')?.classList.add('hidden');
+  const inp = document.getElementById('searchInput'); if (inp) inp.value = '';
+  if (typeof renderDeskHome === 'function') renderDeskHome();
+  if (added) openMovieDetail(added.id);
+ }
+}));
 container.appendChild(item);
 });
 }
