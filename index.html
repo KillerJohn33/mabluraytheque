@@ -10624,7 +10624,8 @@ function mdv2Badges(text) {
  else if (/digital\s*(plus|\+)|dd\+|e-?ac-?3/i.test(t)) out.push('<span class="mdv2-logo lg-ddp"><b>DD+</b><small>DIGITAL PLUS</small></span>');
  else if (/dolby\s*digital|\bac-?3\b|\bdd\b/i.test(t)) out.push('<span class="lg-img" role="img" aria-label="Dolby Digital" style="--lg:url(icons/logos/dolby-digital.png);--w:2.45"></span>');
  if (/dts\s*:?\s*x\b/i.test(t)) out.push(B('DTS:X', ''));
- else if (/dts-?hd/i.test(t)) out.push(B('DTS-HD', /\bma\b|master/i.test(t) ? 'MASTER AUDIO' : ''));
+ else if (/dts-?hd/i.test(t) && /\bma\b|master/i.test(t)) out.push('<span class="lg-img" role="img" aria-label="DTS-HD Master Audio" style="--lg:url(icons/logos/dts-hd-ma.png);--w:3.33"></span>');
+ else if (/dts-?hd/i.test(t)) out.push(B('DTS-HD', ''));
  else if (/\bdts\b/i.test(t)) out.push(B('DTS', ''));
  return out.join('');
 }
