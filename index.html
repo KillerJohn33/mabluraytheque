@@ -7835,6 +7835,7 @@ html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #statsMore .sv
 .mdv2 .mdv2-logo.lg-dd b { font-size: 12px; font-weight: 600 !important; }
 /* Logos son fournis (Dolby Atmos, TrueHD, Digital) : couleur du texte, petite taille */
 .mdv2 .lg-img { display: inline-block; flex: none; height: 22px; width: calc(22px * var(--w)) !important; background: var(--v2-text, #fff); -webkit-mask: var(--lg) center / contain no-repeat; mask: var(--lg) center / contain no-repeat; }
+.mdv2 .lg-img.lg-4k { height: 15px; width: calc(15px * var(--w)) !important; }
 .mdv2 .lg-img[aria-label="Dolby Atmos"] { height: 16px; width: calc(16px * var(--w)) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
@@ -10613,7 +10614,7 @@ function mdv2Money(v) { return (Number(v) || 0).toLocaleString('fr-FR', { minimu
 function mdv2Badges(text) {
  const t = String(text || ''), out = [];
  const B = (main, sub, dd) => `<span class="mdv2-logo">${dd ? '<i class="dd" aria-hidden="true"></i>' : ''}${main ? `<b>${main}</b>` : ''}${sub ? `<small>${sub}</small>` : ''}</span>`;
- if (/4k|uhd|2160/i.test(t)) out.push(B('4K', 'ULTRA HD'));
+ if (/4k|uhd|2160/i.test(t)) out.push('<span class="lg-img lg-4k" role="img" aria-label="4K Ultra HD" style="--lg:url(icons/logos/4k-ultra-hd.png);--w:8.58"></span>');
  else if (/1080|blu-?ray/i.test(t)) out.push(B('1080p', 'FULL HD'));
  else if (/576|dvd/i.test(t)) out.push(B('DVD', ''));
  if (/dolby\s*vision/i.test(t)) out.push(B('', 'DOLBY<br>VISION', 1));
