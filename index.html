@@ -7781,6 +7781,28 @@ html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body :is(#statsVisual, #statsMore) > .sv-months { grid-column: 1 / -1 !important; }
 /* iPad : vignettes de la wishlist en grille large (elles étaient écrasées à côté du calendrier) */
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #wishlistGrid.grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important; }
+/* Icône « image » des références (remplace l'étoile) */
+.ref-ic { width: 1em; height: 1em; display: inline-block; vertical-align: -.12em; }
+/* Pastille référence plus visible sur les affiches */
+html body .pcard .pc-ref { gap: 5px !important; padding: 5px 8px !important; border-radius: 9px !important; background: rgba(0,0,0,.62) !important; }
+html body .pcard .pc-ref b { font-size: 15px !important; line-height: 1 !important; display: inline-flex; align-items: center; }
+html body .pcard .pc-ref .ref-ic { width: 16px; height: 16px; }
+/* iPad : chiffres clés de l'accueil un peu plus bas, sous le bandeau */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #deskHome .nh-kp { margin-top: 14px !important; }
+/* iPad : la page occupe toute la largeur (pas de bande noire) */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body > main { width: auto !important; max-width: none !important; margin-left: 16px !important; margin-right: 16px !important; }
+/* iPad : rubriques de Mon espace en onglets soulignés, comme l'accueil */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #ipadSpaceNav { display: flex !important; gap: 24px !important; padding: 0 !important; margin: 4px 0 16px !important; border: 0 !important; border-bottom: 1px solid rgba(var(--rgb-neutral), .14) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; justify-content: flex-start !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #ipadSpaceNav button { flex: none !important; width: auto !important; min-height: 0 !important; padding: 10px 0 !important; gap: 7px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--v2-muted) !important; font-size: 15px !important; font-weight: 600 !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #ipadSpaceNav button.is-active { color: var(--v2-text) !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #ipadSpaceNav .slide-pill { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: inset 0 -2px 0 var(--v2-text) !important; }
+/* iPad : page Installation plus compacte */
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection { display: flex !important; flex-direction: column; gap: 12px; padding: 16px !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection > .installation-heading { justify-content: space-between !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection > .installation-heading > div:first-child { display: flex !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection .installation-empty { padding: 14px !important; min-height: 0 !important; }
+html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #equipmentList:empty, html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #equipmentFormHome:empty { display: none !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -10523,7 +10545,7 @@ function mdv2Html(movie) {
  <header class="mdv2-hero">
   <div class="mdv2-acts">${movie.isWishlist ? `<button type="button" class="mdv2-act ${movie.preordered ? 'is-seen' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="Précommande">${ic('package', 'w-4 h-4')}<span class="mdv2-lbl">${movie.preordered ? 'Précommandé' : 'Précommander'}</span></button><button type="button" class="mdv2-act" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-4 h-4')}<span class="mdv2-lbl">Acheté</span></button>` : `<button type="button" class="mdv2-act ${movie.seen ? 'is-seen' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-4 h-4')}<span class="mdv2-lbl">${movie.seen ? 'Vu' : 'Non vu'}</span></button>`}<button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
   <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
-  ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g">★ Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
+  ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg> Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
   ${movie.poster ? `<img class="mdv2-poster" src="${safeImageUrl(movie.poster)}" alt="" onerror="this.remove()">` : ''}
  </header>
  <div class="mdv2-bar">
@@ -10533,7 +10555,7 @@ function mdv2Html(movie) {
   <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
    ${eds.length > 1 ? `<div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, i) => `<button type="button" class="choice-option ${i === mdv2EditionIdx ? 'is-active' : ''}" aria-pressed="${i === mdv2EditionIdx}" onclick="mdv2PickEdition(${idArg}, ${i})">${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</button>`).join('')}</div>` : ''}
    <div class="mdv2-ed">${ed.image ? `<img src="${safeImageUrl(ed.image)}" alt="" onerror="this.remove()">` : ''}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
-   <p class="mdv2-h"><span>Image</span>${refBtn('refImage', !!movie.refImage, '★', 'g')}</p>
+   <p class="mdv2-h"><span>Image</span>${refBtn('refImage', !!movie.refImage, '<svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>', 'g')}</p>
    ${kv('Format', fmt)}${kv('HDR', mdv2Hdr(ed))}${kv('Codec', ed.videoCodec)}${kv('Disques', mdv2Discs(ed))}
    <p class="mdv2-h"><span>Son</span>${refBtn('refSound', !!movie.refSound, '♪', 'c')}</p>
    ${tracks.length ? tracks.map(t => `<div class="mdv2-trk"><span>${escapeHtml(t.lang)}</span><b>${escapeHtml(t.codec)}</b>${/atmos/i.test(t.codec) ? '<i>ATMOS</i>' : /dts\s*:?\s*x\b/i.test(t.codec) ? '<i>DTS:X</i>' : ''}<em>${escapeHtml(t.ch)}</em></div>`).join('') : '<p class="mdv2-empty">Pistes son non renseignées. Touchez « Modifier » pour les ajouter.</p>'}
@@ -11257,7 +11279,7 @@ function openSpaceSection(section) {
  switchTab('settings');
  applySpaceSection(activeSpaceSection);
  if (document.documentElement.classList.contains('is-ipad') || window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches) {
-  document.getElementById('tabSettings')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  (getAppScroller() || window).scrollTo({ top: 0 });
  }
 }
 
@@ -12870,7 +12892,7 @@ function pcRating(m) {
  return Number.isFinite(t) && t > 0 ? pcChip(`★ ${t.toFixed(1)}`, 'is-tmdb') : '';
 }
 function pcFormatTag(m) { const f = deskBestFormat(m); return (f ? `<i class="pc-fmt" style="--fmt:${f[2]}">${f[1]}</i>` : '') + pcRefTag(m); }
-function pcRefTag(m) { return (m && (m.refImage || m.refSound)) ? `<i class="pc-ref">${m.refImage ? '<b class="is-img">★</b>' : ''}${m.refSound ? '<b class="is-snd">♪</b>' : ''}</i>` : ''; }
+function pcRefTag(m) { return (m && (m.refImage || m.refSound)) ? `<i class="pc-ref">${m.refImage ? '<b class="is-img"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg></b>' : ''}${m.refSound ? '<b class="is-snd">♪</b>' : ''}</i>` : ''; }
 function buildCollectionCardsFragment(list, modeOverride) {
 const mode = modeOverride || collectionViewMode;
 const fragment = document.createDocumentFragment();
@@ -16485,7 +16507,7 @@ async function backfillCollectionInfo() {
     <button type="button" class="ds-item small" data-format="Blu-ray 1080p"><span class="ds-dot" style="background:#a79bff"></span><span class="ds-l">Blu-ray</span><em data-count="Blu-ray 1080p"></em></button>
     <button type="button" class="ds-item small" data-format="DVD"><span class="ds-dot" style="background:#f6c18a"></span><span class="ds-l">DVD</span><em data-count="DVD"></em></button>
     <button type="button" class="ds-item small" data-case="Steelbook">${svg('package')}<span class="ds-l">Steelbooks</span><em data-count="Steelbook"></em></button>
-    <button type="button" class="ds-item small" data-ref="1"><span class="ds-ref-star">★</span><span class="ds-l">Références</span><em data-count="refs"></em></button>
+    <button type="button" class="ds-item small" data-ref="1"><span class="ds-ref-star"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg></span><span class="ds-l">Références</span><em data-count="refs"></em></button>
    </div>
    <button type="button" class="ds-value" data-tab="stats"><small>Valeur estimée</small><b data-value="estimated">—</b><span data-value="purchase"></span></button>
    <div class="ds-title">Mon espace</div>
