@@ -29,7 +29,8 @@
  let a3=true; try{ a3=localStorage.getItem('ui_a3')!=='0'; }catch(_){}
  if(a3) root.classList.add('a3');
  let light=false; try{ light=localStorage.getItem('app_theme')==='theme-light'; }catch(_){}
- root.style.backgroundColor=light?'#f3f6f8':'#050505';
+ let bgc=''; try{ bgc=localStorage.getItem('app_bg')||''; }catch(_){}
+ root.style.backgroundColor=bgc||(light?'#f3f6f8':'#050505');
  // Écran de chargement : posé hors du <body> (masqué pendant le démarrage), retiré par brReveal.
  const sp=document.createElement('div'); sp.id='brSplash'; sp.setAttribute('aria-hidden','true');
  sp.innerHTML='<div class="brs-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div><p class="brs-name">Blu-raythèque</p><div class="brs-bar"><i></i></div>';
@@ -7786,6 +7787,11 @@ html:is(.desk-v2, .is-ipad) #deskHome .nh-badges { grid-template-columns: repeat
 #deskHome .nh-spin { border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 13.5px; font-weight: 700; color: rgb(var(--rgb-bg)); background: rgb(var(--rgb-accent)); cursor: pointer; }
 #deskHome .nh-mini { display: flex !important; flex-direction: column; align-items: flex-start !important; justify-content: center !important; gap: 2px; cursor: pointer; }
 html:is(.desk-v2, .is-ipad) #deskHome .nh-bento { grid-template-columns: 1.2fr 1fr 1fr; }
+/* Interface : couleur du fond */
+.app-bg-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 10px; padding: 4px; }
+.app-bg-grid button { position: relative; z-index: 1; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(var(--rgb-neutral), .22); cursor: pointer; display: grid; place-items: center; }
+.app-bg-grid button span { font-size: 12px; font-weight: 800; }
+.app-bg-ring { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 50%; border: 2px solid rgb(var(--rgb-accent)); opacity: 0; pointer-events: none; transition: transform 360ms cubic-bezier(.32,1.28,.5,1), width 360ms cubic-bezier(.32,1.28,.5,1), height 360ms cubic-bezier(.32,1.28,.5,1), opacity .2s; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -8523,6 +8529,12 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 </div>
 
 <div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-300">Interface · couleur du fond :</label>
+<p class="text-[10px] text-gray-500">Les textes passent en noir sur un fond clair et en blanc sur un fond foncé.</p>
+<div id="appBgGrid" class="app-bg-grid" role="group" aria-label="Couleur du fond"></div>
+</div>
+
+<div class="space-y-2">
 <label class="block text-xs font-semibold text-gray-300">Thème de l'interface :</label>
 <select id="themeSelect" onchange="changeTheme(this.value)" class="w-full glass-input text-white text-xs p-2 rounded-xl focus:outline-none">
 <option class="bg-gray-900" value="theme-noir">🌙 Sombre (défaut)</option>
@@ -9236,7 +9248,8 @@ document.fonts?.ready?.then(updateMobileScrollShell);
 [300, 1000, 2500].forEach(delay => setTimeout(updateMobileScrollShell, delay));
 
 const savedTheme = localStorage.getItem('app_theme') || 'theme-noir';
-changeTheme(savedTheme);
+changeTheme(savedTheme, true);
+try { const bg = localStorage.getItem('app_bg'); if (bg) applyAppBg(bg, false); else renderAppBgGrid(); } catch (_) {}
 const hapticsToggle = document.getElementById('hapticsToggle');
 if (hapticsToggle) hapticsToggle.checked = localStorage.getItem('haptics_enabled') !== '0';
 const uiV2Toggle = document.getElementById('uiV2Toggle');
@@ -9550,8 +9563,47 @@ function animateActiveTabPanel(tab) {
  panel.classList.add('tab-panel-enter');
 }
 
-function changeTheme(themeClass) {
+// ——— Interface : couleur du fond (textes clairs ou foncés selon la luminosité) ———
+const APP_BGS = [
+ ['Noir', '#050505'], ['Graphite', '#1c1d21'], ['Nuit', '#0b1a2e'], ['Océan', '#0e3a52'], ['Bleu roi', '#1e3a8a'],
+ ['Forêt', '#0f2e22'], ['Émeraude', '#065f46'], ['Prune', '#2a1238'], ['Violet', '#4c1d95'], ['Bordeaux', '#4a0e1c'],
+ ['Rouge', '#9f1d2c'], ['Chocolat', '#2e1c12'], ['Blanc', '#ffffff'], ['Perle', '#eef0f3'], ['Crème', '#faf3e0'],
+ ['Jaune', '#fde68a'], ['Pêche', '#fed7aa'], ['Rose', '#fbcfe8'], ['Lavande', '#ddd6fe'], ['Ciel', '#bae6fd'],
+ ['Menthe', '#bbf7d0'], ['Sable', '#e7dcc8']
+];
+function appBgIsLight(hex) { const n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) > 150; }
+function applyAppBg(hex, save) {
+ const root = document.documentElement;
+ if (save) { try { hex ? localStorage.setItem('app_bg', hex) : localStorage.removeItem('app_bg'); } catch (_) {} }
+ if (hex) {
+  const n = parseInt(hex.slice(1), 16);
+  if (save) changeTheme(appBgIsLight(hex) ? 'theme-light' : 'theme-noir', true);
+  root.style.setProperty('background', hex, 'important');
+  root.style.setProperty('--app-bg', hex);
+  document.body.style.setProperty('--rgb-bg', `${n >> 16 & 255}, ${n >> 8 & 255}, ${n & 255}`); document.body.style.setProperty('--v2-bg', hex);
+  root.classList.add('has-app-bg');
+ } else {
+  root.style.removeProperty('background'); root.style.removeProperty('--app-bg'); document.body.style.removeProperty('--rgb-bg'); document.body.style.removeProperty('--v2-bg'); root.classList.remove('has-app-bg');
+ }
+ document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', hex || (document.body.classList.contains('theme-light') ? '#eef0f3' : '#050505')));
+ renderAppBgGrid();
+}
+function renderAppBgGrid() {
+ const grid = document.getElementById('appBgGrid'); if (!grid) return;
+ let cur = ''; try { cur = localStorage.getItem('app_bg') || ''; } catch (_) {}
+ if (!cur) cur = document.body.classList.contains('theme-light') ? '#eef0f3' : '#050505';
+ if (!grid.children.length) {
+  if (window.ResizeObserver) new ResizeObserver(() => renderAppBgGrid()).observe(grid);
+  grid.innerHTML = '<i class="app-bg-ring" aria-hidden="true"></i>' + APP_BGS.map(([name, hex]) => `<button type="button" data-bg="${hex}" title="${name}" aria-label="${name}" style="background:${hex}" onclick="applyAppBg('${hex}', true)"><span style="color:${appBgIsLight(hex) ? '#111' : '#fff'}">Aa</span></button>`).join('');
+ }
+ const btn = grid.querySelector(`[data-bg="${cur}"]`), ring = grid.querySelector('.app-bg-ring');
+ grid.querySelectorAll('button').forEach(b => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+ if (btn && ring && btn.offsetParent) { ring.style.opacity = '1'; ring.style.width = btn.offsetWidth + 8 + 'px'; ring.style.height = btn.offsetHeight + 8 + 'px'; ring.style.transform = `translate(${btn.offsetLeft - 4}px, ${btn.offsetTop - 4}px)`; }
+ else if (ring) ring.style.opacity = '0';
+}
+function changeTheme(themeClass, keepBg) {
 const selectedTheme = themeClass === 'theme-light' ? 'theme-light' : 'theme-noir';
+if (!keepBg && typeof applyAppBg === 'function' && document.body.style.getPropertyValue('--rgb-bg')) { try { localStorage.removeItem('app_bg'); } catch (_) {} setTimeout(() => applyAppBg('', false)); }
 document.body.className = `${selectedTheme} text-gray-100 min-h-screen pb-10 selection:bg-cyan-500 selection:text-white`;
 localStorage.setItem('app_theme', selectedTheme);
 const themeSelect = document.getElementById('themeSelect');

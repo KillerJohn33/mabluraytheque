@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'bluraytheque-v108';
+const CACHE_VERSION = 'bluraytheque-v109';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
