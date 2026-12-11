@@ -7734,6 +7734,63 @@ html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(
 /* iPad : vue étagère sur toute la largeur, 10 par rangée */
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6):is(.ui-v2,#ip7):is(.ui-v2,#ip8) body :is(#collectionGrid, #wishlistGrid, #digitalGrid).collection-shelf, html.is-ipad .collection-shelf { display: grid !important; grid-template-columns: repeat(10, minmax(0, 1fr)) !important; gap: .6rem !important; }
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6):is(.ui-v2,#ip7):is(.ui-v2,#ip8) body .collection-shelf .shelf-item, html.is-ipad .collection-shelf .shelf-item { width: 100% !important; height: auto !important; aspect-ratio: 2 / 3; }
+/* Onglet Sagas */
+#sagasBox { display: flex; flex-direction: column; gap: 14px; }
+#sagasBox .saga-empty { padding: 30px 0; text-align: center; }
+#sagasBox .saga-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#sagasBox .saga-sum div { text-align: center; padding: 12px 6px; border-radius: 18px; background: rgba(var(--rgb-neutral), .07); }
+#sagasBox .saga-sum b { display: block; font-size: 22px; font-weight: 800; color: var(--v2-text); }
+#sagasBox .saga-sum small { font-size: 11.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#sagasBox .saga-card { padding: 14px; border-radius: 22px; background: rgba(var(--rgb-neutral), .07); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
+#sagasBox .saga-head { display: flex; gap: 14px; align-items: center; }
+#sagasBox .saga-fan { position: relative; flex: none; width: 112px; height: 104px; }
+#sagasBox .saga-fan img { position: absolute; top: 6px; width: 60px; aspect-ratio: 2/3; object-fit: cover; border-radius: 9px; box-shadow: 0 8px 18px rgba(0,0,0,.5); background: rgba(var(--rgb-neutral), .12); }
+#sagasBox .saga-fan img:nth-child(1) { left: 0; transform: rotate(-9deg); }
+#sagasBox .saga-fan img:nth-child(2) { left: 26px; z-index: 1; top: 0; }
+#sagasBox .saga-fan img:nth-child(3) { left: 52px; transform: rotate(9deg); }
+#sagasBox img.is-missing { filter: grayscale(1) brightness(.55); }
+#sagasBox .saga-info { flex: 1; min-width: 0; }
+#sagasBox .saga-info h3 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.15; color: var(--v2-text); }
+#sagasBox .saga-info small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#sagasBox .saga-bar { display: block; height: 5px; margin-top: 8px; border-radius: 9px; background: rgba(var(--rgb-neutral), .12); overflow: hidden; }
+#sagasBox .saga-bar i { display: block; height: 100%; border-radius: 9px; background: rgb(var(--rgb-accent)); }
+#sagasBox .saga-bar i.is-done { background: var(--v2-green, #34c759); }
+#sagasBox .saga-cta { margin-top: 10px; border: 0; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 700; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); cursor: pointer; }
+#sagasBox .saga-row { display: flex; gap: 8px; overflow-x: auto; margin: 12px -14px 0; padding: 0 14px 2px; scrollbar-width: none; }
+#sagasBox .saga-row::-webkit-scrollbar { display: none; }
+#sagasBox .saga-it { position: relative; flex: none; width: 74px; border: 0; padding: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: var(--v2-text); }
+#sagasBox .saga-it img { display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 10px; background: rgba(var(--rgb-neutral), .12); }
+#sagasBox .saga-it span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 600; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+#sagasBox .saga-it.is-missing span { color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#sagasBox .saga-it i { position: absolute; left: 4px; right: 4px; top: 38%; font-style: normal; text-align: center; font-size: 10px; font-weight: 800; padding: 4px 2px; border-radius: 7px; color: rgb(var(--rgb-accent)); background: rgba(0,0,0,.6); }
+html:is(.desk-v2, .is-ipad) #sagasBox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+html:is(.desk-v2, .is-ipad) #sagasBox .saga-sum { grid-column: 1 / -1; }
+/* Accueil : progression et paliers */
+#deskHome .nh-prog { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 22px; background: rgba(var(--rgb-neutral), .07); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
+#deskHome .nh-pring { flex: none; width: 100px; height: 100px; border-radius: 50%; display: grid; place-items: center; }
+#deskHome .nh-pring span { width: 80px; height: 80px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: rgb(var(--rgb-bg)); }
+#deskHome .nh-pring b { font-size: 22px; font-weight: 800; color: var(--v2-text); }
+#deskHome .nh-pring small { font-size: 11px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#deskHome .nh-badges { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#deskHome .nh-badge { padding: 8px 10px; border-radius: 14px; background: rgba(var(--rgb-neutral), .07); font-size: 11.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#deskHome .nh-badge b { display: block; font-size: 13px; color: var(--v2-text); }
+#deskHome .nh-badge em { display: block; height: 3px; margin-top: 5px; border-radius: 3px; background: rgba(var(--rgb-neutral), .14); overflow: hidden; }
+#deskHome .nh-badge em i { display: block; height: 100%; background: rgb(var(--rgb-accent)); }
+html:is(.desk-v2, .is-ipad) #deskHome .nh-badges { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Accueil : bento « À regarder ce soir » avec la roue */
+#deskHome .nh-bento { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+#deskHome .nh-bento > * { padding: 14px 16px !important; border-radius: 22px !important; border: 0 !important; background: rgba(var(--rgb-neutral), .07) !important; box-shadow: none !important; min-height: 0 !important; font: inherit; text-align: left; color: var(--v2-text); padding: 14px; border-radius: 22px; background: rgba(var(--rgb-neutral), .07); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
+#deskHome .nh-bento small { display: block; font-size: 11.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
+#deskHome .nh-bento b { display: block; font-size: 20px; font-weight: 800; margin-top: 2px; }
+#deskHome .nh-wheel { grid-row: span 2; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center !important; }
+#deskHome .nh-reel { position: relative; width: 104px; height: 156px; border-radius: 14px; overflow: hidden; background: rgba(var(--rgb-neutral), .1); }
+#deskHome .nh-reel > div { display: flex; flex-direction: column; }
+#deskHome .nh-reel img { display: block; width: 104px; height: 156px; object-fit: cover; flex: none; }
+#deskHome .nh-reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(var(--rgb-bg)) 0, transparent 18%, transparent 82%, rgb(var(--rgb-bg)) 100%); opacity: .55; pointer-events: none; }
+#deskHome .nh-wheel strong { font-size: 14px; line-height: 1.2; min-height: 2.4em; }
+#deskHome .nh-spin { border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 13.5px; font-weight: 700; color: rgb(var(--rgb-bg)); background: rgb(var(--rgb-accent)); cursor: pointer; }
+#deskHome .nh-mini { display: flex !important; flex-direction: column; align-items: flex-start !important; justify-content: center !important; gap: 2px; cursor: pointer; }
+html:is(.desk-v2, .is-ipad) #deskHome .nh-bento { grid-template-columns: 1.2fr 1fr 1fr; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -7981,6 +8038,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <div class="choice-bar w-full tab-switcher" role="group" aria-label="Affichage de la collection">
 <button type="button" class="choice-option is-active" aria-pressed="true" disabled>Ma collection</button>
 <button type="button" onclick="switchTab('digital')" class="choice-option" aria-pressed="false">Digital</button>
+<button type="button" onclick="switchTab('sagas')" class="choice-option" aria-pressed="false">Sagas</button>
 </div>
 </div>
 
@@ -8099,12 +8157,23 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <div id="collectionGrid" class="grid grid-cols-2 gap-4"></div>
 </div>
 
+<!-- ONGLET SAGAS : compléter les sagas possédées -->
+<div id="tabSagas" class="hidden space-y-4">
+<div class="choice-bar w-full tab-switcher" role="group" aria-label="Affichage de la collection">
+<button type="button" onclick="switchTab('collection')" class="choice-option" aria-pressed="false">Ma collection</button>
+<button type="button" onclick="switchTab('digital')" class="choice-option" aria-pressed="false">Digital</button>
+<button type="button" class="choice-option is-active" aria-pressed="true" disabled>Sagas</button>
+</div>
+<div id="sagasBox"></div>
+</div>
+
 <!-- ONGLET DIGITAL -->
 <div id="tabDigital" class="hidden space-y-4">
 <div class="mobile-section-hero"><span class="page-hero-icon relative z-10" data-icon="cloud"></span><h2 class="font-black text-white relative z-10">Collection</h2><button type="button" onclick="toggleDigitalFilters()" aria-expanded="false" aria-controls="digitalFilterPanel" class="hero-filter-btn ml-auto relative z-10"><span class="icon-inline w-3.5 h-3.5" data-icon="filter"></span></button></div>
 <div class="choice-bar w-full tab-switcher" role="group" aria-label="Affichage de la collection">
 <button type="button" onclick="switchTab('collection')" class="choice-option" aria-pressed="false">Ma collection</button>
 <button type="button" class="choice-option is-active" aria-pressed="true" disabled>Digital</button>
+<button type="button" onclick="switchTab('sagas')" class="choice-option" aria-pressed="false">Sagas</button>
 </div>
 <div id="digitalOverviewBar" class="glass-card rounded-2xl ov-ring-card">
 <div id="digitalOverviewRing" class="ov-ring"><span><strong id="digitalMovieCountTop">0</strong><small>film<span id="digitalMoviePlural"></span></small></span></div>
@@ -11218,7 +11287,7 @@ function switchTab(tab) {
 currentTab = tab;
 document.documentElement.dataset.tab = tab;
 if (tab !== 'home') document.documentElement.classList.remove('desk-adding');
-['tabHome', 'tabCollection', 'tabWishlist', 'tabDigital', 'tabStats', 'tabSettings'].forEach(id => {
+['tabHome', 'tabCollection', 'tabWishlist', 'tabDigital', 'tabSagas', 'tabStats', 'tabSettings'].forEach(id => {
 const el = document.getElementById(id);
 if (el) el.classList.add('hidden');
 });
@@ -11264,6 +11333,11 @@ document.getElementById('tabDigital').classList.remove('hidden');
 document.getElementById('tabCollectionBtn').className = activeClass;
 document.getElementById('bottomTabCollectionBtn').classList.add('active');
 if (!renderedTabs.digital) renderDigital();
+} else if (tab === 'sagas') {
+document.getElementById('tabSagas').classList.remove('hidden');
+document.getElementById('tabCollectionBtn').className = activeClass;
+document.getElementById('bottomTabCollectionBtn').classList.add('active');
+renderSagas();
 } else if (tab === 'wishlist' || tab === 'releases') {
 // Onglet Wishlist : vue « Ma wishlist » ou vue « Sorties » (agenda DVDFr)
 const releases = tab === 'releases';
@@ -12483,6 +12557,56 @@ function nhPosterHTML(m, extraChip = '') {
  const y = m.releaseDate ? String(m.releaseDate).slice(0, 4) : '';
  return `<button type="button" class="dh-poster pcard" data-quick-movie="${escapeHtml(String(m.id))}" onclick='openMovieDetail(${JSON.stringify(m.id)})'>${posterCardHTML({ poster: m.poster, title: m.title, top: pcFormatTag(m), chips: [extraChip || (y ? pcChip(escapeHtml(y)) : ''), m.seen ? pcChip('Vu', 'is-seen') : ''] })}</button>`;
 }
+// Accueil : anneau « films vus » et paliers débloqués
+function nhProgressHTML(editions, steel, rows) {
+ const n = collection.length, seen = collection.filter(m => m.seen).length, pct = n ? Math.round(seen / n * 100) : 0;
+ const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, c]) => t + c, 0);
+ const tier = (val, steps) => { const done = steps.filter(x => val >= x).pop(); const next = steps.find(x => val < x); return { done, next }; };
+ const badge = (ico, val, steps, unit) => { const { done, next } = tier(val, steps);
+  const lab = x => `${x} ${x > 1 ? unit : unit.replace(/s\b/g, '')}`;
+  return `<div class="nh-badge">${ico}<b>${lab(done || next)}</b>${next ? `${val} / ${next}<em><i style="width:${Math.round(val / next * 100)}%"></i></em>` : 'Tous les paliers ✓'}</div>`; };
+ return `<div class="nh-prog"><div class="nh-pring" style="background:conic-gradient(var(--v2-green,#34c759) 0 ${pct}%, rgba(var(--rgb-neutral),.12) 0)"><span><b>${pct} %</b><small>vus</small></span></div><div class="nh-badges">`
+  + badge('🏆', n, [10, 25, 50, 100, 250, 500, 1000], 'films')
+  + badge('💎', k4, [5, 10, 25, 50, 100, 250], 'en 4K')
+  + badge('✨', steel, [1, 5, 10, 25, 50, 100], 'Steelbooks')
+  + badge('🎬', seen, [10, 25, 50, 100, 250, 500], 'films vus')
+  + `</div></div>`;
+}
+// Accueil : bento « À regarder ce soir » avec la roue de tirage au sort
+function nhTonightHTML(unseen) {
+ const pool = unseen.filter(m => m.poster);
+ const reel = [...pool].sort(() => Math.random() - .5).slice(0, 1);
+ const mins = unseen.reduce((t, m) => t + (Number(m.runtime) || 0), 0);
+ const short = unseen.filter(m => Number(m.runtime) > 0 && Number(m.runtime) <= 110);
+ const today = new Date(); today.setHours(0, 0, 0, 0);
+ const ev = (typeof homeCalendarEvents === 'function' ? homeCalendarEvents() : []).filter(e => new Date(e.date + 'T12:00:00') >= today)[0];
+ const days = ev ? Math.round((new Date(ev.date + 'T12:00:00') - today) / 86400000) : 0;
+ const first = reel[0];
+ return `<div class="nh-bento">
+  <div class="nh-wheel"><small>Que regarder ?</small><div class="nh-reel"><div id="nhReel">${first ? `<img src="${safeImageUrl(first.poster)}" alt="">` : ''}</div></div><strong id="nhReelTitle">${first ? escapeHtml(first.title) : ''}</strong><button type="button" class="nh-spin" onclick="nhSpin()">🎲 Lancer</button></div>
+  <button type="button" class="nh-mini" onclick="setDeskHomeTab('unseen')"><small>À voir</small><b>${unseen.length} film${unseen.length > 1 ? 's' : ''}</b><small>${mins ? `≈ ${Math.round(mins / 60)} h de visionnage` : '&nbsp;'}</small></button>
+  ${ev ? `<button type="button" class="nh-mini" onclick='openMovieDetail(${JSON.stringify(ev.movieId)})'><small>Prochaine sortie</small><b style="color:rgb(var(--rgb-accent))">${days ? `J-${days}` : 'Aujourd’hui'}</b><small>${escapeHtml(ev.title)}</small></button>`
+   : `<button type="button" class="nh-mini" onclick="nhSpin(true)"><small>Moins de 2 h</small><b>${short.length} film${short.length > 1 ? 's' : ''}</b><small>Pour une soirée courte</small></button>`}
+ </div>`;
+}
+let nhSpinBusy = false;
+function nhSpin(shortOnly) {
+ const reel = document.getElementById('nhReel'), title = document.getElementById('nhReelTitle'); if (!reel || nhSpinBusy) return;
+ let pool = collection.filter(m => !m.seen && m.poster); if (shortOnly) { const s = pool.filter(m => Number(m.runtime) > 0 && Number(m.runtime) <= 110); if (s.length) pool = s; }
+ if (!pool.length) return;
+ const target = pool[Math.floor(Math.random() * pool.length)];
+ const strip = Array.from({ length: 14 }, () => pool[Math.floor(Math.random() * pool.length)]); strip.push(target);
+ const cur = reel.querySelector('img'); reel.style.transition = 'none'; reel.style.transform = 'translateY(0)';
+ reel.innerHTML = (cur ? cur.outerHTML : '') + strip.map(m => `<img src="${safeImageUrl(m.poster)}" alt="" decoding="async">`).join('');
+ const h = reel.parentElement.clientHeight || 156; nhSpinBusy = true; if (title) title.textContent = '…';
+ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ requestAnimationFrame(() => requestAnimationFrame(() => { reel.style.transition = reduce ? 'none' : 'transform 2.4s cubic-bezier(.12,.75,.18,1)'; reel.style.transform = `translateY(-${(reel.children.length - 1) * h}px)`; }));
+ setTimeout(() => {
+  nhSpinBusy = false; reel.style.transition = 'none'; reel.style.transform = 'translateY(0)'; reel.innerHTML = `<img src="${safeImageUrl(target.poster)}" alt="">`;
+  if (title) title.innerHTML = `<a href="#" onclick='event.preventDefault();openMovieDetail(${JSON.stringify(target.id)})' style="color:inherit">${escapeHtml(target.title)} ›</a>`;
+  try { navigator.vibrate && navigator.vibrate(12); } catch (_) {}
+ }, reduce ? 50 : 2500);
+}
 function setDeskHomeTab(tab) { deskHomeTab = tab; renderDeskHome(); }
 function renderDeskHome() {
  const tab = document.getElementById('tabHome'); if (!tab) return;
@@ -12506,14 +12630,15 @@ function renderDeskHome() {
  if (deskHomeTab === 'home') {
   let editions = 0, steel = 0; collection.forEach(m => (m.editions || []).forEach(e => { editions++; if (String(e.editionType || '').toLowerCase() === 'steelbook') steel++; }));
   const recentRow = `<div class="dh-posters nh-row">${sorted.slice(0, 16).map(m => nhPosterHTML(m)).join('') || '<p class="dh-empty">Ajoutez votre premier film.</p>'}</div>`;
-  const unseen = sorted.filter(m => !m.seen); const pick = [...unseen].sort(() => Math.random() - .5).slice(0, 10);
+  const unseen = sorted.filter(m => !m.seen);
   const refs = sorted.filter(m => m.refImage || m.refSound);
   const dig = Array.isArray(typeof digitalLibrary !== 'undefined' ? digitalLibrary : null) ? digitalLibrary : [];
   const digRow = dig.length ? sec('Sur Plex', lk(`${dig.length} titres`, "switchTab('digital')"), `<div class="dh-posters nh-row">${dig.slice(0, 14).map(d => `<button type="button" class="dh-poster pcard is-digital" onclick="openDigitalDetail('${escapeHtml(String(d.id))}')">${posterCardHTML({ poster: d.posterData || d.poster, title: d.title, top: '<i class="pc-fmt is-plex">Plex</i>', chips: [d.year ? pcChip(String(d.year)) : ''] })}</button>`).join('')}</div>`) : '';
   body = ''
    + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow)
    + sec('En chiffres', lk('Statistiques', "switchTab('stats')"), (() => { const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, n]) => t + n, 0); const others = rows.filter(([k]) => !/4K/i.test(k)); return `<div class="nh-fpills nh-kpis"><button type="button" onclick="switchTab('stats')"><b>${editions}</b><small>éditions</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est || buy)}</b><small>valeur</small></button><button type="button" onclick="switchTab('stats')"><b>${steel}</b><small>Steelbook${steel > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b style="color:#5fb0ff">${k4}</b><small>4K UHD</small></button>${others.map(([k, n, c]) => `<button type="button" onclick="switchTab('stats')"><b style="color:${c}">${n}</b><small>${escapeHtml(k)}</small></button>`).join('')}</div>`; })())
-   + (pick.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setDeskHomeTab('unseen')"), `<div class="dh-posters nh-row">${pick.map(m => nhPosterHTML(m)).join('')}</div>`) : '')
+   + sec('Progression', '', nhProgressHTML(editions, steel, rows))
+   + (unseen.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setDeskHomeTab('unseen')"), nhTonightHTML(unseen)) : '')
    + (refs.length ? sec('Mes références image & son', lk('Toutes', "setDeskHomeTab('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`) : '')
    + digRow;
  }
@@ -12813,6 +12938,55 @@ if (bulkMode) {
 fragment.appendChild(card);
 });
 return fragment;
+}
+
+// ——— Onglet Sagas : progression de chaque saga possédée et films manquants ———
+const SAGA_MAP_KEY = 'saga_map_v1';
+let sagaMap = (() => { try { return JSON.parse(localStorage.getItem(SAGA_MAP_KEY) || '{}'); } catch (_) { return {}; } })();
+let sagaLookupBusy = false;
+async function sagaLookupMissing() {
+ if (sagaLookupBusy) return; sagaLookupBusy = true;
+ const todo = collection.filter(m => !isSeries(m) && (m.tmdb_id || m.tmdbId) && m.collectionId === undefined && !(String(m.tmdb_id || m.tmdbId) in sagaMap));
+ for (let i = 0; i < todo.length; i += 6) {
+  await Promise.all(todo.slice(i, i + 6).map(async m => {
+   const t = String(m.tmdb_id || m.tmdbId);
+   try { const r = await fetch(`https://api.themoviedb.org/3/movie/${t}?api_key=${API_KEY}&language=fr-FR`); if (!r.ok) return; const d = await r.json(); sagaMap[t] = d.belongs_to_collection ? [d.belongs_to_collection.id, d.belongs_to_collection.name || ''] : 0; } catch (_) {}
+  }));
+ }
+ try { localStorage.setItem(SAGA_MAP_KEY, JSON.stringify(sagaMap)); } catch (_) {}
+ sagaLookupBusy = false;
+ if (todo.length && currentTab === 'sagas') renderSagas();
+}
+function sagaOf(m) {
+ if (m.collectionId) return [m.collectionId, m.collectionName || ''];
+ const v = sagaMap[String(m.tmdb_id || m.tmdbId || '')]; return v || null;
+}
+async function renderSagas() {
+ const box = document.getElementById('sagasBox'); if (!box) return;
+ const groups = new Map();
+ collection.forEach(m => { const sg = sagaOf(m); if (!sg) return; const k = String(sg[0]); if (!groups.has(k)) groups.set(k, { id: k, name: sg[1], owned: [] }); groups.get(k).owned.push(m); });
+ const pending = collection.some(m => !isSeries(m) && (m.tmdb_id || m.tmdbId) && m.collectionId === undefined && !(String(m.tmdb_id || m.tmdbId) in sagaMap));
+ if (pending) sagaLookupMissing();
+ if (!groups.size) { box.innerHTML = `<p class="dh-empty saga-empty">${pending ? 'Recherche des sagas de ta collection…' : 'Aucune saga dans ta collection pour l’instant.'}</p>`; return; }
+ const list = await Promise.all([...groups.values()].map(async g => { const parts = await getSagaParts(g.id); let name = g.name; try { name = JSON.parse(localStorage.getItem(`tmdb_saga_${g.id}`) || '{}').name || name; } catch (_) {} return { ...g, name, parts }; }));
+ const wishIds = new Set(wishlist.map(m => String(m.tmdb_id || m.tmdbId || '')));
+ const rows = list.filter(g => g.parts.length > 1).map(g => {
+  const ownIds = new Set(g.owned.map(m => String(m.tmdb_id || m.tmdbId)));
+  const missing = g.parts.filter(p => !ownIds.has(String(p.id)));
+  return { ...g, missing, have: g.parts.length - missing.length, total: g.parts.length };
+ }).sort((a, b) => (a.missing.length === 0) - (b.missing.length === 0) || b.have / b.total - a.have / a.total || a.name.localeCompare(b.name));
+ if (!rows.length) { box.innerHTML = '<p class="dh-empty saga-empty">Aucune saga dans ta collection pour l’instant.</p>'; return; }
+ const tmdbImg = p => p ? `https://image.tmdb.org/t/p/w342${p}` : '';
+ const done = rows.filter(r => !r.missing.length).length, miss = rows.reduce((t, r) => t + r.missing.length, 0);
+ box.innerHTML = `<div class="saga-sum"><div><b>${rows.length}</b><small>saga${rows.length > 1 ? 's' : ''}</small></div><div><b style="color:var(--v2-green,#34c759)">${done}</b><small>complète${done > 1 ? 's' : ''}</small></div><div><b style="color:rgb(var(--rgb-accent))">${miss}</b><small>film${miss > 1 ? 's' : ''} manquant${miss > 1 ? 's' : ''}</small></div></div>`
+  + rows.map(g => {
+   const fan = g.parts.slice(0, 3).map(p => { const own = g.owned.find(m => String(m.tmdb_id || m.tmdbId) === String(p.id)); return `<img src="${own ? safeImageUrl(own.poster) : tmdbImg(p.poster_path)}" alt="" loading="lazy" decoding="async" class="${own ? '' : 'is-missing'}" onerror="this.style.visibility='hidden'">`; }).join('');
+   const pct = Math.round(g.have / g.total * 100);
+   const items = g.parts.map(p => { const own = g.owned.find(m => String(m.tmdb_id || m.tmdbId) === String(p.id)); const inWish = wishIds.has(String(p.id));
+    return own ? `<button type="button" class="saga-it" onclick='openMovieDetail(${JSON.stringify(own.id)})'><img src="${safeImageUrl(own.poster)}" alt="" loading="lazy" decoding="async"><span>${escapeHtml(own.title)}</span></button>`
+     : `<button type="button" class="saga-it is-missing" onclick="openSagaMissing('${g.id}')"><img src="${tmdbImg(p.poster_path)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><i>${inWish ? 'En wishlist' : '+ Wishlist'}</i><span>${escapeHtml(p.title)}</span></button>`; }).join('');
+   return `<section class="saga-card"><div class="saga-head"><div class="saga-fan">${fan}</div><div class="saga-info"><h3>${escapeHtml(g.name.replace(/\s*[-–]\s*Saga$|\s*\(Collection\)$|^Saga\s+/i, '') || 'Saga')}</h3><small>${g.missing.length ? `${g.have} / ${g.total} · manque ${g.missing.length}` : `${g.total} / ${g.total} · complète ✓`}</small><span class="saga-bar"><i style="width:${pct}%" class="${g.missing.length ? '' : 'is-done'}"></i></span>${g.missing.length ? `<button type="button" class="saga-cta" onclick="openSagaMissing('${g.id}')">Compléter</button>` : ''}</div></div><div class="saga-row">${items}</div></section>`;
+  }).join('');
 }
 
 function collectionViewModeClass() {
