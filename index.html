@@ -7792,6 +7792,20 @@ html:is(.desk-v2, .is-ipad) #deskHome .nh-bento { grid-template-columns: 1.2fr 1
 .app-bg-grid button { position: relative; z-index: 1; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(var(--rgb-neutral), .22); cursor: pointer; display: grid; place-items: center; }
 .app-bg-grid button span { font-size: 12px; font-weight: 800; }
 .app-bg-ring { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 50%; border: 2px solid rgb(var(--rgb-accent)); opacity: 0; pointer-events: none; transition: transform 360ms cubic-bezier(.32,1.28,.5,1), width 360ms cubic-bezier(.32,1.28,.5,1), height 360ms cubic-bezier(.32,1.28,.5,1), opacity .2s; }
+/* Fiche : logos techniques et bouton Vu */
+.mdv2-logos { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.mdv2-logo { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.32); color: rgba(255,255,255,.92); background: rgba(0,0,0,.18); }
+.mdv2-logo b { font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+.mdv2-logo small { font-size: 8px; font-weight: 700; letter-spacing: .14em; line-height: 1.05; }
+.mdv2-logo b + small { font-size: 7.5px; }
+.mdv2-logo .dd { position: relative; width: 17px; height: 11px; flex: none; }
+.mdv2-logo .dd::before, .mdv2-logo .dd::after { content: ""; position: absolute; top: 0; width: 8px; height: 11px; background: currentColor; }
+.mdv2-logo .dd::before { left: 0; border-radius: 0 6px 6px 0; }
+.mdv2-logo .dd::after { right: 0; border-radius: 6px 0 0 6px; }
+.mdv2-seen { margin-top: 14px; display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(0,0,0,.22); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.mdv2-seen.is-on { background: #f3f1ec; border-color: #f3f1ec; color: #0b0b0c; }
+body.theme-light .mdv2-logo { color: var(--v2-text); border-color: rgba(var(--rgb-neutral), .35); background: rgba(255,255,255,.35); }
+body.theme-light .mdv2-seen:not(.is-on) { color: var(--v2-text); border-color: rgba(var(--rgb-neutral), .35); background: rgba(255,255,255,.4); }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -10565,6 +10579,22 @@ function mdv2Discs(ed) {
  return Object.keys(lab).filter(k => c[k] > 0).map(k => `${c[k]} × ${lab[k]}`).join(' · ');
 }
 function mdv2Money(v) { return (Number(v) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+// Fiche : logos techniques monochromes (4K Ultra HD, Dolby Vision, HDR10+, Dolby Atmos, DTS:X, IMAX, Steelbook)
+function mdv2LogosHtml(ed) {
+ if (!ed) return '';
+ const v = `${ed.format || ''} ${ed.videoCodec || ''} ${ed.hdr || ''} ${ed.videoFormat || ''}`, a = `${ed.audioTracks || ''} ${ed.audio || ''}`;
+ const L = [];
+ if (/4k|uhd|2160/i.test(v)) L.push('<span class="mdv2-logo"><b>4K</b><small>ULTRA HD</small></span>');
+ if (/dolby\s*vision/i.test(v)) L.push('<span class="mdv2-logo"><i class="dd" aria-hidden="true"></i><small>DOLBY<br>VISION</small></span>');
+ if (/hdr10\+/i.test(v)) L.push('<span class="mdv2-logo"><b>HDR10+</b></span>');
+ else if (/hdr/i.test(v) && !/dolby\s*vision/i.test(v)) L.push('<span class="mdv2-logo"><b>HDR</b></span>');
+ if (/atmos/i.test(a)) L.push('<span class="mdv2-logo"><i class="dd" aria-hidden="true"></i><small>DOLBY<br>ATMOS</small></span>');
+ if (/dts\s*:?\s*x/i.test(a)) L.push('<span class="mdv2-logo"><b>DTS:X</b></span>');
+ else if (/dts-?hd/i.test(a)) L.push('<span class="mdv2-logo"><b>DTS-HD</b></span>');
+ if (/imax/i.test(`${v} ${ed.title || ''}`)) L.push('<span class="mdv2-logo"><b>IMAX</b></span>');
+ if (/steelbook/i.test(ed.editionType || '')) L.push('<span class="mdv2-logo"><small>STEELBOOK</small></span>');
+ return L.length ? `<div class="mdv2-logos">${L.join('')}</div>` : '';
+}
 function mdv2Html(movie) {
  if (String(mdv2MovieId) !== String(movie.id)) { mdv2MovieId = movie.id; mdv2EditionIdx = 0; mdv2Tab = 'tech'; }
  const on = k => mdv2Tab === k ? 'is-active' : '';
@@ -10590,8 +10620,10 @@ function mdv2Html(movie) {
  return `<section class="mdv2" aria-label="Fiche du film">
  <div class="mdv2-bg" style="background-image:url('${safeImageUrl(bg)}')"></div>
  <header class="mdv2-hero">
-  <div class="mdv2-acts">${movie.isWishlist ? `<button type="button" class="mdv2-act ${movie.preordered ? 'is-seen' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="Précommande">${ic('package', 'w-4 h-4')}<span class="mdv2-lbl">${movie.preordered ? 'Précommandé' : 'Précommander'}</span></button><button type="button" class="mdv2-act" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-4 h-4')}<span class="mdv2-lbl">Acheté</span></button>` : `<button type="button" class="mdv2-act ${movie.seen ? 'is-seen' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-4 h-4')}<span class="mdv2-lbl">${movie.seen ? 'Vu' : 'Non vu'}</span></button>`}<button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
+  <div class="mdv2-acts">${movie.isWishlist ? `<button type="button" class="mdv2-act ${movie.preordered ? 'is-seen' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="Précommande">${ic('package', 'w-4 h-4')}<span class="mdv2-lbl">${movie.preordered ? 'Précommandé' : 'Précommander'}</span></button><button type="button" class="mdv2-act" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-4 h-4')}<span class="mdv2-lbl">Acheté</span></button>` : ''}<button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
   <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
+  ${mdv2LogosHtml(ed)}
+  ${movie.isWishlist ? '' : `<button type="button" class="mdv2-seen ${movie.seen ? 'is-on' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${movie.seen ? '✓ Vu' : 'Non vu'}</button>`}
   ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg> Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
  </header>
  <div class="mdv2-bar">
