@@ -7810,6 +7810,16 @@ body.theme-light .mdv2-seen:not(.is-on) { color: var(--v2-text); border-color: r
 .mdv2-trk .mdv2-ch { flex: none; min-width: 34px; color: var(--v2-text); font-size: 13.5px; } .mdv2-trk .mdv2-trk-txt { text-align: right; }
 .mdv2 .mdv2-logo { flex: none; white-space: nowrap; width: auto !important; color: var(--v2-text) !important; } .mdv2 .mdv2-logo b { flex: none !important; min-width: auto !important; font-weight: 800 !important; } .mdv2 .mdv2-logo small { white-space: nowrap; }
 .mdv2-kvb .mdv2-logo { height: 24px; color: var(--v2-text); border-color: rgba(var(--rgb-neutral), .32); background: none; }
+/* Ordinateur : accueil sans onglets (déjà dans la barre latérale), bento sans vide, stats sans trou */
+html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #deskHome .nh-tabs { display: none !important; }
+html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #deskHome .nh-bento { grid-template-columns: 1.6fr 1fr 1fr; }
+html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #deskHome .nh-wheel { grid-row: auto; flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; text-align: left !important; }
+html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #deskHome .nh-wheel > small { display: none; }
+html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #deskHome .nh-wheel .nh-reel { width: 72px; height: 108px; flex: none; }
+html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #deskHome .nh-wheel .nh-reel img { width: 72px; height: 108px; }
+html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #deskHome .nh-wheel strong { flex: 1; min-height: 0; font-size: 16px; }
+html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #statsVisual { grid-auto-flow: row dense; }
+html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #statsMore .sv-months { grid-column: 1 / -1 !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
