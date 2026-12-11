@@ -7833,6 +7833,9 @@ html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #statsMore .sv
 .mdv2 .mdv2-logo.lg-ddp b { font-size: 12.5px; }
 .mdv2 .mdv2-logo.lg-dd { border-style: dashed !important; }
 .mdv2 .mdv2-logo.lg-dd b { font-size: 12px; font-weight: 600 !important; }
+/* Logos son fournis (Dolby Atmos, TrueHD, Digital) : couleur du texte, petite taille */
+.mdv2 .lg-img { display: inline-block; flex: none; height: 22px; width: calc(22px * var(--w)) !important; background: var(--v2-text, #fff); -webkit-mask: var(--lg) center / contain no-repeat; mask: var(--lg) center / contain no-repeat; }
+.mdv2 .lg-img[aria-label="Dolby Atmos"] { height: 16px; width: calc(16px * var(--w)) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -10616,10 +10619,10 @@ function mdv2Badges(text) {
  if (/dolby\s*vision/i.test(t)) out.push(B('', 'DOLBY<br>VISION', 1));
  if (/hdr10\+/i.test(t)) out.push(B('HDR10+', ''));
  else if (/hdr10/i.test(t)) out.push(B('HDR10', ''));
- if (/atmos/i.test(t)) out.push('<span class="mdv2-logo lg-atmos"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 13a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 13a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span><small>DOLBY</small><b>ATMOS</b></span></span>');
- else if (/true\s*hd/i.test(t)) out.push('<span class="mdv2-logo lg-truehd"><small>DOLBY</small><b>TrueHD</b></span>');
+ if (/atmos/i.test(t)) out.push('<span class="lg-img" role="img" aria-label="Dolby Atmos" style="--lg:url(icons/logos/dolby-atmos.png);--w:7.03"></span>');
+ else if (/true\s*hd/i.test(t)) out.push('<span class="lg-img" role="img" aria-label="Dolby TrueHD" style="--lg:url(icons/logos/dolby-truehd.png);--w:2.67"></span>');
  else if (/digital\s*(plus|\+)|dd\+|e-?ac-?3/i.test(t)) out.push('<span class="mdv2-logo lg-ddp"><b>DD+</b><small>DIGITAL PLUS</small></span>');
- else if (/dolby\s*digital|\bac-?3\b|\bdd\b/i.test(t)) out.push('<span class="mdv2-logo lg-dd"><b>DD</b><small>DIGITAL</small></span>');
+ else if (/dolby\s*digital|\bac-?3\b|\bdd\b/i.test(t)) out.push('<span class="lg-img" role="img" aria-label="Dolby Digital" style="--lg:url(icons/logos/dolby-digital.png);--w:2.45"></span>');
  if (/dts\s*:?\s*x\b/i.test(t)) out.push(B('DTS:X', ''));
  else if (/dts-?hd/i.test(t)) out.push(B('DTS-HD', /\bma\b|master/i.test(t) ? 'MASTER AUDIO' : ''));
  else if (/\bdts\b/i.test(t)) out.push(B('DTS', ''));
