@@ -16471,6 +16471,7 @@ if ('serviceWorker' in navigator) {
 // --- Ajout sans effort : infos TMDB complètes, valeurs par défaut, enrichissement automatique ---
 const TMDB_EXTRAS_VERSION = 1;
 const BLURAY_AUTO_VERSION = 2;
+const BLURAY_TRACKS_VERSION = 1;
 
 function normalizeTitleForCompare(value) {
  return String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -16563,7 +16564,7 @@ function applyDvdfrEdition(edition, data) {
 }
 
 // Recherche automatique de la fiche Blu-ray.com d'une édition (code-barres puis titre).
-async function findBlurayEditionAuto(movie, edition) {
+async function findBlurayEditionAuto(movie, edition, { codeOnly = false } = {}) {
  const barcode = String(edition.barcode || '').replace(/\D/g, '');
  const call = async params => {
   const response = await fetch(`/api/bluray-search?${new URLSearchParams(params)}`);
@@ -16574,6 +16575,7 @@ async function findBlurayEditionAuto(movie, edition) {
   const byCode = await call({ mode: 'code', code: barcode, format: edition.format === 'DVD' ? 'dvd' : '' });
   if (byCode.found) return byCode;
  }
+ if (codeOnly) return null;
  const year = String(movie.releaseDate || '').slice(0, 4);
  const byTitle = await call({ mode: 'title', title: movie.title || '', originalTitle: movie.originalTitle || '', year, format: /4k/i.test(edition.format || '') ? '4k' : (edition.format === 'DVD' ? 'dvd' : '') });
  return byTitle.found ? byTitle : null;
@@ -16587,8 +16589,15 @@ function applyBlurayEdition(edition, data) {
  if (!edition.image && data.image) edition.image = data.image;
  if (exact && data.title && (!edition.title || /^(Édition Standard|Nouvelle édition|Nouvelle Édition)$/i.test(edition.title))) edition.title = data.title;
  edition.videoCodec = edition.videoCodec || data.videoCodec || '';
- if (!edition.audioTracks) edition.audioTracks = (data.audioTracks || []).join(' · ');
- if (!edition.subtitles) edition.subtitles = (data.subtitles || []).join(', ');
+ // Pistes audio et sous-titres : la liste Blu-ray.com complète remplace une liste plus courte ou tronquée.
+ const cleanList = (text, sep) => String(text || '').split(sep).map(v => v.replace(/\(\s*(more|less)\s*\)/gi, '').trim()).filter(v => v && !/^\(?\s*(more|less)\s*\)?$/i.test(v));
+ const curAudio = cleanList(edition.audioTracks, /\s*·\s*/), newAudio = cleanList((data.audioTracks || []).join(' · '), /\s*·\s*/);
+ if (newAudio.length && newAudio.length >= curAudio.length) edition.audioTracks = newAudio.join(' · ');
+ else edition.audioTracks = curAudio.join(' · ');
+ const curSubs = cleanList(edition.subtitles, /\s*,\s*/), newSubs = cleanList((data.subtitles || []).join(', '), /\s*,\s*/);
+ if (newSubs.length && newSubs.length >= curSubs.length) edition.subtitles = newSubs.join(', ');
+ else edition.subtitles = curSubs.join(', ');
+ edition.blurayTracksVersion = BLURAY_TRACKS_VERSION;
  if (/steelbook/i.test(data.packaging || '') && edition.editionType === 'Amaray') edition.editionType = 'Steelbook';
  if (/\/dvd\//i.test(data.url || '')) edition.format = 'DVD';
  else if (/\b4K\b/i.test(data.title || '') && edition.format === 'Blu-ray 1080p') edition.format = '4K UHD';
@@ -16644,10 +16653,21 @@ async function autoEnrichMovie(movie, { quiet = false } = {}) {
   if (!movie.isWishlist) {
    for (const edition of movie.editions || []) {
     // Après plusieurs échecs d'affilée, Blu-ray.com est laissé tranquille jusqu'au prochain lancement.
-    if (edition.blurayUrl || alreadyIllustrated.has(edition.id) || edition.blurayAutoVersion === BLURAY_AUTO_VERSION || blurayAutoFailures >= 3) continue;
+    // Fiche Blu-ray.com déjà liée : relecture unique pour récupérer toutes les pistes audio et sous-titres.
+    if (edition.blurayUrl && edition.blurayTracksVersion !== BLURAY_TRACKS_VERSION && blurayAutoFailures < 3) {
+     try {
+      const r = await fetch(`/api/bluray-edition?url=${encodeURIComponent(edition.blurayUrl)}`);
+      if (r.ok) { const data = await r.json(); applyBlurayEdition(edition, { ...data, match: edition.blurayAutoMatch || 'barcode' }); }
+      else if (r.status !== 429) edition.blurayTracksVersion = BLURAY_TRACKS_VERSION;
+     } catch (_) { blurayAutoFailures++; }
+     continue;
+    }
+    // Édition déjà illustrée : seule une correspondance exacte par code-barres est utilisée (pistes audio, sous-titres).
+    const illustrated = alreadyIllustrated.has(edition.id);
+    if (edition.blurayUrl || (illustrated && !/^\d{8,14}$/.test(String(edition.barcode || '').replace(/\D/g, ''))) || edition.blurayAutoVersion === BLURAY_AUTO_VERSION || blurayAutoFailures >= 3) continue;
     try {
-     const data = await findBlurayEditionAuto(movie, edition);
-     if (data) applyBlurayEdition(edition, data);
+     const data = await findBlurayEditionAuto(movie, edition, { codeOnly: illustrated });
+     if (data && (!illustrated || data.match === 'barcode')) applyBlurayEdition(edition, data);
      edition.blurayAutoVersion = BLURAY_AUTO_VERSION;
      blurayAutoFailures = 0;
     } catch (_) { blurayAutoFailures++; }
@@ -16674,7 +16694,8 @@ async function backfillCollectionInfo() {
  collectionBackfillStarted = true;
  const pending = [...collection, ...wishlist].filter(movie => movie.tmdb_id && (
   movie.tmdbExtrasVersion !== TMDB_EXTRAS_VERSION ||
-  (!movie.isWishlist && (movie.editions || []).some(ed => !ed.blurayUrl && !String(ed.image || '').trim() && ed.blurayAutoVersion !== BLURAY_AUTO_VERSION)) ||
+  (!movie.isWishlist && (movie.editions || []).some(ed => !ed.blurayUrl && (!String(ed.image || '').trim() || /^\d{8,14}$/.test(String(ed.barcode || '').replace(/\D/g, ''))) && ed.blurayAutoVersion !== BLURAY_AUTO_VERSION)) ||
+  (!movie.isWishlist && (movie.editions || []).some(ed => ed.blurayUrl && ed.blurayTracksVersion !== BLURAY_TRACKS_VERSION)) ||
   (movie.editions || []).some(ed => !ed.dvdfrUrl && !String(ed.image || '').trim() && ed.dvdfrAutoVersion !== DVDFR_AUTO_VERSION)
  ));
  for (const movie of pending) {

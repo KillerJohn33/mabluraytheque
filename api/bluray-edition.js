@@ -41,12 +41,14 @@ function parseEdition(html, url, id) {
     || (html.match(/<meta\s+property="og:image"\s+content="(https:\/\/images\.static-bluray\.com\/[^"?]+)"/i) || [])[1] || '';
   const video = lines(section(html, 'Video', 'Audio')).filter(v => !/^Video$/i.test(v));
   const audioSection = section(html, 'Audio', 'Subtitles');
-  const shortAudio = (audioSection.match(/<div\s+id="shortaudio"[^>]*>([\s\S]*?)<\/div>/i) || [])[1] || '';
+  // Liste complète (bloc « longaudio », masqué sur la page) plutôt que l'aperçu tronqué « shortaudio ».
+  const shortAudio = (audioSection.match(/<div\s+id="longaudio"[^>]*>([\s\S]*?)<\/div>/i) || audioSection.match(/<div\s+id="shortaudio"[^>]*>([\s\S]*?)<\/div>/i) || [])[1] || '';
   // Certaines fiches (DVD notamment) n'ont pas de bloc « shortaudio » : on lit la section entière.
-  const audio = [...new Set(lines(shortAudio || audioSection).filter(v => !/^Audio$/i.test(v)))];
+  const more = v => /^\(?\s*(more|less)\s*\)?$/i.test(v);
+  const audio = [...new Set(lines(shortAudio || audioSection).map(v => v.replace(/\(\s*(more|less)\s*\)/gi, '').trim()).filter(v => v && !/^Audio$/i.test(v) && !more(v)))];
   const subsSection = section(html, 'Subtitles', 'Discs');
-  const shortSubs = (subsSection.match(/<div\s+id="shortsubs"[^>]*>([\s\S]*?)<\/div>/i) || [])[1] || '';
-  const subtitles = (shortSubs ? decode(shortSubs).split(/,\s*/) : lines(subsSection).filter(v => !/^Subtitles$/i.test(v)).join(', ').split(/,\s*/)).map(v => v.trim()).filter(Boolean);
+  const shortSubs = (subsSection.match(/<div\s+id="longsubs"[^>]*>([\s\S]*?)<\/div>/i) || subsSection.match(/<div\s+id="shortsubs"[^>]*>([\s\S]*?)<\/div>/i) || [])[1] || '';
+  const subtitles = (shortSubs ? decode(shortSubs).split(/,\s*/) : lines(subsSection).filter(v => !/^Subtitles$/i.test(v)).join(', ').split(/,\s*/)).map(v => v.replace(/\(\s*(more|less)\s*\)/gi, '').trim()).filter(v => v && !more(v));
   const packaging = lines(section(html, 'Packaging', 'Playback')).find(v => !/^Packaging$/i.test(v)) || '';
   const codec = video.find(v => /^Codec:/i.test(v))?.replace(/^Codec:\s*/i, '') || '';
   if (!title || (!video.length && !audio.length && !subtitles.length)) return null;
