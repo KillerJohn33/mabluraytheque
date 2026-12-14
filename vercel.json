@@ -1,6 +1,17 @@
 {
   "functions": {
-    "api/dvdfr.js": { "regions": ["cdg1"] },
-    "api/plex.js": { "maxDuration": 30 }
+    "api/dvdfr.js": {
+      "regions": [
+        "cdg1"
+      ]
+    },
+    "api/plex.js": {
+      "maxDuration": 30
+    },
+    "api/diag.js": {
+      "regions": [
+        "cdg1"
+      ]
+    }
   }
 }
