@@ -7807,6 +7807,7 @@ html:is(.desk-v2, .is-ipad) #deskHome .nh-bento { grid-template-columns: 1.2fr 1
 body.theme-light .mdv2-logo { color: var(--v2-text); border-color: rgba(var(--rgb-neutral), .35); background: rgba(255,255,255,.35); }
 body.theme-light .mdv2-seen:not(.is-on) { color: var(--v2-text); border-color: rgba(var(--rgb-neutral), .35); background: rgba(255,255,255,.4); }
 .mdv2-kvb { display: flex !important; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.mdv2-trk > span:first-child { width: auto !important; min-width: 74px; max-width: 46%; font-size: 13px !important; font-weight: 600 !important; color: var(--v2-text) !important; }
 .mdv2-trk .mdv2-ch { flex: none; min-width: 34px; color: var(--v2-text); font-size: 13.5px; } .mdv2-trk .mdv2-trk-txt { text-align: right; }
 .mdv2 .mdv2-logo { flex: none; white-space: nowrap; width: auto !important; color: var(--v2-text) !important; } .mdv2 .mdv2-logo b { flex: none !important; min-width: auto !important; font-weight: 800 !important; } .mdv2 .mdv2-logo small { white-space: nowrap; }
 .mdv2-kvb .mdv2-logo { height: 24px; color: var(--v2-text); border-color: rgba(var(--rgb-neutral), .32); background: none; }
@@ -10597,14 +10598,24 @@ async function plexResumePendingLogin() {
 // ——— Fiche film (consultation) : Technique · Film · Prix ———
 let collectionRefFilter = false;
 let mdv2EditionIdx = 0, mdv2MovieId = null, mdv2Tab = 'tech';
-const MDV2_LANG = [[/fran[cç]ais|french|\bvf\b|\bvff\b|\bvfq\b/i, 'VF'], [/anglais|english/i, 'EN'], [/allemand|german|deutsch/i, 'DE'], [/italien|italian/i, 'IT'], [/espagnol|spanish|castellano/i, 'ES'], [/japonais|japanese/i, 'JA'], [/n[ée]erlandais|dutch/i, 'NL'], [/portugais|portuguese/i, 'PT'], [/cor[ée]en|korean/i, 'KO'], [/chinois|mandarin|cantonese|chinese/i, 'ZH'], [/\bvo\b|originale?/i, 'VO']];
+// Langues des pistes et sous-titres, affichées en français (Blu-ray.com les donne en anglais).
+const MDV2_LANG = [[/fran[cç]ais|french|\bvf[fq]?\b/i, 'Français', 'fr'], [/anglais|english/i, 'Anglais', 'en'], [/allemand|german|deutsch/i, 'Allemand', 'de'], [/italien|italian/i, 'Italien', 'it'], [/espagnol|spanish|castellano|castilian/i, 'Espagnol', 'es'], [/japonais|japanese/i, 'Japonais', 'ja'], [/n[ée]erlandais|dutch|flemish/i, 'Néerlandais', 'nl'], [/portugais|portuguese/i, 'Portugais', 'pt'], [/cor[ée]en|korean/i, 'Coréen', 'ko'], [/cantonais|cantonese/i, 'Cantonais', 'zh'], [/chinois|mandarin|chinese/i, 'Mandarin', 'zh'], [/danois|danish/i, 'Danois', 'da'], [/finnois|finnish/i, 'Finnois', 'fi'], [/norv[ée]gien|norwegian/i, 'Norvégien', 'no'], [/su[ée]dois|swedish/i, 'Suédois', 'sv'], [/tch[èe]que|czech/i, 'Tchèque', 'cs'], [/polonais|polish/i, 'Polonais', 'pl'], [/hongrois|hungarian/i, 'Hongrois', 'hu'], [/russe|russian/i, 'Russe', 'ru'], [/turc|turkish/i, 'Turc', 'tr'], [/grec|greek/i, 'Grec', 'el'], [/arabe|arabic/i, 'Arabe', 'ar'], [/h[ée]breu|hebrew/i, 'Hébreu', 'he'], [/hindi/i, 'Hindi', 'hi'], [/tha[iï]|thai/i, 'Thaï', 'th'], [/ukrainien|ukrainian/i, 'Ukrainien', 'uk'], [/roumain|romanian/i, 'Roumain', 'ro'], [/slovaque|slovak/i, 'Slovaque', 'sk'], [/slov[èe]ne|slovenian/i, 'Slovène', 'sl'], [/croate|croatian/i, 'Croate', 'hr'], [/serbe|serbian/i, 'Serbe', 'sr'], [/bulgare|bulgarian/i, 'Bulgare', 'bg'], [/islandais|icelandic/i, 'Islandais', 'is'], [/estonien|estonian/i, 'Estonien', 'et'], [/letton|latvian/i, 'Letton', 'lv'], [/lituanien|lithuanian/i, 'Lituanien', 'lt'], [/catalan/i, 'Catalan', 'ca'], [/indon[ée]sien|indonesian/i, 'Indonésien', 'id'], [/malais|malay/i, 'Malais', 'ms'], [/vietnamien|vietnamese/i, 'Vietnamien', 'vi']];
+const MDV2_LANG_WORDS = new RegExp(MDV2_LANG.map(l => l[0].source).join('|') + '|\\bvo\\b|version originale', 'ig');
+function mdv2FrLang(text) {
+ const t = String(text || '').trim();
+ for (const [re, name] of MDV2_LANG) if (re.test(t)) {
+  const extra = t.replace(MDV2_LANG_WORDS, '').replace(/&nbsp;/g, ' ').replace(/\bSDH\b/i, '(malentendants)').replace(/\(\s*traditional\s*\)/i, '(traditionnel)').replace(/\(\s*simplified\s*\)/i, '(simplifié)').replace(/\(\s*(latin american|latin america)\s*\)/i, '(Amérique latine)').replace(/\(\s*canadian|canada\s*\)/i, '(Canada)').replace(/\s+/g, ' ').trim();
+  return extra ? `${name} ${extra}` : name;
+ }
+ return t;
+}
 const MDV2_ISO = { en: 'EN', fr: 'VF', de: 'DE', it: 'IT', es: 'ES', ja: 'JA', nl: 'NL', pt: 'PT', ko: 'KO', zh: 'ZH' };
-const MDV2_LANG_WORDS = /fran[cç]ais|french|anglais|english|allemand|german|deutsch|italien|italian|espagnol|spanish|castellano|japonais|japanese|n[ée]erlandais|dutch|portugais|portuguese|cor[ée]en|korean|chinois|mandarin|cantonese|\bvf[fq]?\b|\bvo\b|version originale/ig;
 function mdv2Tracks(ed, movie) {
- const orig = MDV2_ISO[String(movie.originalLanguage || 'en').toLowerCase()] || 'EN';
+ const origIso = String(movie.originalLanguage || 'en').toLowerCase();
  return String(ed.audioTracks || '').replace(/\(\s*more\s*\)/ig, '').split(/\s*(?:·|\n|;|\|)\s*/).map(t => t.trim()).filter(t => t.length > 1).map(t => {
-  let lang = ''; for (const [re, code] of MDV2_LANG) if (re.test(t)) { lang = code; break; }
-  if (lang && lang === orig && lang !== 'VF') lang = 'VO';
+  let lang = '', iso = ''; for (const [re, name, code] of MDV2_LANG) if (re.test(t)) { lang = name; iso = code; break; }
+  if (!lang && /\bvo\b|originale?/i.test(t)) lang = 'VO';
+  else if (lang && iso === origIso && iso !== 'fr') lang += ' (VO)';
   const ch = (t.match(/\b(\d\.\d(?:\.\d)?)\b/) || [])[1] || (/st[ée]r[ée]o/i.test(t) ? '2.0' : (/mono/i.test(t) ? '1.0' : ''));
   const codec = t.replace(MDV2_LANG_WORDS, '').replace(/\b\d\.\d(?:\.\d)?\b/, '').replace(/st[ée]r[ée]o|mono/ig, '')
    .replace(/^[\s:–-]+|[\s:–-]+$/g, '').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -10656,7 +10667,7 @@ function mdv2Html(movie) {
  const kv = (k, v) => v ? `<div class="mdv2-kv"><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
  const fmt = ed.format === '4K UHD' ? '4K Ultra HD · 2160p' : ed.format === 'DVD' ? 'DVD · 576p' : ed.format ? 'Blu-ray · 1080p' : '';
  const tracks = mdv2Tracks(ed, movie);
- const subs = String(ed.subtitles || '').replace(/\s*\n\s*/g, ', ');
+ const subs = [...new Set(String(ed.subtitles || '').split(/\s*(?:,|\n|·)\s*/).map(mdv2FrLang).filter(Boolean))].join(', ');
  const buy = parseFloat(ed.purchasePrice) || 0, est = parseFloat(ed.estimatedPrice) || 0, gain = est - buy;
  const totals = calculateMovieTotals(movie);
  let plex = null; try { plex = plexMatchFor(movie); } catch (_) {}
