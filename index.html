@@ -7837,6 +7837,20 @@ html.desk-v2:is(.ui-v2,#dk1):is(.ui-v2,#dk2):is(.ui-v2,#dk3) body #statsMore .sv
 .mdv2 .lg-img { display: inline-block; flex: none; height: 22px; width: calc(22px * var(--w)) !important; background: var(--v2-text, #fff); -webkit-mask: var(--lg) center / contain no-repeat; mask: var(--lg) center / contain no-repeat; }
 .mdv2 .lg-img.lg-4k { height: 15px; width: calc(15px * var(--w)) !important; }
 .mdv2 .lg-img[aria-label="Dolby Atmos"] { height: 16px; width: calc(16px * var(--w)) !important; }
+/* Fiche en mode modification : cartes d'édition aérées et bouton « Terminer » toujours visible */
+html.ui-v2 body #modalContent .movie-detail-editing.has-v2 .edition-card { padding: 14px !important; border: 0 !important; border-radius: 18px !important; background: rgba(var(--rgb-neutral), .06) !important; box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; }
+html.ui-v2 body #modalContent .movie-detail-editing.has-v2 .edition-card .detail-edition-cover { width: 62px !important; height: 92px !important; max-width: 62px !important; object-fit: cover !important; border-radius: 10px !important; flex: none; }
+html.ui-v2 body #modalContent .movie-detail-editing.has-v2 .edition-card > :first-child > :last-child { flex-wrap: nowrap; max-width: 46%; }
+html.ui-v2 body #modalContent .movie-detail-editing.has-v2 .edition-more-details { border: 0 !important; background: transparent !important; }
+html.ui-v2 body #modalContent .movie-detail-editing.has-v2 .edition-more-content { padding: 0 !important; }
+#editDoneBar { position: fixed; z-index: 400; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); min-height: 48px; padding: 0 34px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; color: #fff; background: rgb(var(--rgb-accent, 34,211,238)); box-shadow: 0 12px 28px -12px rgba(0,0,0,.75); cursor: pointer; }
+html.ui-v2 body #modalContent .movie-detail-editing.has-v2 .movie-edit-toggle { display: none !important; }
+html.ui-v2 body #modalContent .movie-detail-editing.has-v2 { padding-bottom: 72px; }
+html.desk-v2 #editDoneBar { bottom: 96px; left: auto; right: 32px; transform: none; }
+body:not(.theme-light) #editDoneBar { color: #04161c; }
+html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero :is(h3, p, a, button, span:not(.icon-inline)) { color: #fff !important; }
+html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero .movie-seen-toggle:not(.app-action-green) :is(*), html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero .movie-seen-toggle:not(.app-action-green) { color: #fff !important; opacity: 1 !important; }
+html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero button { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.22) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -9411,7 +9425,7 @@ function toggleMovieDetailEdit(button) {
  button.setAttribute('title', editing ? 'Terminer' : 'Modifier');
  if (editing) shell.querySelectorAll('.edition-more-details').forEach(details => details.open = true);
  showToast(editing ? 'Mode modification activé' : 'Modifications enregistrées');
- if (!editing && shell.classList.contains('has-v2')) { const id = document.getElementById('modalContent')?.dataset.movieId; const m = collection.find(x => String(x.id) === String(id)); if (m) openMovieDetail(m.id, true); }
+ if (shell.classList.contains('has-v2')) { const id = document.getElementById('modalContent')?.dataset.movieId; const m = collection.find(x => String(x.id) === String(id)); if (m) openMovieDetail(m.id, true); }
 }
 
 // Liste des boîtiers : types habituels + ceux réellement présents dans la collection.
@@ -14707,13 +14721,31 @@ lockDetailBackgroundScroll();
 if (!movie.backdrop) applyPosterAccent('movieDetailHero', movie.poster);
 try { enhanceMovieDetail(movie); } catch (e) { console.warn('fiche enrichie', e); }
 try { mdv2Init(); } catch (e) { console.warn('fiche v2', e); }
+syncEditDoneBar();
 if (!skipPhysicalLookup) {
  loadPhysicalEditionDetails(movie.id);
  loadMovieFinancials(movie);
 }
 }
 
+// Bouton « Terminer » flottant du mode modification (hors de la carte, dont le flou piégerait la position fixe).
+function syncEditDoneBar() {
+ const modal = document.getElementById('detailModal');
+ const shell = document.querySelector('#modalContent .movie-detail-shell.has-v2');
+ let bar = document.getElementById('editDoneBar');
+ const on = !!(modal && !modal.classList.contains('hidden') && shell && shell.classList.contains('movie-detail-editing'));
+ if (!on) { bar?.remove(); return; }
+ if (!bar) {
+  bar = document.createElement('button');
+  bar.type = 'button'; bar.id = 'editDoneBar'; bar.textContent = 'Terminer';
+  bar.setAttribute('aria-label', 'Terminer les modifications');
+  bar.onclick = () => { const t = document.querySelector('#modalContent .movie-edit-toggle'); if (t) toggleMovieDetailEdit(t); };
+  modal.appendChild(bar);
+ }
+}
+
 function closeModal() {
+ document.getElementById('editDoneBar')?.remove();
  const modal = document.getElementById('detailModal');
  if (!modal || modal.classList.contains('hidden') || modal.classList.contains('detail-modal-closing')) return;
  const finish = () => {
