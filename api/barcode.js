@@ -1,6 +1,10 @@
 const UPC_ENDPOINT = 'https://api.upcitemdb.com/prod/trial/lookup';
 const BNF_ENDPOINT = 'https://catalogue.bnf.fr/api/SRU';
 const GO_UPC_ENDPOINT = 'https://go-upc.com/api/v1/code/';
+const BLURAY_SITE = 'https://www.blu-ray.com';
+const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36';
+
+export const config = { maxDuration: 20 };
 
 const rateBuckets = new Map();
 
@@ -75,6 +79,35 @@ async function lookupBnf(code) {
   return { title, description: format, brand: publisher, category: 'Vidéo', offerTitles: [], source: 'BnF' };
 }
 
+// Blu-ray.com : la recherche par code-barres ouvre directement la fiche de l'édition,
+// qui donne le titre, l'année et l'identifiant IMDb (identification exacte du film).
+async function blurayHtml(url) {
+  const response = await fetchWithTimeout(url, { headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html', 'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8' } }, 8000);
+  if (!response.ok) return null;
+  return { url: response.url, html: new TextDecoder('iso-8859-1').decode(await response.arrayBuffer()) };
+}
+
+function blurayProduct(page) {
+  const { html, url } = page;
+  const h1 = decodeXml((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '').replace(/<[^>]+>/g, '').trim();
+  const pageTitle = decodeXml((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '').trim();
+  const imdbId = (html.match(/imdb\.com\/title\/(tt\d{5,10})/i) || [])[1] || '';
+  if (!h1 || !/\/(movies|dvd)\/[^/]+\/\d+\/?$/i.test(url)) return null;
+  const title = h1.replace(/\s+(4K\s+)?(\+\s*3D\s+)?(Blu-ray|DVD)(\s+3D)?$/i, '').replace(/\s+4K$/i, '').trim();
+  return { title, description: pageTitle, brand: '', category: 'Vidéo', offerTitles: [pageTitle].filter(Boolean), imdbId, url, source: 'Blu-ray.com' };
+}
+
+async function lookupBluray(code) {
+  for (const section of ['bluraymovies', 'dvdmovies']) {
+    const params = new URLSearchParams({ quicksearch: '1', quicksearch_country: 'all', quicksearch_keyword: code, section });
+    const page = await blurayHtml(`${BLURAY_SITE}/search/?${params}`).catch(() => null);
+    if (!page) continue;
+    const product = blurayProduct(page);
+    if (product) return product;
+  }
+  return null;
+}
+
 async function lookupGoUpc(code) {
   const key = process.env.GO_UPC_API_KEY;
   if (!key) return null;
@@ -111,10 +144,11 @@ export default async function handler(req, res) {
       product = await lookupGoUpc(code).catch(() => null);
     } else {
       try {
-        product = await Promise.any([
-          firstProduct(lookupBnf(code)),
-          firstProduct(lookupUpcItemDb(code))
-        ]);
+        // Blu-ray.com d'abord (identification exacte) ; les catalogues génériques en secours.
+        const bluray = lookupBluray(code).catch(() => null);
+        const others = Promise.any([firstProduct(lookupBnf(code)), firstProduct(lookupUpcItemDb(code))]).catch(() => null);
+        product = await bluray;
+        if (!product) product = await others;
       } catch (_) {
         // Les deux catalogues gratuits ne connaissent pas cet EAN.
       }

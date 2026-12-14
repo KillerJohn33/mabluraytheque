@@ -4,7 +4,7 @@ import { parseEdition } from './bluray-edition.js';
 // - mode code  : recherche par code-barres ; seule une fiche qui contient ce code est retenue.
 // - mode title : recherche par titre parmi les éditions françaises ; la fiche doit citer l'année du film.
 const SITE = 'https://www.blu-ray.com';
-const HEADERS = { 'User-Agent': 'Mozilla/5.0 (compatible; MaBluraytheque/1.0)', Accept: 'text/html' };
+const HEADERS = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', Accept: 'text/html', 'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8' };
 
 export const config = { maxDuration: 20 };
 
@@ -22,14 +22,19 @@ function allowRequest(req, limit = 30, windowMs = 60000) {
 }
 
 async function fetchHtml(url, timeoutMs = 6000) {
+  return (await fetchPage(url, timeoutMs)).html;
+}
+
+// Page et adresse finale (une recherche par code-barres redirige directement vers la fiche).
+async function fetchPage(url, timeoutMs = 6000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, { signal: controller.signal, headers: HEADERS });
-    if (!response.ok) return '';
-    return new TextDecoder('iso-8859-1').decode(await response.arrayBuffer());
+    if (!response.ok) return { html: '', url: response.url };
+    return { html: new TextDecoder('iso-8859-1').decode(await response.arrayBuffer()), url: response.url };
   } catch (_) {
-    return '';
+    return { html: '', url };
   } finally {
     clearTimeout(timer);
   }
@@ -71,10 +76,17 @@ function barcodeVariants(code) {
 async function searchByCode(code, dvd = false) {
   const variants = barcodeVariants(code);
   if (!variants.length) return null;
-  const links = editionLinks(await fetchHtml(searchUrl(variants[0], 'all', dvd))).slice(0, 4);
-  const pages = await Promise.all(links.map(loadEdition));
-  const found = pages.find(page => page && variants.some(v => page.html.includes(v)));
-  return found ? { ...found.edition, match: 'barcode' } : null;
+  // Blu-ray.com cherche le code exact : seule une fiche ouverte directement est fiable
+  // (sinon la page de recherche ne contient que des liens sans rapport).
+  for (const section of dvd ? [true] : [false, true]) {
+    const page = await fetchPage(searchUrl(variants[0], 'all', section));
+    const direct = page.url.match(/\/(?:movies|dvd)\/[^/]+\/(\d+)\/?$/);
+    if (direct && page.html) {
+      const edition = parseEdition(page.html, page.url.endsWith('/') ? page.url : page.url + '/', direct[1]);
+      if (edition) return { ...edition, match: 'barcode' };
+    }
+  }
+  return null;
 }
 
 const normalize = value => String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

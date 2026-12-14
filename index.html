@@ -15452,6 +15452,15 @@ function barcodeTitleScore(query, item) {
 }
 
 async function searchTmdbFromBarcodeProduct(product, searchCache = new Map()) {
+ // Identifiant IMDb fourni par Blu-ray.com : correspondance exacte, sans deviner le titre.
+ if (/^tt\d+$/.test(product?.imdbId || '')) {
+  try {
+   const r = await fetch(`https://api.themoviedb.org/3/find/${product.imdbId}?api_key=${API_KEY}&external_source=imdb_id&language=fr-FR`);
+   const d = r.ok ? await r.json() : null;
+   const hit = [...(d?.movie_results || []).map(m => ({ ...m, media_type: 'movie' })), ...(d?.tv_results || []).map(t => ({ ...t, media_type: 'tv' }))][0];
+   if (hit) return { query: hit.title || hit.name || product.title, results: [hit], confident: true };
+  } catch (error) { console.warn('Recherche TMDB par IMDb impossible :', error); }
+ }
  const candidates = barcodeSearchCandidates(product);
  let suggestion = null;
  const search = query => {
@@ -16429,7 +16438,7 @@ if ('serviceWorker' in navigator) {
 <script>
 // --- Ajout sans effort : infos TMDB complètes, valeurs par défaut, enrichissement automatique ---
 const TMDB_EXTRAS_VERSION = 1;
-const BLURAY_AUTO_VERSION = 1;
+const BLURAY_AUTO_VERSION = 2;
 
 function normalizeTitleForCompare(value) {
  return String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
