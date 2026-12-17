@@ -11446,8 +11446,14 @@ async function updateAmbient() {
  const list = (typeof collection !== 'undefined' && collection.length ? collection : (typeof wishlist !== 'undefined' ? wishlist : [])).filter(m => m.poster);
  const m = list.slice().sort((a, b) => String(b.addedAt || '').localeCompare(String(a.addedAt || '')))[0];
  const url = m ? safeImageUrl(m.poster) : '';
- const accent = !url || root.classList.contains('has-app-bg') ? null : await extractPosterAccentColor(url);
- if (!accent || root.classList.contains('has-app-bg')) { root.classList.remove('has-amb'); root.style.removeProperty('--amb-rgb'); return; }
+ // Une couleur de fond personnalisée (autre que Noir ou Perle, les fonds par défaut) reste prioritaire.
+ let custom = ''; try { custom = (localStorage.getItem('app_bg') || '').toLowerCase(); } catch (_) {}
+ const blocked = custom && !['#050505', '#eef0f3'].includes(custom);
+ // Analyse de la couleur via un proxy d'images qui autorise la lecture des pixels (la jaquette TMDB directe peut la bloquer).
+ const small = url ? `https://images.weserv.nl/?url=${encodeURIComponent(url.replace(/^https?:\/\//, '').replace(/\/w\d+\//, '/w92/'))}&w=24&h=36&fit=cover` : '';
+ let accent = !url || blocked ? null : await extractPosterAccentColor(small);
+ if (!accent && url && !blocked) accent = await extractPosterAccentColor(url);
+ if (!accent || blocked) { root.classList.remove('has-amb'); root.style.removeProperty('--amb-rgb'); return; }
  const light = document.body.classList.contains('theme-light');
  const [r, g, b] = accent.split(',').map(Number), base = light ? [238, 240, 243] : [5, 5, 5], k = light ? .2 : .3;
  const tone = [r, g, b].map((v, i) => Math.round(v * k + base[i] * (1 - k)));
