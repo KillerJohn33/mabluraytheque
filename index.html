@@ -13614,6 +13614,7 @@ function renderDigitalDetail(item, extra = {}) {
  const facts = [extra.voteAverage > 0 ? ['TMDB', extra.voteAverage.toFixed(1).replace('.', ',')] : null, runtime ? ['Durée', formatRuntime(runtime)] : null, item.year ? ['Sortie', String(item.year)] : null].filter(Boolean);
  const cast = (extra.cast || []).slice(0, 10);
  const on = k => digitalDetailTab === k ? 'is-active' : '';
+ content.dataset.renderedId = '';
  content.innerHTML = `<div class="movie-detail-shell movie-detail-view has-v2 digital-v2">
 <section class="mdv2" aria-label="Fiche Plex"${extra.tmdbId ? ` data-tmdb="${escapeHtml(String(extra.tmdbId))}" data-type="${isShow ? 'tv' : 'movie'}"` : ''}>
  <div class="mdv2-bg" style="background-image:url('${safeImageUrl(poster)}')"></div>
@@ -14512,6 +14513,7 @@ function enhanceMovieDetail(movie) {
   if (parts.length) { w.innerHTML = parts.join(''); w.hidden = false; } else if (!plex) box.remove();
  });
 }
+let lastDetailHtml = '';
 function openMovieDetail(movieId, skipPhysicalLookup = false) {
 let movie = collection.find(m => m.id === movieId) || wishlist.find(m => m.id === movieId);
 if (!movie) return;
@@ -14681,7 +14683,7 @@ ${editionTechDesktopQuery.matches ? '' : '</div></details>'}
 const ratingHtml = imdbRating !== null ? `<div class="movie-imdb-rating flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-300 text-[10px] font-bold">${ic('star','w-3.5 h-3.5')} IMDb ${imdbRating}/10</div>` : '';
 const seenHtml = `<button onclick="toggleMovieSeen(${movieIdArg})" class="movie-seen-toggle app-action ${movie.seen ? 'app-action-green' : 'app-action-slate'} px-2.5 py-1.5 text-[10px]">${movie.seen ? ic('check','w-3.5 h-3.5') + ' Vu' : ic('eye','w-3.5 h-3.5') + ' Non vu'}</button>`;
 
-content.innerHTML = `
+const detailHtml = `
 <div class="movie-detail-shell ${detailEditing ? 'movie-detail-editing' : 'movie-detail-view'} has-v2 space-y-4">
 ${mdv2Html(movie)}
 <!-- HERO -->
@@ -14765,6 +14767,16 @@ ${movie.isWishlist ? `<button onclick="moveWishlistToCollection(${movieIdArg})" 
 </div>
 </div>`;
 
+// Rafraîchissement en arrière-plan (infos d'édition, box-office, Blu-ray.com) : la fiche n'est redessinée
+// que si son contenu a vraiment changé, et sans perdre la position de lecture.
+if (!wasHidden && content.dataset.renderedId === String(movie.id) && lastDetailHtml === detailHtml) return;
+const keepScroller = !wasHidden && content.dataset.renderedId === String(movie.id) ? modal.querySelector(':scope > div') : null;
+const keepTop = keepScroller ? keepScroller.scrollTop : 0;
+content.innerHTML = detailHtml;
+lastDetailHtml = detailHtml;
+content.dataset.renderedId = String(movie.id);
+if (keepScroller) keepScroller.scrollTop = keepTop;
+
 modal.classList.remove('hidden');
 if (wasHidden) modal.querySelector(':scope > div').scrollTop = 0;
 lockDetailBackgroundScroll();
@@ -14796,6 +14808,7 @@ function syncEditDoneBar() {
 
 function closeModal() {
  document.getElementById('editDoneBar')?.remove();
+ const mc = document.getElementById('modalContent'); if (mc) mc.dataset.renderedId = '';
  const modal = document.getElementById('detailModal');
  if (!modal || modal.classList.contains('hidden') || modal.classList.contains('detail-modal-closing')) return;
  const finish = () => {
