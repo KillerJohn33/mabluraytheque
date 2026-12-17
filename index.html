@@ -7852,6 +7852,22 @@ body:not(.theme-light) #editDoneBar { color: #04161c; }
 html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero :is(h3, p, a, button, span:not(.icon-inline)) { color: #fff !important; }
 html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero .movie-seen-toggle:not(.app-action-green) :is(*), html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero .movie-seen-toggle:not(.app-action-green) { color: #fff !important; opacity: 1 !important; }
 html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero button { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.22) !important; }
+/* ===== Ambiance cinéma : fond teinté par la jaquette du dernier ajout, grain, verre dépoli ===== */
+#ambLayer { position: fixed; left: 0; right: 0; top: 0; height: 100vh; z-index: 0; pointer-events: none; overflow: hidden; display: none; }
+html.ui-v2 #ambLayer { display: block; }
+#ambLayer .amb-img { position: absolute; left: -15%; right: -15%; top: -120px; height: 560px; background: center 30% / cover no-repeat; filter: blur(60px) saturate(1.35); opacity: .42; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 92%); mask-image: linear-gradient(180deg, #000 30%, transparent 92%); }
+body.theme-light #ambLayer .amb-img { opacity: .28; filter: blur(60px) saturate(1.15); }
+#ambLayer .amb-grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+html.ui-v2 body > main { position: relative; z-index: 1; }
+html.desk-v2 #ambLayer .amb-img { left: 0; right: 0; height: 620px; opacity: .34; }
+html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-sechead h2 { display: flex; align-items: center; gap: 9px; }
+html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-secic { flex: none; width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-accent), .35); }
+html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-secic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-seccount { font-style: normal; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 10px; background: rgba(var(--rgb-neutral), .09); color: var(--v2-muted); letter-spacing: 0; }
+html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9):not(.desk-v2) body #deskHome .nh-kpis { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-kpis button { border-radius: 18px !important; padding: 14px !important; text-align: left; background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
+html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body main .glass-card:not(.pcard):not(.pc-card) { background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
+html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome :is(.nh-prog, .nh-bento > *) { background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -7914,6 +7930,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 </style>
 </head>
 <body class="theme-noir text-gray-100 min-h-screen pb-10 selection:bg-cyan-500 selection:text-white">
+<div id="ambLayer" aria-hidden="true"><div class="amb-img"></div><div class="amb-grain"></div></div>
 
 <header class="relative sticky top-0 z-40 p-4 glass-card border-b-0 border-b-[0.5px] border-white/10 text-center font-extrabold text-xl tracking-wide flex items-center justify-center gap-2.5">
 <span class="icon-chip chip-lg" data-icon="disc"></span>
@@ -11421,6 +11438,15 @@ function openSpaceSection(section) {
 }
 
 let currentTab = 'home';
+// Fond d'ambiance : teinte de la jaquette du dernier film ajouté (sans animation).
+function updateAmbient() {
+ const el = document.querySelector('#ambLayer .amb-img'); if (!el) return;
+ const list = (typeof collection !== 'undefined' && collection.length ? collection : (typeof wishlist !== 'undefined' ? wishlist : [])).filter(m => m.poster);
+ const m = list.slice().sort((a, b) => String(b.addedAt || '').localeCompare(String(a.addedAt || '')))[0];
+ const url = m ? safeImageUrl(m.poster) : '';
+ if (el.dataset.src === url) return;
+ el.dataset.src = url; el.style.backgroundImage = url ? `url("${url}")` : 'none';
+}
 function switchTab(tab) {
 currentTab = tab;
 document.documentElement.dataset.tab = tab;
@@ -12762,6 +12788,7 @@ function nhSpin(shortOnly) {
 }
 function setDeskHomeTab(tab) { deskHomeTab = tab; renderDeskHome(); }
 function renderDeskHome() {
+ try { updateAmbient(); } catch (_) {}
  const tab = document.getElementById('tabHome'); if (!tab) return;
  let box = document.getElementById('deskHome');
  if (!box) { box = document.createElement('section'); box.id = 'deskHome'; box.setAttribute('aria-label', 'Accueil'); tab.before(box); }
@@ -12769,7 +12796,8 @@ function renderDeskHome() {
  const sorted = [...collection].sort((a, b) => new Date(b.addedAt || 0) - new Date(a.addedAt || 0));
  const tabs = [['home', 'Accueil'], ['unseen', 'À voir'], ['refs', 'Références']];
  const grid = list => `<div class="nh-grid">${list}</div>`;
- const sec = (title, link, body, cls = '') => `<section class="nh-sec ${cls}"><div class="nh-sechead"><h2>${title}</h2>${link || ''}</div>${body}</section>`;
+ const SEC_ICONS = { 'Derniers ajouts': 'clapper', 'En chiffres': 'barchart', 'Progression': 'trend', 'À regarder ce soir': 'dice', 'Mes références image & son': 'star', 'Sur Plex': 'tv' };
+ const sec = (title, link, body, cls = '', count = '') => `<section class="nh-sec ${cls}"><div class="nh-sechead"><h2>${SEC_ICONS[title] ? `<span class="nh-secic" aria-hidden="true">${svgMarkup(SEC_ICONS[title])}</span>` : ''}${title}${count !== '' ? `<em class="nh-seccount">${count}</em>` : ''}</h2>${link || ''}</div>${body}</section>`;
  const lk = (label, js) => `<button type="button" class="nh-link" onclick="${js}">${label} ›</button>`;
  let row = '';
  if (deskHomeTab !== 'home') {
@@ -12788,11 +12816,11 @@ function renderDeskHome() {
   const dig = Array.isArray(typeof digitalLibrary !== 'undefined' ? digitalLibrary : null) ? digitalLibrary : [];
   const digRow = dig.length ? sec('Sur Plex', lk(`${dig.length} titres`, "switchTab('digital')"), `<div class="dh-posters nh-row">${dig.slice(0, 14).map(d => `<button type="button" class="dh-poster pcard is-digital" onclick="openDigitalDetail('${escapeHtml(String(d.id))}')">${posterCardHTML({ poster: d.posterData || d.poster, title: d.title, top: '<i class="pc-fmt is-plex">Plex</i>', chips: [d.year ? pcChip(String(d.year)) : ''] })}</button>`).join('')}</div>`) : '';
   body = ''
-   + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow)
+   + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow, '', sorted.length)
    + sec('En chiffres', lk('Statistiques', "switchTab('stats')"), (() => { const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, n]) => t + n, 0); const others = rows.filter(([k]) => !/4K/i.test(k)); return `<div class="nh-fpills nh-kpis"><button type="button" onclick="switchTab('stats')"><b>${editions}</b><small>éditions</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est || buy)}</b><small>valeur</small></button><button type="button" onclick="switchTab('stats')"><b>${steel}</b><small>Steelbook${steel > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b style="color:#5fb0ff">${k4}</b><small>4K UHD</small></button>${others.map(([k, n, c]) => `<button type="button" onclick="switchTab('stats')"><b style="color:${c}">${n}</b><small>${escapeHtml(k)}</small></button>`).join('')}</div>`; })())
    + sec('Progression', '', nhProgressHTML(editions, steel, rows))
    + (unseen.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setDeskHomeTab('unseen')"), nhTonightHTML(unseen)) : '')
-   + (refs.length ? sec('Mes références image & son', lk('Toutes', "setDeskHomeTab('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`) : '')
+   + (refs.length ? sec('Mes références image & son', lk('Toutes', "setDeskHomeTab('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`, '', refs.length) : '')
    + digRow;
  }
  box.innerHTML = `<nav class="nh-tabs" aria-label="Accueil">${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav>${body}`;
