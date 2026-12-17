@@ -7855,11 +7855,10 @@ html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-
 /* ===== Ambiance cinéma : fond teinté par la jaquette du dernier ajout, grain, verre dépoli ===== */
 #ambLayer { position: fixed; left: 0; right: 0; top: 0; height: 100vh; z-index: 0; pointer-events: none; overflow: hidden; display: none; }
 html.ui-v2 #ambLayer { display: block; }
-#ambLayer .amb-img { position: absolute; left: -15%; right: -15%; top: -120px; height: 560px; background: center 30% / cover no-repeat; filter: blur(60px) saturate(1.35); opacity: .42; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 92%); mask-image: linear-gradient(180deg, #000 30%, transparent 92%); }
-body.theme-light #ambLayer .amb-img { opacity: .28; filter: blur(60px) saturate(1.15); }
-#ambLayer .amb-grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+#ambLayer .amb-img { position: absolute; inset: 0; display: none; background: linear-gradient(180deg, rgb(var(--amb-rgb)) 0, rgb(var(--amb-rgb)) 140px, rgba(var(--amb-rgb), 0) 640px); }
+html.has-amb #ambLayer .amb-img { display: block; }
+html.has-amb.ui-v2 body::after, html:is(.has-amb,#ab1):is(.has-amb,#ab2):is(.has-amb,#ab3).ui-v2 body::after { background: rgb(var(--amb-rgb)) !important; }
 html.ui-v2 body > main { position: relative; z-index: 1; }
-html.desk-v2 #ambLayer .amb-img { left: 0; right: 0; height: 620px; opacity: .34; }
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-sechead h2 { display: flex; align-items: center; gap: 9px; }
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-secic { flex: none; width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-accent), .35); }
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-secic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -7930,7 +7929,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 </style>
 </head>
 <body class="theme-noir text-gray-100 min-h-screen pb-10 selection:bg-cyan-500 selection:text-white">
-<div id="ambLayer" aria-hidden="true"><div class="amb-img"></div><div class="amb-grain"></div></div>
+<div id="ambLayer" aria-hidden="true"><div class="amb-img"></div></div>
 
 <header class="relative sticky top-0 z-40 p-4 glass-card border-b-0 border-b-[0.5px] border-white/10 text-center font-extrabold text-xl tracking-wide flex items-center justify-center gap-2.5">
 <span class="icon-chip chip-lg" data-icon="disc"></span>
@@ -9664,6 +9663,7 @@ function applyAppBg(hex, save) {
  }
  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', hex || (document.body.classList.contains('theme-light') ? '#eef0f3' : '#050505')));
  renderAppBgGrid();
+ if (typeof updateAmbient === 'function') updateAmbient();
 }
 function renderAppBgGrid() {
  const grid = document.getElementById('appBgGrid'); if (!grid) return;
@@ -9679,6 +9679,7 @@ function renderAppBgGrid() {
  else if (ring) ring.style.opacity = '0';
 }
 function changeTheme(themeClass, keepBg) {
+ setTimeout(() => { try { updateAmbient(); } catch (_) {} }, 0);
 const selectedTheme = themeClass === 'theme-light' ? 'theme-light' : 'theme-noir';
 if (!keepBg && typeof applyAppBg === 'function' && document.body.style.getPropertyValue('--rgb-bg')) { try { localStorage.removeItem('app_bg'); } catch (_) {} setTimeout(() => applyAppBg('', false)); }
 document.body.className = `${selectedTheme} text-gray-100 min-h-screen pb-10 selection:bg-cyan-500 selection:text-white`;
@@ -11438,14 +11439,23 @@ function openSpaceSection(section) {
 }
 
 let currentTab = 'home';
-// Fond d'ambiance : teinte de la jaquette du dernier film ajouté (sans animation).
-function updateAmbient() {
- const el = document.querySelector('#ambLayer .amb-img'); if (!el) return;
+// Fond d'ambiance : une seule couleur unie, tirée de la jaquette du dernier film ajouté, qui se fond vers le bas.
+// La barre de statut prend cette même couleur. Désactivé si une couleur de fond personnalisée est choisie.
+async function updateAmbient() {
+ const root = document.documentElement;
  const list = (typeof collection !== 'undefined' && collection.length ? collection : (typeof wishlist !== 'undefined' ? wishlist : [])).filter(m => m.poster);
  const m = list.slice().sort((a, b) => String(b.addedAt || '').localeCompare(String(a.addedAt || '')))[0];
  const url = m ? safeImageUrl(m.poster) : '';
- if (el.dataset.src === url) return;
- el.dataset.src = url; el.style.backgroundImage = url ? `url("${url}")` : 'none';
+ const accent = !url || root.classList.contains('has-app-bg') ? null : await extractPosterAccentColor(url);
+ if (!accent || root.classList.contains('has-app-bg')) { root.classList.remove('has-amb'); root.style.removeProperty('--amb-rgb'); return; }
+ const light = document.body.classList.contains('theme-light');
+ const [r, g, b] = accent.split(',').map(Number), base = light ? [238, 240, 243] : [5, 5, 5], k = light ? .2 : .3;
+ const tone = [r, g, b].map((v, i) => Math.round(v * k + base[i] * (1 - k)));
+ root.style.setProperty('--amb-rgb', tone.join(', '));
+ root.classList.add('has-amb');
+ const hex = '#' + tone.map(v => v.toString(16).padStart(2, '0')).join('');
+ const modal = document.getElementById('detailModal');
+ if (!modal || modal.classList.contains('hidden')) document.querySelectorAll('meta[name="theme-color"]').forEach(el => el.setAttribute('content', hex));
 }
 function switchTab(tab) {
 currentTab = tab;
