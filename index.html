@@ -7752,11 +7752,11 @@ html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(
 #sagasBox .saga-bar i { display: block; height: 100%; border-radius: 9px; background: rgb(var(--rgb-accent)); }
 #sagasBox .saga-bar i.is-done { background: var(--v2-green, #34c759); }
 #sagasBox .saga-cta { margin-top: 10px; border: 0; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 700; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); cursor: pointer; }
-#sagasBox .saga-row { display: flex; gap: 8px; overflow-x: auto; margin: 12px -14px 0; padding: 0 14px 2px; scrollbar-width: none; }
+#sagasBox .saga-row { display: flex; align-items: flex-start; gap: 8px; overflow-x: auto; margin: 12px -14px 0; padding: 0 14px 2px; scrollbar-width: none; }
 #sagasBox .saga-row::-webkit-scrollbar { display: none; }
 #sagasBox .saga-it { position: relative; flex: none; width: 74px; border: 0; padding: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: var(--v2-text); }
 #sagasBox .saga-it img { display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 10px; background: rgba(var(--rgb-neutral), .12); }
-#sagasBox .saga-it span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 600; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+#sagasBox .saga-it span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 600; line-height: 1.2; min-height: 2.4em; height: 2.4em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 #sagasBox .saga-it.is-missing span { color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
 #sagasBox .saga-it i { position: absolute; left: 4px; right: 4px; top: 38%; font-style: normal; text-align: center; font-size: 10px; font-weight: 800; padding: 4px 2px; border-radius: 7px; color: rgb(var(--rgb-accent)); background: rgba(0,0,0,.6); }
 html:is(.desk-v2, .is-ipad) #sagasBox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
@@ -10747,8 +10747,9 @@ function mdv2Init() { const root = document.querySelector('#modalContent .mdv2')
 // Photos et rôles des acteurs (TMDB), gardés en mémoire pour ne pas les redemander.
 const mdv2CastCache = new Map();
 function mdv2LoadCast(root) {
- const movie = collection.find(m => String(m.id) === String(mdv2MovieId)); const tid = movie && (movie.tmdb_id || movie.tmdbId); if (!tid) return;
- const type = isSeries(movie) ? 'tv' : 'movie', key = type + tid;
+ // Fiche Plex : identifiant TMDB porté par la fiche elle-même.
+ const movie = root.dataset.tmdb ? null : collection.find(m => String(m.id) === String(mdv2MovieId)); const tid = root.dataset.tmdb || (movie && (movie.tmdb_id || movie.tmdbId)); if (!tid) return;
+ const type = root.dataset.type || (isSeries(movie) ? 'tv' : 'movie'), key = type + tid;
  if (!mdv2CastCache.has(key)) mdv2CastCache.set(key, fetch(`https://api.themoviedb.org/3/${type}/${tid}/credits?api_key=${API_KEY}&language=fr-FR`).then(r => r.ok ? r.json() : {}).then(d => d.cast || []).catch(() => []));
  mdv2CastCache.get(key).then(list => {
   const norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -13600,61 +13601,53 @@ function formatDigitalSize(bytes) {
 function renderDigitalDetail(item, extra = {}) {
  const content = document.getElementById('modalContent');
  if (!content || content.dataset.digitalId !== item.id) return;
+ // Même charte que la fiche d'un film de la collection (fiche v2), avec la version Plex en partie technique.
  const poster = item.posterData || item.poster || extra.poster || '';
  const isShow = item.type === 'show';
- const metaParts = [item.year, extra.runtime ? formatRuntime(extra.runtime) : (item.duration ? formatRuntime(item.duration) : '')].filter(Boolean);
- const genreChips = (extra.genres || []).slice(0, 4).map(g => `<span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] text-gray-300">${escapeHtml(g)}</span>`).join('');
+ const runtime = extra.runtime || item.duration || 0;
+ const meta = [item.year, runtime ? formatRuntime(runtime) : '', (extra.genres || [])[0], extra.director].filter(Boolean).map(v => escapeHtml(String(v))).join(' · ');
+ const kv = (k, v) => v ? `<div class="mdv2-kv"><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
  const plexLink = digitalPlexLink(item);
-
- content.innerHTML = `
-<div class="digital-detail-shell">
-<div class="digital-detail-hero relative overflow-hidden rounded-3xl border border-white/10 bg-black/30">
-<div id="digitalDetailHero" class="absolute inset-0 opacity-30 pointer-events-none" style="background-image:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.35)),url('${safeImageUrl(poster)}');background-size:cover;background-position:center;filter:blur(18px);transform:scale(1.08)"></div>
-<div class="relative flex gap-3.5 p-3.5 sm:p-4">
-<div class="flex-shrink-0">
-<img src="${safeImageUrl(poster)}" class="detail-movie-poster w-20 h-30 sm:w-28 sm:h-42 object-cover rounded-2xl shadow-xl border border-white/15">
-</div>
-<div class="flex-1 min-w-0 flex flex-col justify-end py-0.5">
-<div class="flex items-center gap-1.5 flex-wrap mb-2">
-<span class="px-2 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-[8px] font-bold uppercase tracking-wider">${isShow ? 'Série' : 'Film'} · Plex</span>
-${item.sectionTitle ? `<span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-gray-400 text-[8px] font-bold uppercase tracking-wider">${escapeHtml(item.sectionTitle)}</span>` : ''}
-</div>
-<h3 class="text-lg sm:text-xl font-extrabold text-white leading-tight">${escapeHtml(item.title)}</h3>
-${metaParts.length ? `<p class="text-[10px] text-gray-400 mt-1.5">${metaParts.join(' • ')}</p>` : ''}
-${extra.voteAverage ? `<div class="flex items-center gap-1.5 flex-wrap mt-3"><div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-300 text-[10px] font-bold">${ic('star','w-3.5 h-3.5')} TMDB ${extra.voteAverage.toFixed(1)}/10${extra.voteCount ? ` · ${extra.voteCount.toLocaleString('fr-FR')} votes` : ''}</div></div>` : ''}
-</div>
-</div>
-</div>
-
-${extra.overview || genreChips || extra.director || (extra.cast && extra.cast.length) ? `<div class="digital-detail-info">
-<h4 class="text-[9px] font-bold text-gray-500 uppercase tracking-[0.16em] mb-2.5">Informations</h4>
-${genreChips ? `<div class="flex flex-wrap gap-1.5 mb-2.5">${genreChips}</div>` : ''}
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-[10px]">
-${extra.director ? `<div class="text-gray-300"><span class="text-gray-500">${isShow ? 'Créateur' : 'Réalisateur'}</span><br><span class="text-white font-medium">${escapeHtml(extra.director)}</span></div>` : ''}
-${extra.cast && extra.cast.length ? `<div class="text-gray-300"><span class="text-gray-500">Avec</span><br><span class="text-white font-medium">${escapeHtml(extra.cast.join(', '))}</span></div>` : ''}
-${!isShow && extra.budget ? `<div class="text-gray-300"><span class="text-gray-500">Budget (TMDB)</span><br><span class="text-white font-medium">${formatMovieMoney(extra.budget)}</span></div>` : ''}
-${!isShow && extra.revenue ? `<div class="text-gray-300"><span class="text-gray-500">Box-office mondial (TMDB)</span><br><span class="text-white font-medium">${formatMovieMoney(extra.revenue)}</span></div>` : ''}
-</div>
-${extra.overview ? `<p class="text-[10px] text-gray-400 mt-2.5 leading-relaxed">${escapeHtml(extra.overview)}</p>` : ''}
-</div>` : ''}
-
-<div class="digital-detail-media">
-<h4 class="text-[9px] font-bold text-amber-300/80 uppercase tracking-[0.16em] mb-2.5">Version numérique (Plex)</h4>
-<div class="grid grid-cols-2 gap-x-4 gap-y-2 text-[10px]">
-${item.resolution ? `<div class="text-gray-300"><span class="text-gray-500">Résolution</span><br><span class="text-white font-medium">${escapeHtml(String(item.resolution).toUpperCase())}</span></div>` : ''}
-${item.videoCodec ? `<div class="text-gray-300"><span class="text-gray-500">Codec vidéo</span><br><span class="text-white font-medium">${escapeHtml(item.videoCodec.toUpperCase())}</span></div>` : ''}
-${item.audioCodec ? `<div class="text-gray-300"><span class="text-gray-500">Codec audio</span><br><span class="text-white font-medium">${escapeHtml(item.audioCodec.toUpperCase())}${item.audioChannels ? ` · ${item.audioChannels}.0` : ''}</span></div>` : ''}
-${item.container ? `<div class="text-gray-300"><span class="text-gray-500">Conteneur</span><br><span class="text-white font-medium">${escapeHtml(item.container.toUpperCase())}</span></div>` : ''}
-${item.fileSize ? `<div class="text-gray-300"><span class="text-gray-500">Taille du fichier</span><br><span class="text-white font-medium">${formatDigitalSize(item.fileSize)}</span></div>` : ''}
-${item.duration ? `<div class="text-gray-300"><span class="text-gray-500">Durée</span><br><span class="text-white font-medium">${formatRuntime(item.duration)}</span></div>` : ''}
-<div class="text-gray-300"><span class="text-gray-500">Bibliothèque</span><br><span class="text-white font-medium">${escapeHtml(item.sectionTitle || '-')}</span></div>
-${item.addedAt ? `<div class="text-gray-300"><span class="text-gray-500">Ajouté sur Plex</span><br><span class="text-white font-medium">${new Date(item.addedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</span></div>` : ''}
-</div>
-</div>
-
-${plexLink ? `<div class="digital-detail-actions flex gap-2"><a href="${escapeHtml(plexLink)}" target="_blank" rel="noopener noreferrer" class="app-action app-action-amber flex-1 px-3 py-2.5 text-[10px] text-center">${ic('cloud','w-3.5 h-3.5')} Ouvrir dans Plex</a></div>` : ''}
-</div>`;
+ const res = String(item.resolution || '').toLowerCase();
+ const fmt = /4k|2160/.test(res) ? '4K Ultra HD · 2160p' : /1080/.test(res) ? 'Full HD · 1080p' : res ? String(item.resolution).toUpperCase() : '';
+ const audio = [item.audioCodec ? String(item.audioCodec).toUpperCase() : '', item.audioChannels ? `${item.audioChannels}.0` : ''].filter(Boolean).join(' · ');
+ const facts = [extra.voteAverage > 0 ? ['TMDB', extra.voteAverage.toFixed(1).replace('.', ',')] : null, runtime ? ['Durée', formatRuntime(runtime)] : null, item.year ? ['Sortie', String(item.year)] : null].filter(Boolean);
+ const cast = (extra.cast || []).slice(0, 10);
+ const on = k => digitalDetailTab === k ? 'is-active' : '';
+ content.innerHTML = `<div class="movie-detail-shell movie-detail-view has-v2 digital-v2">
+<section class="mdv2" aria-label="Fiche Plex"${extra.tmdbId ? ` data-tmdb="${escapeHtml(String(extra.tmdbId))}" data-type="${isShow ? 'tv' : 'movie'}"` : ''}>
+ <div class="mdv2-bg" style="background-image:url('${safeImageUrl(poster)}')"></div>
+ <header class="mdv2-hero">
+  ${plexLink ? `<div class="mdv2-acts"><a class="mdv2-act" href="${escapeHtml(plexLink)}" target="_blank" rel="noopener noreferrer" title="Ouvrir dans Plex">${ic('tv', 'w-4 h-4')}<span class="mdv2-lbl">Ouvrir dans Plex</span></a></div>` : ''}
+  <div class="mdv2-ht"><h2>${escapeHtml(item.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
+  <p class="mdv2-refline"><span class="c">${isShow ? 'Série' : 'Film'} · Plex${item.sectionTitle ? ' · ' + escapeHtml(item.sectionTitle) : ''}</span></p></div>
+ </header>
+ <div class="mdv2-bar">
+  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="digitalDetailTab='tech';mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="digitalDetailTab='film';mdv2Go(this,'film')">${isShow ? 'Série' : 'Film'}</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
+ </div>
+ <div class="mdv2-body">
+  <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
+   <div class="mdv2-ed">${poster ? `<img src="${safeImageUrl(poster)}" alt="" onerror="this.remove()">` : ''}<div><b>Version numérique</b><p>${['Plex', item.sectionTitle, item.container ? String(item.container).toUpperCase() : ''].filter(Boolean).map(v => escapeHtml(String(v))).join(' · ')}</p></div></div>
+   <p class="mdv2-h"><span>Image</span></p>
+   ${fmt ? `<div class="mdv2-kv"><span>Format</span><b class="mdv2-kvb">${mdv2Badges(fmt) || escapeHtml(fmt)}</b></div>` : ''}${kv('Codec', item.videoCodec ? String(item.videoCodec).toUpperCase() : '')}
+   <p class="mdv2-h"><span>Son</span></p>
+   ${audio ? `<div class="mdv2-kv"><span>Piste principale</span><b class="mdv2-kvb">${mdv2Badges(item.audioCodec || '') || escapeHtml(audio)}</b></div>${mdv2Badges(item.audioCodec || '') ? kv('Canaux', item.audioChannels ? `${item.audioChannels}.0` : '') : ''}` : '<p class="mdv2-empty">Piste son non communiquée par Plex.</p>'}
+   <p class="mdv2-h"><span>Fichier</span></p>
+   ${kv('Conteneur', item.container ? String(item.container).toUpperCase() : '')}${kv('Taille', item.fileSize ? formatDigitalSize(item.fileSize) : '')}${kv('Durée', item.duration ? formatRuntime(item.duration) : '')}${kv('Bibliothèque', item.sectionTitle)}${kv('Ajouté sur Plex', item.addedAt ? new Date(item.addedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '')}
+  </div>
+  <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>${isShow ? 'La série' : 'Le film'}</h3>
+   ${extra.overview ? `<p class="mdv2-syn">${escapeHtml(extra.overview)}</p>` : ''}
+   ${facts.length ? `<div class="mdv2-facts">${facts.map(([k, v]) => `<div><small>${k}</small><b>${escapeHtml(v)}</b></div>`).join('')}</div>` : ''}
+   ${cast.length ? `<p class="mdv2-h"><span>Casting</span></p><div class="mdv2-cast">${cast.map(n => `<span data-actor="${escapeHtml(String(n))}"><i>${escapeHtml(String(n).split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase())}</i>${escapeHtml(n)}</span>`).join('')}</div>` : ''}
+   <p class="mdv2-h"><span>Infos</span></p>
+   ${kv(isShow ? 'Création' : 'Réalisation', extra.director)}${kv('Genres', (extra.genres || []).join(', '))}${!isShow && extra.budget ? kv('Budget', formatMovieMoney(extra.budget)) : ''}${!isShow && extra.revenue ? kv('Box-office', formatMovieMoney(extra.revenue)) : ''}
+   ${!extra.overview && !extra.director && !(extra.genres || []).length ? '<p class="mdv2-empty">Informations en cours de chargement…</p>' : ''}
+  </div>
+ </div>
+</section></div>`;
+ try { mdv2Init(); } catch (_) {}
 }
+let digitalDetailTab = 'tech';
 
 async function openDigitalDetail(digitalId) {
  const item = digitalLibrary.find(d => d.id === digitalId);
@@ -13664,12 +13657,12 @@ async function openDigitalDetail(digitalId) {
  const wasHidden = modal.classList.contains('hidden');
  content.dataset.movieId = '';
  content.dataset.digitalId = item.id;
+ if (wasHidden || content.dataset.lastDigital !== item.id) digitalDetailTab = 'tech';
+ content.dataset.lastDigital = item.id;
  renderDigitalDetail(item, {});
  modal.classList.remove('hidden');
  if (wasHidden) modal.querySelector(':scope > div').scrollTop = 0;
  lockDetailBackgroundScroll();
- applyPosterAccent('digitalDetailHero', item.posterData || item.poster);
-
  if (!item.tmdbId) return;
  try {
   const kind = item.type === 'show' ? 'tv' : 'movie';
@@ -13686,11 +13679,11 @@ async function openDigitalDetail(digitalId) {
    runtime: detail.runtime || (Array.isArray(detail.episode_run_time) ? detail.episode_run_time[0] : null),
    poster: (!item.posterData && !item.poster && detail.poster_path) ? `https://image.tmdb.org/t/p/w500${detail.poster_path}` : '',
    director: crew.filter(p => p.job === 'Director').map(p => p.name).join(', ') || (detail.created_by || []).map(c => c.name).join(', '),
-   cast: (detail.credits?.cast || []).slice(0, 5).map(p => p.name)
+   cast: (detail.credits?.cast || []).slice(0, 10).map(p => p.name),
+   tmdbId: item.tmdbId
   };
   if (document.getElementById('modalContent').dataset.digitalId === item.id) {
    renderDigitalDetail(item, extra);
-   applyPosterAccent('digitalDetailHero', item.posterData || item.poster || extra.poster);
   }
  } catch (_) {}
 }
