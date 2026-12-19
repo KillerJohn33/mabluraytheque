@@ -7872,7 +7872,7 @@ html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#
 .ck { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; color: var(--v2-text); }
 .ck-c { position: relative; overflow: hidden; grid-column: span 4; border-radius: 22px; padding: 13px; background: linear-gradient(180deg, rgba(var(--rgb-neutral), .075), rgba(var(--rgb-neutral), .035)); box-shadow: inset 0 1px 0 rgba(var(--rgb-neutral), .08), inset 0 0 0 .5px rgba(var(--rgb-neutral), .12); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .ck-half { grid-column: span 2; }
-.ck-hero { order: 1; } .ck-sup { order: 2; } .ck-cases { order: 3; } .ck-works, .ck-seen { order: 4; } .ck-time { order: 5; } .ck-dec, .ck-run { order: 6; } .ck-scat { order: 7; }
+.ck-hero { order: 1; } .ck-sup { order: 2; } .ck-cases { order: 3; } .ck-works, .ck-seen { order: 4; } .ck-time { order: 5; } .ck-dec, .ck-run { order: 6; } .ck-scat { order: 7; } .ck-shops { order: 8; } .ck-dirs { order: 9; } .ck-actors { order: 10; }
 .ck-t { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--v2-muted); margin: 0; }
 .ck-t em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9px; background: rgba(var(--rgb-neutral), .08); color: var(--v2-muted); }
 .ck-t em.up { color: #34d399; background: rgba(52,211,153,.14); } .ck-t em.down { color: #f87171; background: rgba(248,113,113,.14); }
@@ -7918,6 +7918,28 @@ html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#
 .ck-caselist p { grid-column: 2 / -1; margin: 1px 0 0; font-size: 10.5px; font-weight: 600; }
 .ck-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
 .ck-chips span { font-size: 12px; padding: 6px 11px; border-radius: 12px; background: rgba(var(--rgb-neutral), .07); color: var(--v2-muted); } .ck-chips b { color: var(--v2-text); }
+.ck-shoptop { display: flex; align-items: center; gap: 12px; margin: 4px 0 10px; padding: 10px 12px; border-radius: 16px; background: linear-gradient(120deg, rgba(var(--rgb-accent), .16), rgba(var(--rgb-neutral), .04)); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-accent), .3); }
+.ck-shoptop small { display: block; font-size: 10.5px; color: var(--v2-muted); } .ck-shoptop b { font-size: 16px; font-weight: 900; letter-spacing: -.01em; }
+.ck-shopic { flex: none; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .16); }
+.ck-shoplist { display: flex; flex-direction: column; gap: 10px; }
+.ck-shoplist > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 28px; column-gap: 10px; align-items: center; font-size: 13px; }
+.ck-sn { display: flex; align-items: center; gap: 7px; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ck-sn i { flex: none; width: 8px; height: 8px; border-radius: 3px; }
+.ck-shoplist s { display: block; height: 7px; border-radius: 4px; background: rgba(var(--rgb-neutral), .09); overflow: hidden; text-decoration: none; } .ck-shoplist s i { display: block; height: 100%; border-radius: 4px; }
+.ck-shoplist b { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ck-shoplist small, .ck-shoplist p { grid-column: 1 / -1; margin: 1px 0 0 15px; font-size: 10.5px; color: var(--v2-muted); } .ck-shoplist p { margin-top: 0; font-weight: 600; }
+.ck-people { display: flex; flex-direction: column; margin-top: 6px; }
+.ck-person { display: flex; align-items: center; gap: 11px; padding: 9px 0; border-top: 1px solid rgba(var(--rgb-neutral), .08); }
+.ck-person:first-child { border-top: 0; }
+.ck-av { flex: none; width: 46px; height: 46px; border-radius: 50%; padding: 3px; background: conic-gradient(#34d399 calc(var(--p) * 1%), rgba(var(--rgb-neutral), .12) 0); }
+.ck-av i { display: flex; width: 100%; height: 100%; border-radius: 50%; align-items: center; justify-content: center; font-style: normal; font-weight: 900; font-size: 13px; color: var(--v2-text); background: linear-gradient(135deg, rgba(var(--rgb-accent), .35), rgba(var(--rgb-neutral), .08)); box-shadow: inset 0 0 0 2px rgba(var(--rgb-bg, 5,5,5), 1); }
+.ck-person.is-top .ck-av { width: 54px; height: 54px; }
+.ck-pinfo { flex: 1; min-width: 0; } .ck-pinfo b { display: block; font-size: 14px; font-weight: 800; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .ck-pinfo small { font-size: 11px; color: var(--v2-muted); }
+.ck-pposters { display: flex; gap: 4px; margin-top: 6px; align-items: center; }
+.ck-pposters button { flex: none; width: 26px; height: 39px; padding: 0; border: 0; border-radius: 5px; overflow: hidden; background: rgba(var(--rgb-neutral), .1); cursor: pointer; box-shadow: 0 4px 8px -4px #000; }
+.ck-pposters img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ck-pposters span { font-size: 10.5px; font-weight: 700; color: var(--v2-muted); margin-left: 2px; }
+.ck-person > strong { font-size: 22px; font-weight: 900; letter-spacing: -.02em; color: rgb(var(--rgb-accent)); font-variant-numeric: tabular-nums; }
 .ck-spark { display: block; width: 100%; height: 26px; margin: 8px 0 6px; }
 .ck-ringrow { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px; }
 .ck-ring { width: 54px; height: 54px; transform: rotate(-90deg); flex: none; }
@@ -7942,7 +7964,7 @@ html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#
  .ck { align-items: stretch; }
  .ck-hero, .ck-time { grid-column: span 6; } .ck-hero { order: 1; } .ck-sup { order: 2; grid-column: span 6; } .ck-time { order: 3; } .ck-cases { order: 4; grid-column: span 6; } .ck-works { order: 5; } .ck-seen { order: 5; } .ck-dec { order: 6; } .ck-run { order: 7; } .ck-scat { order: 8; }
  .ck-works, .ck-seen, .ck-dec, .ck-run { grid-column: span 3; }
- .ck-scat { grid-column: span 6; }
+ .ck-scat { grid-column: span 6; } .ck-shops { order: 9; grid-column: span 6; } .ck-dirs { order: 10; grid-column: span 6; } .ck-actors { order: 11; grid-column: span 6; }
 }
 html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body :is(#statsMore, #statsVisual) { width: 100% !important; align-self: stretch !important; }
 html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; margin-top: 8px; }
@@ -15178,6 +15200,20 @@ function renderStatsVisual() {
  const casePal = ['rgb(var(--rgb-accent))', '#a79bff', '#f6c18a', '#5fb0ff', '#34d399', '#ff7aa8', '#c9c9cf'];
  let acc = 0; const donut = caseRows.map(([, v], i) => { const len = v.n / eds.length * 100, seg = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${casePal[Math.min(i, 6)]}" stroke-width="5.5" stroke-dasharray="${Math.max(0, len - .8).toFixed(2)} ${(100 - Math.max(0, len - .8)).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}"/>`; acc += len; return seg; }).join('');
  const steel4k = (cases.Steelbook?.f['4K UHD']) || 0;
+ // Lieux d'achat : éditions, dépense, prix moyen
+ const shops = {}; eds.forEach(({ e, b, k }) => { const n = (e.purchaseLocation || '').trim() || 'Non précisé'; const o = (shops[n] ||= { n: 0, b: 0, f: {} }); o.n++; o.b += b; o.f[k] = (o.f[k] || 0) + 1; });
+ const shopRows = Object.entries(shops).sort((a, b) => (a[0] === 'Non précisé') - (b[0] === 'Non précisé') || b[1].n - a[1].n);
+ const shopMax = Math.max(1, ...shopRows.map(r => r[1].n));
+ const shopPal = ['rgb(var(--rgb-accent))', '#7dd3fc', '#a79bff', '#5fb0ff', '#34d399', '#f6c18a', '#c9c9cf'];
+ // Réalisateurs et acteurs : films possédés, part vue, jaquettes
+ const people = field => { const map = {}; collection.forEach(m => { const list = field === 'director' ? String(m.director || '').split(',') : (m.cast || []).slice(0, 5); list.map(x => String(x || '').trim()).filter(Boolean).forEach(n => (map[n] ||= []).push(m)); }); return Object.entries(map).filter(([, l]) => l.length > 1 || field === 'director').sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 6); };
+ const initials = n => escapeHtml(n.split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase());
+ const personCard = (cls, title, rows, unit) => rows.length ? `<div class="ck-c ck-full ${cls}"><p class="ck-t"><i class="ck-dot"></i>${title}<em>top ${rows.length}</em></p>
+  <div class="ck-people">${rows.map(([name, list], i) => { const seenN = list.filter(m => m.seen).length; const p = Math.round(seenN / list.length * 100); return `<div class="ck-person${i === 0 ? ' is-top' : ''}">
+   <span class="ck-av" style="--p:${p}"><i>${initials(name)}</i></span>
+   <div class="ck-pinfo"><b>${escapeHtml(name)}</b><small>${list.length} ${unit}${list.length > 1 ? 's' : ''} · ${seenN ? `${p} % vu${p === 100 ? 's' : ''}` : 'aucun vu'}</small>
+   <div class="ck-pposters">${list.slice(0, 5).map(m => `<button type="button" onclick='openMovieDetail(${JSON.stringify(m.id)})' title="${escapeHtml(m.title)}"><img src="${safeImageUrl(m.poster)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></button>`).join('')}${list.length > 5 ? `<span>+${list.length - 5}</span>` : ''}</div></div>
+   <strong>${list.length}</strong></div>`; }).join('')}</div></div>` : '';
  // Courbe payé / valeur, mois par mois, selon la période
  const first = new Date(eds[0].d.getFullYear(), eds[0].d.getMonth(), 1);
  const span = ckPeriod === '6m' ? 6 : ckPeriod === '1y' ? 12 : Math.max(2, (now.getFullYear() - first.getFullYear()) * 12 + now.getMonth() - first.getMonth() + 1);
@@ -15244,6 +15280,12 @@ function renderStatsVisual() {
    <g class="ck-tip" style="display:none"><line y1="8" y2="122" stroke="rgba(var(--rgb-neutral),.35)"/><circle r="4" fill="var(--v2-text)"/><rect y="2" width="84" height="36" rx="8" class="ck-tipbg"/><text class="ck-ax ck-tip1" y="16"></text><text class="ck-tipv ck-tip2" y="30"></text></g>
   </svg>
   <p class="ck-leg"><span style="color:rgb(var(--rgb-accent))">━ valeur estimée</span><span style="color:#a79bff">┅ total payé</span><span class="ck-mu ck-r">${mLabel(pts[0].d)} → ${mLabel(pts[pts.length - 1].d)}</span></p></div>
+ <div class="ck-c ck-full ck-shops"><p class="ck-t"><i class="ck-dot"></i>Lieux d’achat<em>${shopRows.length} lieu${shopRows.length > 1 ? 'x' : ''}</em></p>
+  <div class="ck-stk">${shopRows.map(([n, o], i) => `<i style="flex:${o.n};background:${n === 'Non précisé' ? 'rgba(var(--rgb-neutral),.18)' : shopPal[Math.min(i, 6)]}"></i>`).join('')}</div>
+  ${shopRows[0] && shopRows[0][0] !== 'Non précisé' ? `<div class="ck-shoptop"><span class="ck-shopic">${escapeHtml(shopRows[0][0].slice(0, 1).toUpperCase())}</span><div><small>Boutique n°1</small><b>${escapeHtml(shopRows[0][0])}</b></div><div class="ck-r"><small>Part</small><b>${Math.round(shopRows[0][1].n / eds.length * 100)} %</b></div><div><small>Dépensé</small><b>${eur(shopRows[0][1].b)}</b></div></div>` : ''}
+  <div class="ck-shoplist">${shopRows.map(([n, o], i) => `<div><span class="ck-sn"><i style="background:${n === 'Non précisé' ? 'rgba(var(--rgb-neutral),.3)' : shopPal[Math.min(i, 6)]}"></i>${escapeHtml(n)}</span><s><i style="width:${(o.n / shopMax * 100).toFixed(1)}%;background:${n === 'Non précisé' ? 'rgba(var(--rgb-neutral),.3)' : shopPal[Math.min(i, 6)]}"></i></s><b>${o.n}</b><small>${o.b ? `${eur(o.b)} · moy. ${eur(o.b / o.n)}` : '—'}</small><p>${Object.entries(o.f).sort((a, b) => b[1] - a[1]).map(([f, c]) => `<span style="color:${colorOf(f)}">${escapeHtml(f === '4K UHD' ? '4K' : f)} ${c}</span>`).join(' · ')}</p></div>`).join('')}</div></div>
+ ${personCard('ck-dirs', 'Réalisateurs', people('director'), 'film')}
+ ${personCard('ck-actors', 'Acteurs', people('cast'), 'film')}
  <div class="ck-c ck-half ck-dec"><p class="ck-t">Décennies</p>
   <div class="ck-bars">${decRows.map(([k, n]) => `<div><i style="height:${Math.max(6, n / decMax * 100)}%" class="${decTop && k === decTop[0] ? 'on' : ''}"></i><small>${String(k).slice(2)}</small></div>`).join('')}</div>
   ${decTop ? `<p class="ck-s">Années ${decTop[0] >= 2000 ? decTop[0] : String(decTop[0]).slice(2)} : <b>${Math.round(decTop[1] / decTot * 100)} %</b></p>` : ''}</div>
@@ -15395,11 +15437,8 @@ const avgEdition = totalEditions ? totalPurchaseVal / totalEditions : 0;
 const more = document.getElementById('statsMore');
 if (more) more.innerHTML = [
  kpi('Plex', digitalItems.length, `${pl(digitalMovies, 'film')} · ${pl(digitalSeries, 'série')}`, 'cloud'),
- rank('sv-r-shops', 'Lieux d’achat', locationsMap),
  rank('sv-r-genres', 'Genres', genresMap, 6),
- rank('sv-r-people', 'Réalisateurs', directorsMap, 5),
- rank('sv-r-people', 'Acteurs', actorsMap, 5)
-].join('');
+ ].join('');
 svReorder();
 }
 // Boîtiers : barre segmentée + tuiles (nombre et part de chaque type)
