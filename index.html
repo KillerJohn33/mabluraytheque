@@ -7958,6 +7958,20 @@ body.theme-light .ck-g { color: #062a33; } body.theme-light .ck-g s { background
 .ck-wspark { flex: 1; min-width: 0; } .ck-wspark svg { display: block; width: 100%; height: 56px; }
 .ck-fmtt p { margin-top: 2px; font-size: 10.5px; }
 .ck-fmtb { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 7px; font-size: 10.5px; font-weight: 900; color: #fff; background: var(--c); }
+/* Stats : style « dégradés lumineux » */
+.ck-sups > div { overflow: hidden; background-image: linear-gradient(rgba(var(--rgb-bg, 5,5,5), .82), rgba(var(--rgb-bg, 5,5,5), .82)), var(--g, linear-gradient(rgba(var(--rgb-neutral), .45), rgba(var(--rgb-neutral), .45))) !important; }
+.ck-sups > div::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--g, transparent); }
+.ck-sups > div > b { background: var(--g, currentColor); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ck-sups s { display: none !important; }
+.ck-stk i:first-child { border-radius: 7px 0 0 7px; } .ck-stk i:last-child { border-radius: 0 7px 7px 0; }
+.ck-stk, .ck-shoplist s, .ck-bars i { box-shadow: none; }
+.ck-stk i, .ck-shoplist s i { box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
+.ck-bars i { background: linear-gradient(0deg, rgba(59,130,246,.35), rgba(var(--rgb-accent), .55)); }
+.ck-bars i.on { background: linear-gradient(0deg, #3b82f6, rgb(var(--rgb-accent))); }
+.ck-bars2 i { background: linear-gradient(0deg, rgba(167,139,250,.35), #e879f9); }
+.ck-g { background: linear-gradient(140deg, rgba(var(--rgb-accent), var(--a)), rgba(59,130,246, calc(var(--a) * .8))); }
+.ck-ring circle:last-child { stroke: url(#ckSeenG); }
+.ck-t em.up { background: linear-gradient(90deg, rgba(52,211,153,.18), rgba(34,211,238,.14)); }
 .ck-spark { display: block; width: 100%; height: 26px; margin: 8px 0 6px; }
 .ck-ringrow { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px; }
 .ck-ring { width: 54px; height: 54px; transform: rotate(-90deg); flex: none; }
@@ -15293,7 +15307,7 @@ function renderStatsVisual() {
  <div class="ck-c ck-full ck-fmts"><p class="ck-t"><i class="ck-dot"></i>Formats<em>${eds.length} édition${eds.length > 1 ? 's' : ''}</em></p>
   <div class="ck-stk">${fmtRows.map(([k, n]) => `<i style="flex:${n};background:${colorOf(k)}"></i>`).join('')}</div>
   <div class="ck-sups ck-fmtt">${fmtRows.map(([k, n]) => { const st = eds.filter(x => x.k === k && /steel/i.test(x.e.editionType || '')).length; const fl = new Set(eds.filter(x => x.k === k).map(x => x.m.id)).size; return `<div><span class="ck-fmtb" style="--c:${colorOf(k)}">${escapeHtml(k === '4K UHD' ? '4K' : k === 'Blu-ray' ? 'BD' : k)}</span><b>${n}</b><small>${escapeHtml(k)}</small><em>${Math.round(n / eds.length * 100)} %</em><p class="ck-s">${fl} film${fl > 1 ? 's' : ''}${st ? ` · ${st} steelbook${st > 1 ? 's' : ''}` : ''}</p><s><i style="width:${(n / fmtRows[0][1] * 100).toFixed(1)}%;background:${colorOf(k)}"></i></s></div>`; }).join('')}</div></div>
- <div class="ck-c ck-half ck-seen"><p class="ck-s">Vus</p><div class="ck-ringrow"><svg viewBox="0 0 36 36" class="ck-ring"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(52,211,153,.16)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pctSeen * .942).toFixed(1)} 94.2"/></svg><div><b class="ck-n" style="font-size:24px">${pctSeen} %</b><p class="ck-s">${seen} / ${collection.length}</p></div></div>
+ <div class="ck-c ck-half ck-seen"><p class="ck-s">Vus</p><div class="ck-ringrow"><svg viewBox="0 0 36 36" class="ck-ring"><defs><linearGradient id="ckSeenG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(52,211,153,.16)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pctSeen * .942).toFixed(1)} 94.2"/></svg><div><b class="ck-n" style="font-size:24px">${pctSeen} %</b><p class="ck-s">${seen} / ${collection.length}</p></div></div>
   <p class="ck-s">${collection.length - seen} à voir${leftMin ? ` · ≈ ${formatWatchTime(leftMin)}` : ''}</p></div>
  <div class="ck-c ck-full ck-sup"><p class="ck-t"><i class="ck-dot"></i>Supports physiques<em>${discs} disque${discs > 1 ? 's' : ''}</em></p>
   <div class="ck-stk">${dtRows.map(([k, n]) => `<i style="flex:${n};background:${DT[k][1]}"></i>`).join('')}</div>
@@ -15308,10 +15322,10 @@ function renderStatsVisual() {
  <div class="ck-c ck-full ck-time"><div class="ck-t"><i class="ck-dot"></i>Payé et valeur dans le temps</div>
   <div class="choice-bar ck-per" role="group" aria-label="Période">${seg('6m', '6 mois')}${seg('1y', '1 an')}${seg('all', 'Tout')}</div>
   <svg viewBox="0 0 300 130" class="ck-line" data-pts='${JSON.stringify(pts.map(p => [mLabel(p.d), Math.round(p.v), Math.round(p.b)]))}'>
-   <defs><linearGradient id="ckva" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgb(var(--rgb-accent))" stop-opacity=".35"/><stop offset="1" stop-color="rgb(var(--rgb-accent))" stop-opacity="0"/></linearGradient></defs>
+   <defs><linearGradient id="ckvl" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="rgb(var(--rgb-accent))"/></linearGradient><linearGradient id="ckva" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgb(var(--rgb-accent))" stop-opacity=".35"/><stop offset="1" stop-color="rgb(var(--rgb-accent))" stop-opacity="0"/></linearGradient></defs>
    ${grid}
    <path d="${line('v')} L${X(pts.length - 1).toFixed(1)} 122 L5 122Z" fill="url(#ckva)"/>
-   <path d="${line('v')}" fill="none" stroke="rgb(var(--rgb-accent))" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="${line('v')}" fill="none" stroke="url(#ckvl)" stroke-width="2.6" stroke-linejoin="round"/>
    <path d="${line('b')}" fill="none" stroke="#a79bff" stroke-width="2" stroke-dasharray="4 4"/>
    <g class="ck-tip" style="display:none"><line y1="8" y2="122" stroke="rgba(var(--rgb-neutral),.35)"/><circle r="4" fill="var(--v2-text)"/><rect y="2" width="84" height="36" rx="8" class="ck-tipbg"/><text class="ck-ax ck-tip1" y="16"></text><text class="ck-tipv ck-tip2" y="30"></text></g>
   </svg>
@@ -15346,6 +15360,33 @@ function renderStatsVisual() {
   </svg><p class="ck-s ck-scinfo">En haut à gauche : tes meilleures affaires (bien notés, peu chers).</p></div>` : ''}
  </div>`;
  ckWire(box);
+ try { ckGradients(box); } catch (e) { console.warn('dégradés stats', e); }
+}
+// Style « dégradés lumineux » : chaque couleur unie des stats devient un dégradé de sa teinte.
+const CK_GRAD = { '#5fb0ff': ['rgb(34, 211, 238)', 'rgb(59, 130, 246)'], '#a79bff': ['rgb(167, 139, 250)', 'rgb(232, 121, 249)'], '#f6c18a': ['rgb(251, 191, 36)', 'rgb(251, 113, 133)'], '#7dd3c0': ['rgb(94, 234, 212)', 'rgb(34, 211, 238)'], '#34d399': ['rgb(52, 211, 153)', 'rgb(34, 211, 238)'], '#7dd3fc': ['rgb(125, 211, 252)', 'rgb(129, 140, 248)'], '#ff7aa8': ['rgb(251, 113, 133)', 'rgb(244, 114, 182)'], '#c9c9cf': ['rgb(212, 212, 216)', 'rgb(113, 113, 122)'], 'rgb(var(--rgb-accent))': ['rgb(var(--rgb-accent))', 'rgb(59, 130, 246)'] };
+function ckGradients(box) {
+ const re = /background:\s*(#[0-9a-f]{6}|rgb\(var\(--rgb-accent\)\))/i;
+ box.querySelectorAll('.ck [style*="background"]').forEach(el => {
+  const m = (el.getAttribute('style') || '').match(re); const g = m && CK_GRAD[m[1].toLowerCase()]; if (!g) return;
+  const dir = el.closest('.ck-bars') ? '0deg' : '90deg';
+  el.style.background = dir === '0deg' ? `linear-gradient(0deg, ${g[1]}, ${g[0]})` : `linear-gradient(90deg, ${g[0]}, ${g[1]})`;
+ });
+ // Vignettes Formats et Supports : teinte, chiffre et liseré en dégradé
+ box.querySelectorAll('.ck-sups > div').forEach(tile => {
+  const src = tile.querySelector('.ck-fmtb, .ck-disc'); const c = src && src.style.getPropertyValue('--c').trim().toLowerCase(); const g = CK_GRAD[c];
+  if (g) tile.style.setProperty('--g', `linear-gradient(135deg, ${g[0]}, ${g[1]})`);
+  if (src && src.classList.contains('ck-fmtb') && g) src.style.background = `linear-gradient(135deg, ${g[0]}, ${g[1]})`;
+ });
+ // Anneaux SVG : un dégradé par segment
+ box.querySelectorAll('.ck svg').forEach((svg, si) => {
+  let defs = '';
+  svg.querySelectorAll('circle[stroke], path[stroke]').forEach((c, i) => {
+   const g = CK_GRAD[(c.getAttribute('stroke') || '').toLowerCase()]; if (!g || c.closest('.ck-line')) return;
+   const id = `ckg${si}_${i}`; defs += `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient>`;
+   c.setAttribute('stroke', `url(#${id})`);
+  });
+  if (defs) svg.insertAdjacentHTML('afterbegin', `<defs>${defs}</defs>`);
+ });
 }
 // Interactions : bulle de la courbe et points du nuage (un toucher affiche, le second ouvre la fiche).
 function ckWire(box) {
