@@ -7867,6 +7867,62 @@ html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-kpis button { border-radius: 18px !important; padding: 14px !important; text-align: left; background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body main .glass-card:not(.pcard):not(.pc-card) { background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome :is(.nh-prog, .nh-bento > *) { background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
+/* ===== Stats « Cockpit » ===== */
+html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsVisual { display: block !important; }
+.ck { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; color: var(--v2-text); }
+.ck-c { position: relative; overflow: hidden; grid-column: span 4; border-radius: 22px; padding: 13px; background: linear-gradient(180deg, rgba(var(--rgb-neutral), .075), rgba(var(--rgb-neutral), .035)); box-shadow: inset 0 1px 0 rgba(var(--rgb-neutral), .08), inset 0 0 0 .5px rgba(var(--rgb-neutral), .12); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.ck-half { grid-column: span 2; }
+.ck-t { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--v2-muted); margin: 0; }
+.ck-t em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9px; background: rgba(var(--rgb-neutral), .08); color: var(--v2-muted); }
+.ck-t em.up { color: #34d399; background: rgba(52,211,153,.14); } .ck-t em.down { color: #f87171; background: rgba(248,113,113,.14); }
+.ck-dot { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--rgb-accent)); box-shadow: 0 0 0 3px rgba(var(--rgb-accent), .18); flex: none; }
+.ck .up { color: #34d399; } .ck .down { color: #f87171; }
+.ck-mu { color: var(--v2-muted); }
+.ck-s { font-size: 11.5px; color: var(--v2-muted); margin: 0; } .ck-s b { color: var(--v2-text); }
+.ck-n { display: block; font-size: 30px; font-weight: 900; letter-spacing: -.03em; line-height: 1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.ck-herorow { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.ck-gauge { width: 150px; height: 92px; flex: none; }
+.ck-gv { fill: var(--v2-text); font-size: 22px; font-weight: 900; letter-spacing: -1px; }
+.ck-ax { fill: var(--v2-muted); font-size: 8.5px; }
+.ck-herostats { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.ck-herostats small { display: block; font-size: 10.5px; color: var(--v2-muted); }
+.ck-herostats b { font-size: 20px; font-weight: 900; letter-spacing: -.02em; }
+.ck-herostats p { margin: 0; font-size: 12.5px; font-weight: 700; }
+.ck-herostats button { border: 0; padding: 0; background: none; font: inherit; color: var(--v2-text); cursor: pointer; text-align: left; }
+.ck-sub { margin: 8px 0 5px; font-size: 10.5px; color: var(--v2-muted); }
+.ck-dna { display: flex; gap: 1px; height: 30px; border-radius: 7px; overflow: hidden; }
+.ck-dna i { flex: 1 1 0; min-width: 1px; opacity: .9; }
+.ck-leg { display: flex; gap: 12px; flex-wrap: wrap; font-size: 10.5px; margin: 7px 0 0; } .ck-r { margin-left: auto; }
+.ck-spark { display: block; width: 100%; height: 26px; margin: 8px 0 6px; }
+.ck-ringrow { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px; }
+.ck-ring { width: 54px; height: 54px; transform: rotate(-90deg); flex: none; }
+.ck-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; text-align: center; }
+.ck-4 b { display: block; font-size: 19px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ck-4 small { font-size: 10.5px; color: var(--v2-muted); }
+.ck-per { margin: 10px 0 2px; }
+.ck-line, .ck-sc { display: block; width: 100%; height: auto; margin-top: 6px; touch-action: pan-y; }
+.ck-tipbg { fill: rgba(var(--rgb-bg, 5,5,5), .96); stroke: rgba(var(--rgb-neutral), .16); }
+.ck-tipv { fill: var(--v2-text); font-size: 9.5px; font-weight: 800; }
+.ck-bars { display: flex; align-items: flex-end; gap: 5px; height: 78px; margin: 10px 0 6px; }
+.ck-bars > div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.ck-bars i { display: block; width: 100%; border-radius: 4px; background: rgba(var(--rgb-accent), .35); }
+.ck-bars i.on { background: rgb(var(--rgb-accent)); }
+.ck-bars small { font-size: 9.5px; color: var(--v2-muted); }
+.ck-bars2 i { background: linear-gradient(180deg, #a79bff, rgba(167,155,255,.35)); }
+.ck-bars2 { gap: 3px; margin-bottom: 2px; }
+.ck-axr { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--v2-muted); margin-bottom: 4px; }
+.ck-sc circle { cursor: pointer; transition: r .15s; } .ck-sc circle.on { stroke: var(--v2-text); stroke-width: 2; r: 7; }
+@media (min-width: 768px) {
+ .ck { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+ .ck { align-items: stretch; }
+ .ck-hero, .ck-time { grid-column: span 6; } .ck-hero { order: 1; } .ck-time { order: 2; } .ck-works { order: 3; } .ck-seen { order: 4; } .ck-discs { order: 5; } .ck-dec { order: 6; } .ck-run { order: 7; } .ck-scat { order: 8; }
+ .ck-works, .ck-seen, .ck-dec, .ck-run { grid-column: span 3; }
+ .ck-discs, .ck-scat { grid-column: span 6; }
+}
+html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body :is(#statsMore, #statsVisual) { width: 100% !important; align-self: stretch !important; }
+html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; margin-top: 8px; }
+html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore > * { grid-column: 1 / -1 !important; width: auto !important; max-width: none !important; margin: 0 !important; border-radius: 22px !important; border: 0 !important; background: linear-gradient(180deg, rgba(var(--rgb-neutral), .075), rgba(var(--rgb-neutral), .035)) !important; box-shadow: inset 0 1px 0 rgba(var(--rgb-neutral), .08), inset 0 0 0 .5px rgba(var(--rgb-neutral), .12) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+@media (min-width: 768px) { html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; margin-top: 12px; } html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore > * { grid-column: auto !important; } }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -15056,32 +15112,141 @@ list.innerHTML = incomplete.length ? incomplete.map(({movie, reasons}) =>
 list.querySelectorAll('.incomplete-item').forEach(button => button.addEventListener('click', () => openMovieDetail(collection.find(movie => String(movie.id) === button.dataset.movieId)?.id)));
 }
 
+// ===== Stats « Cockpit » : grille de tuiles calculées sur la collection =====
+let ckPeriod = (() => { try { return localStorage.getItem('ck_period') || 'all'; } catch (_) { return 'all'; } })();
+function ckSetPeriod(p) { ckPeriod = p; try { localStorage.setItem('ck_period', p); } catch (_) {} renderStatsVisual(); }
+function ckEditionDate(m, e) { const d = new Date(e.purchaseDate ? e.purchaseDate + 'T12:00:00' : (m.addedAt || 0)); return isNaN(d) ? new Date(0) : d; }
 function renderStatsVisual() {
  const box = document.getElementById('statsVisual'); if (!box) return;
  const eur = v => (Number(v) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
- const fmts = {}; let editions = 0, est = 0, buy = 0;
- collection.forEach(m => { const t = calculateMovieTotals(m); est += t.totalEstimated; buy += t.totalPurchase; (m.editions || []).forEach(e => { const k = deskFormatKey(e.format); fmts[k] = (fmts[k] || 0) + 1; editions++; }); });
  const colorOf = k => (DESK_FORMATS.find(f => f[0] === k) || [, , 'rgba(var(--rgb-neutral),.45)'])[2];
- const rows = Object.entries(fmts).sort((a, b) => b[1] - a[1]);
- let acc = 0; const stops = rows.map(([k, n]) => { const a = acc / editions * 360, b = (acc += n) / editions * 360; return `${colorOf(k)} ${a}deg ${b}deg`; }).join(',');
- const seen = collection.filter(m => m.seen).length, pct = collection.length ? Math.round(seen / collection.length * 100) : 0;
- // ajouts des 12 derniers mois
- const now = new Date(), months = [];
- for (let i = 11; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ y: d.getFullYear(), m: d.getMonth(), n: 0 }); }
- collection.forEach(mv => { const d = new Date(mv.addedAt || 0); const slot = months.find(x => x.y === d.getFullYear() && x.m === d.getMonth()); if (slot) slot.n++; });
- const maxM = Math.max(1, ...months.map(x => x.n));
- const ml = ['J','F','M','A','M','J','J','A','S','O','N','D'];
- // genres
- const g = {}; collection.forEach(m => (m.genres || []).forEach(x => { g[x] = (g[x] || 0) + 1; }));
- const genres = Object.entries(g).sort((a, b) => b[1] - a[1]).slice(0, 5), maxG = Math.max(1, ...genres.map(x => x[1]));
- const gain = est - buy;
- box.innerHTML = `
-  <div class="sv-card sv-formats"><p class="sv-label">Formats</p><div class="sv-donut-row"><div class="sv-donut" style="background:${editions ? `conic-gradient(${stops})` : 'rgba(var(--rgb-neutral),.15)'}"><span><b>${editions}</b><small>éditions</small></span></div>
-   <div class="sv-legend">${rows.map(([k, n]) => `<p><i style="background:${colorOf(k)}"></i><span>${escapeHtml(k)}</span><b>${n}</b></p>`).join('') || '<p class="sv-empty">Aucune édition</p>'}</div></div></div>
-  <div class="sv-card sv-seen"><p class="sv-label">Films vus</p><div class="sv-donut sv-ring" style="background:conic-gradient(rgb(var(--rgb-accent)) 0 ${pct * 3.6}deg, rgba(var(--rgb-neutral),.15) ${pct * 3.6}deg 360deg)"><span><b>${pct} %</b><small>${seen} / ${collection.length}</small></span></div><p class="sv-foot">${Math.max(0, collection.length - seen)} à découvrir</p></div>
-  <div class="sv-card sv-value"><p class="sv-label">Valeur de la collection</p><b class="sv-big">${eur(est || buy)}</b><p class="sv-foot">${eur(buy)} d’achats${buy && est ? ` · <span class="${gain >= 0 ? 'sv-up' : 'sv-down'}">${gain >= 0 ? '+' : ''}${eur(gain)}</span>` : ''}</p><p class="sv-foot">${collection.length ? `${eur((est || buy) / collection.length)} par film en moyenne` : ''}</p></div>
-  <div class="sv-card sv-months"><p class="sv-label">Ajouts sur 12 mois</p><div class="sv-bars">${months.map(x => `<div title="${x.n} ajout(s)"><span style="height:${Math.max(4, x.n / maxM * 100)}%" class="${x.n ? '' : 'is-zero'}"></span><small>${ml[x.m]}</small></div>`).join('')}</div></div>
-  <div class="sv-card sv-genres"><p class="sv-label">Genres préférés</p>${genres.map(([k, n]) => `<div class="sv-hbar"><span>${escapeHtml(k)}</span><i><b style="width:${n / maxG * 100}%"></b></i><em>${n}</em></div>`).join('') || '<p class="sv-empty">Genres inconnus</p>'}</div>`;
+ const eds = []; let est = 0, buy = 0;
+ collection.forEach(m => (m.editions || []).forEach(e => { const b = parseFloat(e.purchasePrice) || 0, v = parseFloat(e.estimatedPrice) || 0; buy += b; est += v || b; eds.push({ m, e, b, v: v || b, d: ckEditionDate(m, e), k: deskFormatKey(e.format) }); }));
+ eds.sort((a, b) => a.d - b.d);
+ if (!eds.length) { box.innerHTML = '<div class="ck"><div class="ck-c ck-full"><p class="ck-t">Statistiques</p><p class="ck-mu">Ajoutez des films pour voir vos statistiques.</p></div></div>'; return; }
+ const gain = est - buy, pct = buy ? Math.round(gain / buy * 1000) / 10 : 0;
+ const best = eds.filter(x => x.b > 0 && x.e.estimatedPrice).sort((a, b) => (b.v - b.b) - (a.v - a.b))[0];
+ const fmts = {}; eds.forEach(x => fmts[x.k] = (fmts[x.k] || 0) + 1);
+ const fmtRows = Object.entries(fmts).sort((a, b) => b[1] - a[1]);
+ const years = [eds[0].d.getFullYear(), eds[eds.length - 1].d.getFullYear()].filter(y => y > 1971);
+ // Jauge : rapport valeur / payé (moitié = rentabilisé, plein = valeur doublée)
+ const ratio = buy ? Math.max(0, Math.min(1, est / buy / 2)) : .5, ang = Math.PI * (1 - ratio);
+ const gx = (75 + 60 * Math.cos(ang)).toFixed(1), gy = (82 - 60 * Math.sin(ang)).toFixed(1);
+ // Œuvres : cumul sur 12 mois
+ const now = new Date(), mStart = i => new Date(now.getFullYear(), now.getMonth() - i, 1);
+ const cum = []; for (let i = 11; i >= 0; i--) { const lim = new Date(now.getFullYear(), now.getMonth() - i + 1, 1); cum.push(collection.filter(m => new Date(m.addedAt || 0) < lim).length); }
+ const thisMonth = collection.filter(m => new Date(m.addedAt || 0) >= mStart(0)).length;
+ const cMin = Math.min(...cum), cMax = Math.max(...cum, cMin + 1);
+ const spark = cum.map((v, i) => `${(i / 11 * 100).toFixed(1)} ${(24 - (v - cMin) / (cMax - cMin) * 22).toFixed(1)}`).join(' L');
+ // Vus
+ const seen = collection.filter(m => m.seen).length, pctSeen = collection.length ? Math.round(seen / collection.length * 100) : 0;
+ const leftMin = collection.filter(m => !m.seen).reduce((t, m) => t + (Number(m.runtime) || 0), 0);
+ // Disques et boîtiers
+ let discs = 0, steel = 0, boxes = 0; eds.forEach(({ e }) => { const c = normalizeDiscComposition(e.discComposition); discs += Object.values(c).reduce((t, n) => t + n, 0); if (/steel/i.test(e.editionType || '')) steel++; if (/coffret/i.test(e.editionType || '') || e.inBoxSet) boxes++; });
+ const avg = eds.length ? buy / eds.length : 0;
+ // Courbe payé / valeur, mois par mois, selon la période
+ const first = new Date(eds[0].d.getFullYear(), eds[0].d.getMonth(), 1);
+ const span = ckPeriod === '6m' ? 6 : ckPeriod === '1y' ? 12 : Math.max(2, (now.getFullYear() - first.getFullYear()) * 12 + now.getMonth() - first.getMonth() + 1);
+ const pts = []; for (let i = span - 1; i >= 0; i--) { const lim = new Date(now.getFullYear(), now.getMonth() - i + 1, 1); let b = 0, v = 0; eds.forEach(x => { if (x.d < lim) { b += x.b; v += x.v; } }); pts.push({ d: new Date(now.getFullYear(), now.getMonth() - i, 1), b, v }); }
+ const yMax = Math.max(1, ...pts.map(p => Math.max(p.b, p.v))) * 1.08, X = i => (i / (pts.length - 1) * 290 + 5), Y = v => (118 - v / yMax * 104);
+ const line = key => pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(p[key]).toFixed(1)}`).join(' ');
+ const grid = [1 / 3, 2 / 3, 1].map(f => { const val = yMax / 1.08 * f; return `<path d="M5 ${Y(val).toFixed(1)}H295" stroke="rgba(var(--rgb-neutral),.07)"/><text x="5" y="${(Y(val) - 3).toFixed(1)}" class="ck-ax">${val >= 1000 ? (val / 1000).toFixed(1).replace('.0', '').replace('.', ',') + ' k€' : Math.round(val) + ' €'}</text>`; }).join('');
+ const mLabel = d => d.toLocaleDateString('fr-FR', { month: 'short', year: '2-digit' });
+ // Décennies
+ const dec = {}; collection.forEach(m => { const y = parseInt(String(m.releaseDate || '').slice(0, 4)); if (y > 1900) { const k = Math.floor(y / 10) * 10; dec[k] = (dec[k] || 0) + 1; } });
+ const decRows = Object.entries(dec).sort((a, b) => a[0] - b[0]).slice(-7), decMax = Math.max(1, ...decRows.map(r => r[1]));
+ const decTop = decRows.slice().sort((a, b) => b[1] - a[1])[0];
+ const decTot = decRows.reduce((t, r) => t + r[1], 0);
+ // Durées
+ const rts = collection.map(m => Number(m.runtime) || 0).filter(n => n > 40 && n < 400).sort((a, b) => a - b);
+ const bins = [[0, 90], [90, 105], [105, 120], [120, 135], [135, 150], [150, 170], [170, 999]], bc = bins.map(([a, b]) => rts.filter(n => n >= a && n < b).length), bMax = Math.max(1, ...bc);
+ const med = rts.length ? rts[Math.floor(rts.length / 2)] : 0;
+ // Nuage note × prix
+ const sc = eds.filter(x => x.b > 0 && x.m.voteAverage > 0).map(x => ({ x: x.b, y: x.m.voteAverage, k: x.k, id: x.m.id, t: x.m.title }));
+ const sxMax = Math.max(20, ...sc.map(p => p.x)), syMin = Math.min(5, ...sc.map(p => p.y)), SX = v => 22 + v / sxMax * 270, SY = v => 108 - (v - syMin) / (10 - syMin) * 98;
+ const seg = (k, l) => `<button type="button" class="choice-option ${ckPeriod === k ? 'is-active' : ''}" aria-pressed="${ckPeriod === k}" onclick="ckSetPeriod('${k}')">${l}</button>`;
+ box.innerHTML = `<div class="ck">
+ <div class="ck-c ck-hero">
+  <p class="ck-t"><i class="ck-dot"></i>Valeur de la collection${buy ? `<em class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : ''}${String(pct).replace('.', ',')} %</em>` : ''}</p>
+  <div class="ck-herorow">
+   <svg viewBox="0 0 150 92" class="ck-gauge" role="img" aria-label="Valeur ${eur(est)} pour ${eur(buy)} payés">
+    <defs><linearGradient id="ckg" x1="0" x2="1"><stop offset="0" stop-color="#5fb0ff"/><stop offset="1" stop-color="rgb(var(--rgb-accent))"/></linearGradient></defs>
+    <path d="M15 82 A60 60 0 0 1 135 82" fill="none" stroke="rgba(var(--rgb-neutral),.1)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M15 82 A60 60 0 0 1 ${gx} ${gy}" fill="none" stroke="url(#ckg)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M75 16v7" stroke="rgba(var(--rgb-neutral),.35)" stroke-width="1.5"/>
+    <text x="75" y="64" text-anchor="middle" class="ck-gv">${eur(est)}</text>
+    <text x="75" y="81" text-anchor="middle" class="ck-ax">payé ${eur(buy)}</text>
+   </svg>
+   <div class="ck-herostats">
+    <div><small>Plus-value</small><b class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${eur(Math.abs(gain))}</b></div>
+    ${best && best.v > best.b ? `<div><small>Meilleure plus-value</small><p><button type="button" onclick='openMovieDetail(${JSON.stringify(best.m.id)})'>${escapeHtml(best.m.title)}</button> · <span class="up">+${eur(best.v - best.b)}</span></p></div>` : ''}
+   </div>
+  </div>
+  <p class="ck-sub">Empreinte · ${eds.length} édition${eds.length > 1 ? 's' : ''}, de la plus ancienne à la plus récente</p>
+  <div class="ck-dna">${eds.map(x => `<i style="background:${colorOf(x.k)}" title="${escapeHtml(x.m.title)} · ${escapeHtml(x.k)}"></i>`).join('')}</div>
+  <p class="ck-leg">${fmtRows.map(([k, n]) => `<span style="color:${colorOf(k)}">● ${escapeHtml(k === '4K UHD' ? '4K' : k)} ${n}</span>`).join('')}${years.length === 2 ? `<span class="ck-mu ck-r">${years[0]} → ${years[1]}</span>` : ''}</p>
+ </div>
+ <div class="ck-c ck-half ck-works"><p class="ck-s">Œuvres</p><b class="ck-n">${collection.length}</b>
+  <svg viewBox="0 0 100 26" preserveAspectRatio="none" class="ck-spark"><path d="M${spark}" fill="none" stroke="rgb(var(--rgb-accent))" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+  <p class="ck-s ${thisMonth ? 'up' : ''}">${thisMonth ? `+${thisMonth} ce mois-ci` : 'rien ce mois-ci'}</p></div>
+ <div class="ck-c ck-half ck-seen"><p class="ck-s">Vus</p><div class="ck-ringrow"><svg viewBox="0 0 36 36" class="ck-ring"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(52,211,153,.16)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pctSeen * .942).toFixed(1)} 94.2"/></svg><div><b class="ck-n" style="font-size:24px">${pctSeen} %</b><p class="ck-s">${seen} / ${collection.length}</p></div></div>
+  <p class="ck-s">${collection.length - seen} à voir${leftMin ? ` · ≈ ${formatWatchTime(leftMin)}` : ''}</p></div>
+ <div class="ck-c ck-full ck-discs"><p class="ck-t"><i class="ck-dot"></i>Disques et boîtiers</p>
+  <div class="ck-4"><div><b>${discs}</b><small>disques</small></div><div><b style="color:rgb(var(--rgb-accent))">${steel}</b><small>steelbook${steel > 1 ? 's' : ''}</small></div><div><b>${boxes}</b><small>coffret${boxes > 1 ? 's' : ''}</small></div><div><b>${eur(avg)}</b><small>prix moyen</small></div></div></div>
+ <div class="ck-c ck-full ck-time"><div class="ck-t"><i class="ck-dot"></i>Payé et valeur dans le temps</div>
+  <div class="choice-bar ck-per" role="group" aria-label="Période">${seg('6m', '6 mois')}${seg('1y', '1 an')}${seg('all', 'Tout')}</div>
+  <svg viewBox="0 0 300 130" class="ck-line" data-pts='${JSON.stringify(pts.map(p => [mLabel(p.d), Math.round(p.v), Math.round(p.b)]))}'>
+   <defs><linearGradient id="ckva" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgb(var(--rgb-accent))" stop-opacity=".35"/><stop offset="1" stop-color="rgb(var(--rgb-accent))" stop-opacity="0"/></linearGradient></defs>
+   ${grid}
+   <path d="${line('v')} L${X(pts.length - 1).toFixed(1)} 122 L5 122Z" fill="url(#ckva)"/>
+   <path d="${line('v')}" fill="none" stroke="rgb(var(--rgb-accent))" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="${line('b')}" fill="none" stroke="#a79bff" stroke-width="2" stroke-dasharray="4 4"/>
+   <g class="ck-tip" style="display:none"><line y1="8" y2="122" stroke="rgba(var(--rgb-neutral),.35)"/><circle r="4" fill="var(--v2-text)"/><rect y="2" width="84" height="36" rx="8" class="ck-tipbg"/><text class="ck-ax ck-tip1" y="16"></text><text class="ck-tipv ck-tip2" y="30"></text></g>
+  </svg>
+  <p class="ck-leg"><span style="color:rgb(var(--rgb-accent))">━ valeur estimée</span><span style="color:#a79bff">┅ total payé</span><span class="ck-mu ck-r">${mLabel(pts[0].d)} → ${mLabel(pts[pts.length - 1].d)}</span></p></div>
+ <div class="ck-c ck-half ck-dec"><p class="ck-t">Décennies</p>
+  <div class="ck-bars">${decRows.map(([k, n]) => `<div><i style="height:${Math.max(6, n / decMax * 100)}%" class="${decTop && k === decTop[0] ? 'on' : ''}"></i><small>${String(k).slice(2)}</small></div>`).join('')}</div>
+  ${decTop ? `<p class="ck-s">Années ${decTop[0] >= 2000 ? decTop[0] : String(decTop[0]).slice(2)} : <b>${Math.round(decTop[1] / decTot * 100)} %</b></p>` : ''}</div>
+ <div class="ck-c ck-half ck-run"><p class="ck-t">Durée des films</p>
+  <div class="ck-bars ck-bars2">${bc.map((n, i) => `<div><i style="height:${Math.max(6, n / bMax * 100)}%"></i></div>`).join('')}</div>
+  <div class="ck-axr"><span>&lt; 1h30</span><span>2h</span><span>&gt; 2h50</span></div>
+  ${med ? `<p class="ck-s">Médiane <b>${formatRuntime(med)}</b></p>` : ''}</div>
+ ${sc.length > 2 ? `<div class="ck-c ck-full ck-scat"><p class="ck-t"><i class="ck-dot"></i>Note TMDB × prix payé<em>touche un point</em></p>
+  <svg viewBox="0 0 300 120" class="ck-sc">
+   ${[10, (10 + syMin) / 2, syMin].map(v => `<path d="M22 ${SY(v).toFixed(1)}H295" stroke="rgba(var(--rgb-neutral),.07)"/><text x="2" y="${(SY(v) + 3).toFixed(1)}" class="ck-ax">${Math.round(v)}</text>`).join('')}
+   <text x="22" y="119" class="ck-ax">0 €</text><text x="295" y="119" text-anchor="end" class="ck-ax">${Math.round(sxMax)} €</text>
+   ${sc.map(p => `<circle cx="${SX(p.x).toFixed(1)}" cy="${SY(p.y).toFixed(1)}" r="4.5" fill="${colorOf(p.k)}" fill-opacity=".8" data-id='${escapeHtml(JSON.stringify(p.id))}' data-t="${escapeHtml(p.t)} · ${String(p.y.toFixed(1)).replace('.', ',')} · ${Math.round(p.x)} €"/>`).join('')}
+  </svg><p class="ck-s ck-scinfo">En haut à gauche : tes meilleures affaires (bien notés, peu chers).</p></div>` : ''}
+ </div>`;
+ ckWire(box);
+}
+// Interactions : bulle de la courbe et points du nuage (un toucher affiche, le second ouvre la fiche).
+function ckWire(box) {
+ const svg = box.querySelector('.ck-line');
+ if (svg) {
+  const pts = JSON.parse(svg.dataset.pts || '[]'), tip = svg.querySelector('.ck-tip');
+  const vals = pts.flatMap(p => [p[1], p[2]]), yMax = Math.max(1, ...vals) * 1.08;
+  const show = ev => {
+   const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * 300;
+   const i = Math.max(0, Math.min(pts.length - 1, Math.round((x - 5) / 290 * (pts.length - 1))));
+   const px = i / (pts.length - 1) * 290 + 5, py = 118 - pts[i][1] / yMax * 104;
+   tip.style.display = '';
+   tip.querySelector('line').setAttribute('x1', px); tip.querySelector('line').setAttribute('x2', px);
+   const c = tip.querySelector('circle'); c.setAttribute('cx', px); c.setAttribute('cy', py);
+   const bx = px > 150 ? px - 92 : px + 8;
+   tip.querySelector('rect').setAttribute('x', bx);
+   tip.querySelector('.ck-tip1').setAttribute('x', bx + 8); tip.querySelector('.ck-tip1').textContent = pts[i][0];
+   tip.querySelector('.ck-tip2').setAttribute('x', bx + 8); tip.querySelector('.ck-tip2').textContent = `${pts[i][1].toLocaleString('fr-FR')} € · payé ${pts[i][2].toLocaleString('fr-FR')} €`;
+  };
+  svg.addEventListener('pointerdown', show); svg.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' || ev.buttons) show(ev); });
+ }
+ const sc = box.querySelector('.ck-sc'), info = box.querySelector('.ck-scinfo');
+ if (sc && info) sc.addEventListener('click', ev => {
+  const c = ev.target.closest('circle[data-id]'); if (!c) return;
+  if (c.classList.contains('on')) { try { openMovieDetail(JSON.parse(c.dataset.id)); } catch (_) {} return; }
+  sc.querySelectorAll('circle.on').forEach(x => x.classList.remove('on')); c.classList.add('on');
+  info.textContent = c.dataset.t + ' — touche encore pour ouvrir la fiche';
+ });
 }
 function renderStats() {
 try { renderStatsVisual(); } catch (e) { console.warn('stats visuelles', e); }
@@ -15189,15 +15354,11 @@ const physicalSupportsMap = { '4K UHD': discTotals.bluray4k, 'Blu-ray': discTota
 const avgEdition = totalEditions ? totalPurchaseVal / totalEditions : 0;
 const more = document.getElementById('statsMore');
 if (more) more.innerHTML = [
- kpi('Œuvres', totalMovies, `${pl(movieCount, 'film')} · ${pl(seriesCount, 'série')}`, 'clapper'),
- kpi('Éditions', totalEditions, `${pl(collectorBoxCount, 'coffret')} collector`, 'package'),
- kpi('Disques', totalDiscs, 'supports physiques', 'disc'),
- kpi('Temps de visionnage', formatWatchTime(totalWatchMinutes), `${Math.max(0, totalMovies - seenCount)} à voir`, 'trend'),
- kpi('Prix moyen', eur(avgEdition), 'par édition', 'tag'),
  kpi('Plex', digitalItems.length, `${pl(digitalMovies, 'film')} · ${pl(digitalSeries, 'série')}`, 'cloud'),
  rank('sv-r-supports', 'Supports physiques', physicalSupportsMap, 6, fmtColor),
  svCasesCard(editionsMap),
  rank('sv-r-shops', 'Lieux d’achat', locationsMap),
+ rank('sv-r-genres', 'Genres', genresMap, 6),
  rank('sv-r-people', 'Réalisateurs', directorsMap, 5),
  rank('sv-r-people', 'Acteurs', actorsMap, 5)
 ].join('');
