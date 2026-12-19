@@ -7896,7 +7896,9 @@ html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#
 .ck-leg { display: flex; gap: 12px; flex-wrap: wrap; font-size: 10.5px; margin: 7px 0 0; } .ck-r { margin-left: auto; }
 .ck-stk { display: flex; gap: 3px; height: 14px; margin: 12px 0 10px; border-radius: 8px; overflow: hidden; }
 .ck-stk i { min-width: 4px; }
-.ck-sups { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.ck-sups { display: flex; flex-wrap: wrap; gap: 8px; }
+.ck-sups > div { flex: 1 1 calc(33.333% - 6px); min-width: 92px; }
+.ck-sups:has(> div:nth-child(4):last-child) > div { flex-basis: calc(50% - 4px); }
 .ck-sups > div { position: relative; padding: 10px; border-radius: 16px; background: rgba(var(--rgb-neutral), .06); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .1); }
 .ck-sups b { display: block; font-size: 22px; font-weight: 900; letter-spacing: -.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .ck-sups small { display: block; font-size: 11.5px; font-weight: 600; color: var(--v2-text); }
