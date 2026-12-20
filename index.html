@@ -8089,6 +8089,17 @@ html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4) bod
 @media (prefers-reduced-motion: reduce) { html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4) body #detailModal > div, html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4) body #detailModal.detail-modal-closing > div { animation: none !important; } }
 @keyframes ipDrawerIn { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes ipDrawerOut { to { transform: translateX(100%); } }
+/* iPad : statistiques en grille sans vide (paires de cartes, courbe flanquée de trois petites cartes) */
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; grid-auto-flow: row dense; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-c { grid-column: span 6; grid-row: auto; display: flex; flex-direction: column; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-yearbtn { grid-column: span 5; flex-direction: row; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-hero { grid-column: span 7; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-time { grid-column: span 8; grid-row: span 3; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > :is(.ck-seen, .ck-dec, .ck-run) { grid-column: span 4; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-time > svg, html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-time .ck-chart { flex: 1 1 auto; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > :is(.ck-cases, .ck-plex, .ck-actors, .ck-dirs, .ck-scat, .ck-shops) { justify-content: space-between; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-genres .ck-gmos { flex: 1 1 auto; align-content: stretch; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-works .ck-herorow, html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-works > :last-child { margin-top: auto; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
