@@ -15704,13 +15704,13 @@ function renderStatsVisual() {
   <div class="ck-shoplist">${shopRows.map(([n, o], i) => `<div><span class="ck-sn"><i style="background:${n === 'Non précisé' ? 'rgba(var(--rgb-neutral),.3)' : shopPal[Math.min(i, 6)]}"></i>${escapeHtml(n)}</span><s><i style="width:${(o.n / shopMax * 100).toFixed(1)}%;background:${n === 'Non précisé' ? 'rgba(var(--rgb-neutral),.3)' : shopPal[Math.min(i, 6)]}"></i></s><b>${o.n}</b><small>${o.b ? `${eur(o.b)} · moy. ${eur(o.b / o.n)}` : '—'}</small><p>${Object.entries(o.f).sort((a, b) => b[1] - a[1]).map(([f, c]) => `<span style="color:${colorOf(f)}">${escapeHtml(f === '4K UHD' ? '4K' : f)} ${c}</span>`).join(' · ')}</p></div>`).join('')}</div></div>
  ${(() => {
   const all = eds.filter(x => x.b > 0 || x.v > 0);
-  const dear = all.filter(x => x.b > 0).slice().sort((p, q) => q.b - p.b).slice(0, 10);
+  const dear = all.filter(x => x.v > 0).slice().sort((p, q) => q.v - p.v).slice(0, 10);
   const gains = all.filter(x => x.b > 0 && x.e.estimatedPrice).map(x => ({ ...x, g: x.v - x.b })).filter(x => x.g > 0).sort((p, q) => q.g - p.g).slice(0, 10);
   if (!dear.length && !gains.length) return '';
   const row = (x, i, val, sub) => `<button type="button" class="ck-trow" onclick='openMovieDetail(${JSON.stringify(x.m.id)})'><em>${i + 1}</em><img src="${safeImageUrl(x.m.poster)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span><b>${escapeHtml(x.m.title)}</b><small>${escapeHtml([x.k === '4K UHD' ? '4K' : x.k, x.e.editionType].filter(Boolean).join(' · '))}</small></span><strong>${val}<small>${sub}</small></strong></button>`;
   return `<div class="ck-c ck-full ck-tops"><p class="ck-t"><i class="ck-dot"></i>Top 10 de vos éditions</p>
   <div class="ck-topcols">
-   <div><p class="ck-sub">Les plus chères</p>${dear.map((x, i) => row(x, i, eur(x.b), x.v ? 'vaut ' + eur(x.v) : '')).join('') || '<p class="ck-mu">Aucun prix renseigné.</p>'}</div>
+   <div><p class="ck-sub">Les plus chères (valeur estimée)</p>${dear.map((x, i) => row(x, i, eur(x.v), x.b ? 'payé ' + eur(x.b) : '')).join('') || '<p class="ck-mu">Aucune valeur renseignée.</p>'}</div>
    <div><p class="ck-sub">Les plus grosses plus-values</p>${gains.map((x, i) => row(x, i, `<span class="up">+${eur(x.g)}</span>`, 'payé ' + eur(x.b))).join('') || '<p class="ck-mu">Aucune plus-value pour l’instant.</p>'}</div>
   </div></div>`;
  })()}
