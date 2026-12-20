@@ -6777,6 +6777,7 @@ html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #detailModal > d
 }
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #detailModal.detail-modal-closing > div { animation: deskDrawerOut .18s ease-in forwards !important; }
 @keyframes deskDrawerIn { from { transform: translateX(100%); } to { transform: none; } }
+
 @keyframes deskDrawerOut { to { transform: translateX(100%); } }
 
 /* Recherche globale, actions rapides et notifications alignées sur le contenu */
@@ -8077,6 +8078,17 @@ html.yr-lock, html.yr-lock body { overflow: hidden; }
 .yr-ppl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .yr-ppl span { padding: 10px 12px; border-radius: 14px; background: rgba(var(--rgb-neutral), .06); } .yr-ppl small { display: block; font-size: 11px; color: var(--v2-muted); } .yr-ppl b { display: block; font-size: 14px; } .yr-ppl em { font-style: normal; font-size: 12px; color: rgb(var(--rgb-accent)); }
 @media (prefers-reduced-motion: reduce) { .yr, .yr-panel { transition: none; } }
+/* iPad : fiche en panneau latéral à droite, comme sur ordinateur */
+html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4) body #detailModal { justify-content: flex-end !important; align-items: stretch !important; padding: 0 !important; background: rgba(0, 0, 0, .38) !important; }
+html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4) body #detailModal > div {
+  width: min(640px, 64vw) !important; min-width: 0 !important; flex: 0 0 auto !important; max-width: none !important; height: 100vh !important; height: 100dvh !important; max-height: none !important; margin: 0 !important; padding: 0 !important;
+  border-radius: 22px 0 0 22px !important; box-shadow: -30px 0 80px -20px rgba(0, 0, 0, .65) !important;
+  animation: ipDrawerIn .32s cubic-bezier(.32, .72, 0, 1) both !important;
+}
+html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4) body #detailModal.detail-modal-closing > div { animation: ipDrawerOut .18s ease-in forwards !important; }
+@media (prefers-reduced-motion: reduce) { html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4) body #detailModal > div, html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4) body #detailModal.detail-modal-closing > div { animation: none !important; } }
+@keyframes ipDrawerIn { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes ipDrawerOut { to { transform: translateX(100%); } }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
