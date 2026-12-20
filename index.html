@@ -7522,6 +7522,7 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 .mdv2-eds { margin: 0 0 12px; }
 .mdv2-ed { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 16px; background: rgba(var(--rgb-neutral, 255,255,255), .07); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .mdv2-ed img { width: 48px; height: 60px; flex: none; object-fit: cover; border-radius: 8px; }
+.mdv2-kv b.mdv2-kv-muted { color: var(--v2-muted, #9aa0a8); font-weight: 500; }
 .mdv2-ed b { display: block; font-size: 16px; } .mdv2-ed p { margin: 3px 0 0; font-size: 12.5px; color: var(--v2-muted, #9aa0a8); }
 .mdv2-syn { margin: 0; font-size: 14px; line-height: 1.55; color: var(--v2-text, #e4e7ea); opacity: .88; }
 .mdv2-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; }
@@ -10853,7 +10854,7 @@ function mdv2Html(movie) {
    ${eds.length > 1 ? `<div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, i) => `<button type="button" class="choice-option ${i === mdv2EditionIdx ? 'is-active' : ''}" aria-pressed="${i === mdv2EditionIdx}" onclick="mdv2PickEdition(${idArg}, ${i})">${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</button>`).join('')}</div>` : ''}
    <div class="mdv2-ed">${editionCaseHtml(movie, ed)}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
    <p class="mdv2-h"><span>Image</span>${refBtn('refImage', !!movie.refImage, '<svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>', 'g')}</p>
-   ${fmt ? `<div class="mdv2-kv"><span>Format</span><b class="mdv2-kvb">${mdv2Badges(fmt) || escapeHtml(fmt)}</b></div>` : ''}${mdv2Hdr(ed) ? `<div class="mdv2-kv"><span>HDR</span><b class="mdv2-kvb">${mdv2Badges(mdv2Hdr(ed)) || escapeHtml(String(mdv2Hdr(ed)))}</b></div>` : ''}${kv('Codec', ed.videoCodec)}${kv('Disques', mdv2Discs(ed))}
+   ${fmt ? `<div class="mdv2-kv"><span>Format</span><b class="mdv2-kvb">${mdv2Badges(fmt) || escapeHtml(fmt)}</b></div>` : ''}${mdv2Hdr(ed) ? `<div class="mdv2-kv"><span>HDR</span><b class="mdv2-kvb">${mdv2Badges(mdv2Hdr(ed)) || escapeHtml(String(mdv2Hdr(ed)))}</b></div>` : ''}${kv('Codec', ed.videoCodec)}${kv('Format d’image', editionPictureText(ed))}${kv('Disques', mdv2Discs(ed))}<div class="mdv2-kv"><span>Bonus</span><b class="${editionBonusText(ed) ? '' : 'mdv2-kv-muted'}">${escapeHtml(editionBonusText(ed) || 'Aucun indiqué')}</b></div>
    <p class="mdv2-h"><span>Son</span>${refBtn('refSound', !!movie.refSound, '♪', 'c')}</p>
    ${tracks.length ? tracks.map(t => `<div class="mdv2-trk"><span>${escapeHtml(t.lang)}</span><em class="mdv2-ch">${escapeHtml(t.ch)}</em>${mdv2Badges(t.codec) ? `<b class="mdv2-kvb">${mdv2Badges(t.codec)}</b>` : `<b class="mdv2-trk-txt">${escapeHtml(t.codec)}</b>`}</div>`).join('') : '<p class="mdv2-empty">Pistes son non renseignées. Touchez « Modifier » pour les ajouter.</p>'}
    ${subs ? `<p class="mdv2-h"><span>Sous-titres</span></p>${kv('Langues', subs)}` : ''}
@@ -14502,6 +14503,7 @@ async function attachBlurayEdition(movieId, index) {
    blurayUrl: data.url, blurayAutoMatch: '', title: data.title || edition.title,
    image: data.image || edition.image,
    videoCodec: data.videoCodec || edition.videoCodec || '',
+   ...(data.aspectRatio ? { aspectRatio: data.aspectRatio } : {}), ...(data.originalAspectRatio ? { originalAspectRatio: data.originalAspectRatio } : {}), ...(data.resolution ? { resolution: data.resolution } : {}),
    audioTracks: (data.audioTracks || []).join(' · '),
    subtitles: (data.subtitles || []).join(', '),
    editionType: /steelbook/i.test(data.packaging) ? 'Steelbook' : edition.editionType,
@@ -14784,6 +14786,10 @@ ${ed.barcode ? `<button onclick="refreshPhysicalEdition(${movieIdArg}, ${idx})" 
 <div class="space-y-2 mt-2">
 <div><label class="block text-[9px] text-gray-400 mb-1">Codec vidéo</label>
 <input type="text" value="${escapeHtml(ed.videoCodec || '')}" onchange="updateEditionField(${movieIdArg}, ${idx}, 'videoCodec', this.value)" placeholder="HEVC / H.265, AVC / H.264..." class="w-full glass-input text-white text-[10px] px-2.5 py-2 rounded-xl"></div>
+<div><label class="block text-[9px] text-gray-400 mb-1">Format d’image (ratio)</label>
+<input type="text" value="${escapeHtml(ed.aspectRatio || '')}" onchange="updateEditionField(${movieIdArg}, ${idx}, 'aspectRatio', this.value)" placeholder="2.39:1, 1.85:1, 16:9..." class="w-full glass-input text-white text-[10px] px-2.5 py-2 rounded-xl"></div>
+<div><label class="block text-[9px] text-gray-400 mb-1">Bonus de l’édition</label>
+<input type="text" value="${escapeHtml(ed.extras || '')}" onchange="updateEditionField(${movieIdArg}, ${idx}, 'extras', this.value)" placeholder="Making-of, scènes coupées, commentaire audio..." class="w-full glass-input text-white text-[10px] px-2.5 py-2 rounded-xl"></div>
 <div><label class="block text-[9px] text-gray-400 mb-1">Pistes audio (langue et format)</label>
 <textarea rows="2" onchange="updateEditionField(${movieIdArg}, ${idx}, 'audioTracks', this.value)" placeholder="VF : DTS-HD MA 5.1&#10;VO : Dolby Atmos" class="w-full glass-input text-white text-[10px] px-2.5 py-2 rounded-xl resize-y">${escapeHtml(ed.audioTracks || '')}</textarea></div>
 <div><label class="block text-[9px] text-gray-400 mb-1">Sous-titres</label>
@@ -14811,6 +14817,10 @@ ${editionDiscEditorHtml(ed, movieIdArg, idx)}
 <div class="space-y-2 mt-2">
 <div><label class="block text-[9px] text-gray-400 mb-1">Codec vidéo</label>
 <input type="text" value="${escapeHtml(ed.videoCodec || '')}" onchange="updateEditionField(${movieIdArg}, ${idx}, 'videoCodec', this.value)" placeholder="HEVC / H.265, AVC / H.264..." class="w-full glass-input text-white text-[10px] px-2.5 py-2 rounded-xl"></div>
+<div><label class="block text-[9px] text-gray-400 mb-1">Format d’image (ratio)</label>
+<input type="text" value="${escapeHtml(ed.aspectRatio || '')}" onchange="updateEditionField(${movieIdArg}, ${idx}, 'aspectRatio', this.value)" placeholder="2.39:1, 1.85:1, 16:9..." class="w-full glass-input text-white text-[10px] px-2.5 py-2 rounded-xl"></div>
+<div><label class="block text-[9px] text-gray-400 mb-1">Bonus de l’édition</label>
+<input type="text" value="${escapeHtml(ed.extras || '')}" onchange="updateEditionField(${movieIdArg}, ${idx}, 'extras', this.value)" placeholder="Making-of, scènes coupées, commentaire audio..." class="w-full glass-input text-white text-[10px] px-2.5 py-2 rounded-xl"></div>
 <div><label class="block text-[9px] text-gray-400 mb-1">Pistes audio (langue et format)</label>
 <textarea rows="2" onchange="updateEditionField(${movieIdArg}, ${idx}, 'audioTracks', this.value)" placeholder="VF : DTS-HD MA 5.1&#10;VO : Dolby Atmos" class="w-full glass-input text-white text-[10px] px-2.5 py-2 rounded-xl resize-y">${escapeHtml(ed.audioTracks || '')}</textarea></div>
 <div><label class="block text-[9px] text-gray-400 mb-1">Sous-titres</label>
@@ -15082,6 +15092,7 @@ const previous = edition[field];
 if (field === 'purchaseLocation' && val) { try { localStorage.setItem('last_purchase_location', val); } catch (_) {} }
 const previousDiscComposition = { ...normalizeDiscComposition(edition.discComposition) };
 edition[field] = val;
+if (field === 'aspectRatio') edition.aspectRatioManual = !!val;
 if (!edition.discCompositionManual && (field === 'title' || field === 'format')) {
  edition.discComposition = inferDiscComposition(edition.title, edition.format);
 }
@@ -16943,7 +16954,7 @@ if ('serviceWorker' in navigator) {
 // --- Ajout sans effort : infos TMDB complètes, valeurs par défaut, enrichissement automatique ---
 const TMDB_EXTRAS_VERSION = 1;
 const BLURAY_AUTO_VERSION = 2;
-const BLURAY_TRACKS_VERSION = 1;
+const BLURAY_TRACKS_VERSION = 2;
 
 function normalizeTitleForCompare(value) {
  return String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -17053,6 +17064,25 @@ async function findBlurayEditionAuto(movie, edition, { codeOnly = false } = {}) 
  return byTitle.found ? byTitle : null;
 }
 
+// Format de l'image du disque (ratio, résolution) lu sur Blu-ray.com ; une saisie manuelle est conservée.
+function applyBlurayPicture(edition, data) {
+ if (data.aspectRatio && !edition.aspectRatioManual) edition.aspectRatio = data.aspectRatio;
+ if (data.originalAspectRatio) edition.originalAspectRatio = data.originalAspectRatio;
+ if (data.resolution) edition.resolution = data.resolution;
+}
+function editionPictureText(ed) {
+ if (!ed?.aspectRatio && !ed?.resolution) return '';
+ const res = String(ed.resolution || '').replace(/^Native 4K \(2160p\)$/i, '4K natif (2160p)').replace(/^Upscaled 4K \(2160p\)$/i, '4K upscalé (2160p)').replace(/^Native/i, 'Natif');
+ const ratio = ed.aspectRatio ? ed.aspectRatio.replace('.', ',') : '';
+ return [ratio, res].filter(Boolean).join(' · ');
+}
+function editionBonusText(ed) {
+ const manual = String(ed?.extras || '').trim();
+ const n = Number(ed?.discComposition?.bonus) || 0;
+ const disc = n ? `${n} disque${n > 1 ? 's' : ''} bonus` : '';
+ if (manual) return [disc, manual].filter(Boolean).join(' · ');
+ return disc;
+}
 function applyBlurayEdition(edition, data) {
  const exact = data.match === 'barcode';
  edition.blurayUrl = data.url;
@@ -17069,6 +17099,7 @@ function applyBlurayEdition(edition, data) {
  const curSubs = cleanList(edition.subtitles, /\s*,\s*/), newSubs = cleanList((data.subtitles || []).join(', '), /\s*,\s*/);
  if (newSubs.length && newSubs.length >= curSubs.length) edition.subtitles = newSubs.join(', ');
  else edition.subtitles = curSubs.join(', ');
+ applyBlurayPicture(edition, data);
  edition.blurayTracksVersion = BLURAY_TRACKS_VERSION;
  if (/steelbook/i.test(data.packaging || '') && edition.editionType === 'Amaray') edition.editionType = 'Steelbook';
  if (/\/dvd\//i.test(data.url || '')) edition.format = 'DVD';

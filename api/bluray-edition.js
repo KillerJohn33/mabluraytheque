@@ -51,8 +51,11 @@ function parseEdition(html, url, id) {
   const subtitles = (shortSubs ? decode(shortSubs).split(/,\s*/) : lines(subsSection).filter(v => !/^Subtitles$/i.test(v)).join(', ').split(/,\s*/)).map(v => v.replace(/\(\s*(more|less)\s*\)/gi, '').trim()).filter(v => v && !more(v));
   const packaging = lines(section(html, 'Packaging', 'Playback')).find(v => !/^Packaging$/i.test(v)) || '';
   const codec = video.find(v => /^Codec:/i.test(v))?.replace(/^Codec:\s*/i, '') || '';
+  const vfield = re => (video.find(v => re.test(v)) || '').replace(/^[^:]*:\s*/, '').trim();
+  const aspectRatio = vfield(/^Aspect ratio:/i), originalAspectRatio = vfield(/^Original aspect ratio:/i);
+  const resolution = vfield(/^Resolution:/i), hdr = vfield(/^HDR:/i);
   if (!title || (!video.length && !audio.length && !subtitles.length)) return null;
-  return { id, url, title, image: cover, videoCodec: codec, video, audioTracks: audio, subtitles, packaging, source: SITE };
+  return { id, url, title, image: cover, videoCodec: codec, video, aspectRatio, originalAspectRatio, resolution, hdr, audioTracks: audio, subtitles, packaging, source: SITE };
 }
 
 export default async function handler(req, res) {
