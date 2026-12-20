@@ -55,7 +55,38 @@ function parseEdition(html, url, id) {
   const aspectRatio = vfield(/^Aspect ratio:/i), originalAspectRatio = vfield(/^Original aspect ratio:/i);
   const resolution = vfield(/^Resolution:/i), hdr = vfield(/^HDR:/i);
   if (!title || (!video.length && !audio.length && !subtitles.length)) return null;
-  return { id, url, title, image: cover, videoCodec: codec, video, aspectRatio, originalAspectRatio, resolution, hdr, audioTracks: audio, subtitles, packaging, source: SITE };
+  return { id, url, title, image: cover, parentId: (html.match(/href="https:\/\/www\.blu-ray\.com\/[^"\/]+\/(\d+)\/"\s*>\s*<h1>/i) || [])[1] || '', videoCodec: codec, video, aspectRatio, originalAspectRatio, resolution, hdr, audioTracks: audio, subtitles, packaging, source: SITE };
+}
+
+const hasFrench = list => (list || []).some(t => /french|fran[cç]ais/i.test(t));
+// Autres éditions du même film (même identifiant parent) listées sur la page.
+function siblingUrls(html, id, parentId, is4k) {
+  const out = new Set();
+  const re = /data-globalparentid="(\d+)"[^>]*data-productid="(\d+)"[^>]*href="([^"]+)"/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    if (m[1] !== parentId || m[2] === id) continue;
+    const u = decodeURIComponent(m[3].replace(/^.*link\.php\?url=/, '')).replace(/[?#].*$/, '');
+    if (!/^https:\/\/www\.blu-ray\.com\/movies\/[a-z0-9%._-]+\/\d+\/$/i.test(u)) continue;
+    if (/-4K-Blu-ray\//i.test(u) !== is4k) continue;
+    out.add(u);
+  }
+  return [...out].slice(0, 8);
+}
+async function fetchPage(url, signal) {
+  const r = await fetch(url, { signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MaBluraytheque/1.0)', 'Accept': 'text/html' } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return new TextDecoder('iso-8859-1').decode(await r.arrayBuffer());
+}
+// Fiche française sans piste française : on complète avec une autre édition française du même film.
+async function fillFromSiblings(edition, html, signal) {
+  if (!/\(France\)/i.test(edition.title) || hasFrench(edition.audioTracks) || !edition.parentId) return edition;
+  const urls = siblingUrls(html, edition.id, edition.parentId, /-4K-Blu-ray\//i.test(edition.url));
+  const pages = await Promise.all(urls.map(u => fetchPage(u, signal).then(h => parseEdition(h, u, (u.match(/\/(\d+)\/$/) || [])[1])).catch(() => null)));
+  const best = pages.filter(e => e && /\(France\)/i.test(e.title) && hasFrench(e.audioTracks))
+    .sort((a, b) => b.audioTracks.length - a.audioTracks.length)[0];
+  if (!best) return edition;
+  return { ...edition, audioTracks: best.audioTracks, subtitles: best.subtitles.length > edition.subtitles.length ? best.subtitles : edition.subtitles, tracksFrom: best.url };
 }
 
 export default async function handler(req, res) {
@@ -68,13 +99,14 @@ export default async function handler(req, res) {
   } catch (_) { return res.status(400).json({ error: 'Invalid Blu-ray.com edition URL' }); }
   const id = target.pathname.match(/\/(\d+)\/?$/)[1];
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 9000);
+  const timer = setTimeout(() => controller.abort(), 9500);
   try {
     const response = await fetch(target.toString(), { signal: controller.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MaBluraytheque/1.0)', 'Accept': 'text/html' } });
     if (!response.ok) return res.status(502).json({ error: `Blu-ray.com HTTP ${response.status}` });
     const html = new TextDecoder('iso-8859-1').decode(await response.arrayBuffer());
-    const edition = parseEdition(html, target.toString(), id);
+    let edition = parseEdition(html, target.toString(), id);
     if (!edition) return res.status(404).json({ error: 'Edition details unavailable' });
+    try { edition = await fillFromSiblings(edition, html, controller.signal); } catch (_) {}
     res.setHeader('Cache-Control', 's-maxage=86400, stale-while-revalidate=604800');
     return res.status(200).json(edition);
   } catch (_) { return res.status(502).json({ error: 'Blu-ray.com unavailable' }); }
