@@ -8027,6 +8027,56 @@ img.ed-flat { opacity: 0; transition: none; } img.ed-flat.is-flat { opacity: 1; 
 .flat-zoom.is-on { opacity: 1; }
 .flat-zoom img { max-width: min(78vw, 420px); max-height: 70vh; border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8); transform: scale(.94); transition: transform .26s cubic-bezier(.32, 1.28, .5, 1); }
 .flat-zoom.is-on img { transform: scale(1); }
+/* Bilan annuel */
+.ck-yearbtn { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; text-align: left; font: inherit; color: var(--v2-text); cursor: pointer; order: 0; background: linear-gradient(120deg, rgba(var(--rgb-accent), .2), rgba(59, 130, 246, .12)) !important; }
+.ck-yb-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .16); } .ck-yb-ic svg { width: 21px; height: 21px; }
+.ck-yb-tx { flex: 1; min-width: 0; } .ck-yb-tx b { display: block; font-size: 16px; } .ck-yb-tx small { display: block; font-size: 12px; color: var(--v2-muted); margin-top: 2px; }
+.ck-yb-go { font-size: 26px; color: var(--v2-muted); line-height: 1; }
+html.yr-lock, html.yr-lock body { overflow: hidden; }
+.yr { position: fixed; inset: 0; z-index: 9000; display: flex; justify-content: center; align-items: flex-end; background: rgba(0, 0, 0, .45); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+.yr.is-open { opacity: 1; pointer-events: auto; }
+.yr-panel { width: 100%; max-width: 760px; height: 94vh; height: 94dvh; display: flex; flex-direction: column; border-radius: 26px 26px 0 0; background: var(--v2-bg, rgb(var(--rgb-bg))); background: rgb(var(--rgb-bg)); transform: translateY(24px); transition: transform .3s cubic-bezier(.32, 1.28, .5, 1); color: var(--v2-text); }
+.yr.is-open .yr-panel { transform: none; }
+@media (min-width: 768px) { .yr { align-items: center; } .yr-panel { height: 88vh; border-radius: 26px; } }
+.yr-top { display: flex; align-items: center; gap: 12px; padding: 16px 16px 8px; }
+.yr-top h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; } .yr-top h2 span { color: rgb(var(--rgb-accent)); }
+.yr-x { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; color: var(--v2-text); background: rgba(var(--rgb-neutral), .1); cursor: pointer; } .yr-x svg { width: 18px; height: 18px; }
+.yr-years { margin: 4px 16px 10px; overflow-x: auto; }
+.yr-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 16px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+.yr-body .ck-c { grid-column: auto; } .yr-body > * { flex: none; }
+.yr-empty p { margin: 0 0 4px; font-weight: 700; } .yr-empty small { color: var(--v2-muted); }
+.yr-hero { background: linear-gradient(140deg, rgba(var(--rgb-accent), .22), rgba(59, 130, 246, .12) 60%, rgba(167, 139, 250, .14)) !important; }
+.yr-hero > small { font-size: 13px; color: var(--v2-muted); }
+.yr-big { display: flex; align-items: center; gap: 12px; margin: 4px 0 12px; }
+.yr-big b { font-size: 64px; font-weight: 850; letter-spacing: -.04em; line-height: 1; background: linear-gradient(90deg, rgb(var(--rgb-accent)), rgb(59, 130, 246)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.yr-big span { font-size: 14px; font-weight: 600; color: var(--v2-muted); line-height: 1.35; }
+.yr-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } .yr-strip::-webkit-scrollbar { display: none; }
+.yr-post { flex: none; width: 54px; aspect-ratio: 2 / 3; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: rgba(var(--rgb-neutral), .1); cursor: pointer; } .yr-post img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.yr-kpi small { display: block; font-size: 12px; color: var(--v2-muted); } .yr-kpi b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 3px 0 1px; } .yr-kpi span { font-size: 12px; color: var(--v2-muted); }
+.yr-kpi .up { color: var(--v2-green, rgb(52, 211, 153)); } .yr-kpi .down { color: var(--v2-red, rgb(248, 113, 113)); }
+.yr-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: 120px; margin-top: 12px; }
+.yr-mo { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; }
+.yr-mo i { width: 100%; max-width: 22px; border-radius: 6px 6px 3px 3px; background: linear-gradient(0deg, rgba(var(--rgb-accent), .35), rgba(var(--rgb-accent), .7)); }
+.yr-mo.is-top i { background: linear-gradient(0deg, rgb(59, 130, 246), rgb(var(--rgb-accent))); }
+.yr-mo b { order: -1; font-size: 10.5px; font-weight: 700; color: var(--v2-muted); min-height: 12px; } .yr-mo span { font-size: 10.5px; color: var(--v2-muted); }
+.yr-stk { display: flex; gap: 3px; height: 14px; margin: 12px 0 10px; border-radius: 8px; overflow: hidden; }
+.yr-f-k4 { background: linear-gradient(90deg, rgb(34, 211, 238), rgb(59, 130, 246)); } .yr-f-bd { background: linear-gradient(90deg, rgb(167, 139, 250), rgb(232, 121, 249)); } .yr-f-dvd { background: linear-gradient(90deg, rgb(251, 191, 36), rgb(251, 113, 133)); } .yr-f-o { background: rgba(var(--rgb-neutral), .4); }
+.yr-flegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; } .yr-flegend span { display: inline-flex; align-items: center; gap: 6px; } .yr-flegend span > i { width: 10px; height: 10px; border-radius: 3px; } .yr-flegend em { font-style: normal; color: var(--v2-muted); }
+.yr-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.yr-bar { display: grid; grid-template-columns: 110px 1fr 28px; align-items: center; gap: 10px; font-size: 13px; } .yr-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .yr-bar b { text-align: right; }
+.yr-bar div { height: 10px; border-radius: 6px; background: rgba(var(--rgb-neutral), .08); overflow: hidden; } .yr-bar div i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, rgba(var(--rgb-accent), .55), rgba(var(--rgb-accent), .85)); }
+.yr-bar.is-top div i { background: linear-gradient(90deg, rgb(59, 130, 246), rgb(var(--rgb-accent))); }
+.yr-shops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.yr-shop { padding: 10px 12px; border-radius: 14px; background: rgba(var(--rgb-neutral), .06); } .yr-shop.is-top { background: rgba(var(--rgb-accent), .14); }
+.yr-shop b { display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .yr-shop span { font-size: 12px; color: var(--v2-muted); }
+.yr-recs { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.yr-rec { display: flex; align-items: center; gap: 12px; } .yr-rec .yr-post { width: 46px; }
+.yr-rec small { display: block; font-size: 11.5px; color: var(--v2-muted); text-transform: uppercase; letter-spacing: .04em; } .yr-rec b { display: block; font-size: 15px; } .yr-rec span { font-size: 12.5px; color: var(--v2-muted); }
+.yr-note { margin: 12px 0 0; font-size: 13px; color: var(--v2-muted); } .yr-note b { color: var(--v2-text); }
+.yr-ppl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.yr-ppl span { padding: 10px 12px; border-radius: 14px; background: rgba(var(--rgb-neutral), .06); } .yr-ppl small { display: block; font-size: 11px; color: var(--v2-muted); } .yr-ppl b { display: block; font-size: 14px; } .yr-ppl em { font-style: normal; font-size: 12px; color: rgb(var(--rgb-accent)); }
+@media (prefers-reduced-motion: reduce) { .yr, .yr-panel { transition: none; } }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -15225,6 +15275,107 @@ list.querySelectorAll('.incomplete-item').forEach(button => button.addEventListe
 
 // ===== Stats « Cockpit » : grille de tuiles calculées sur la collection =====
 let ckPeriod = (() => { try { return localStorage.getItem('ck_period') || 'all'; } catch (_) { return 'all'; } })();
+
+// --- Bilan annuel (« Mon année ») ---
+let yrSel = null;
+function yrData(year) {
+ const eds = [];
+ collection.forEach(m => (m.editions || []).forEach(e => { const d = ckEditionDate(m, e); if (d.getFullYear() === year) eds.push({ m, e, d, b: parseFloat(e.purchasePrice) || 0, v: parseFloat(e.estimatedPrice) || parseFloat(e.purchasePrice) || 0, k: deskFormatKey(e.format) }); }));
+ return eds;
+}
+function yrYears() {
+ const ys = new Set([new Date().getFullYear()]);
+ collection.forEach(m => (m.editions || []).forEach(e => { const y = ckEditionDate(m, e).getFullYear(); if (y > 1990) ys.add(y); }));
+ return [...ys].sort((a, b) => b - a);
+}
+function openYearReview(year) {
+ let o = document.getElementById('yearReview');
+ if (!o) { o = document.createElement('div'); o.id = 'yearReview'; o.className = 'yr'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Bilan de l’année'); document.body.appendChild(o); }
+ yrSel = year || yrSel || yrYears()[0];
+ renderYearReview();
+ o.classList.add('is-open'); document.documentElement.classList.add('yr-lock');
+}
+function closeYearReview() { const o = document.getElementById('yearReview'); if (o) o.classList.remove('is-open'); document.documentElement.classList.remove('yr-lock'); }
+function yrPick(y) { yrSel = y; renderYearReview(); document.querySelector('#yearReview .yr-body')?.scrollTo({ top: 0 }); }
+function renderYearReview() {
+ const o = document.getElementById('yearReview'); if (!o) return;
+ const year = yrSel, eds = yrData(year), years = yrYears();
+ const eur = v => (Number(v) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+ const eur2 = v => (Number(v) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+ const bar = `<div class="yr-years choice-bar" role="group" aria-label="Année">${years.map(y => `<button type="button" class="choice-option ${y === year ? 'is-active' : ''}" aria-pressed="${y === year}" onclick="yrPick(${y})">${y}</button>`).join('')}</div>`;
+ const head = `<div class="yr-top"><button type="button" class="yr-x" onclick="closeYearReview()" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Mon année <span>${year}</span></h2></div>${bar}`;
+ if (!eds.length) { o.innerHTML = `<div class="yr-panel">${head}<div class="yr-body"><div class="ck-c yr-empty"><p>Aucun achat enregistré en ${year}.</p><small>Le bilan se remplit avec la date d’achat de chaque édition (ou sa date d’ajout).</small></div></div></div>`; window.slidingPillRefresh?.(); return; }
+ const movies = [...new Set(eds.map(x => x.m))];
+ const spent = eds.reduce((t, x) => t + x.b, 0), value = eds.reduce((t, x) => t + x.v, 0), priced = eds.filter(x => x.b > 0);
+ const avg = priced.length ? spent / priced.length : 0, gain = value - spent;
+ // Mois
+ const months = Array.from({ length: 12 }, () => ({ n: 0, b: 0 }));
+ eds.forEach(x => { const mo = months[x.d.getMonth()]; mo.n++; mo.b += x.b; });
+ const mMax = Math.max(1, ...months.map(mo => mo.n));
+ const MN = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], MF = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+ const topMonth = months.map((mo, i) => [i, mo]).sort((a, b) => b[1].n - a[1].n)[0];
+ // Formats
+ const FC = { '4K UHD': 'k4', 'Blu-ray': 'bd', 'DVD': 'dvd' };
+ const fm = {}; eds.forEach(x => fm[x.k] = (fm[x.k] || 0) + 1);
+ const fRows = Object.entries(fm).sort((a, b) => b[1] - a[1]);
+ // Genres
+ const gm = {}; movies.forEach(m => (m.genres || []).forEach(g => { const n = typeof g === 'object' ? g.name : g; if (n) gm[n] = (gm[n] || 0) + 1; }));
+ const gRows = Object.entries(gm).sort((a, b) => b[1] - a[1]).slice(0, 6), gMax = Math.max(1, ...gRows.map(r => r[1]));
+ // Boîtiers, lieux, personnes
+ const steel = eds.filter(x => /steel/i.test(x.e.editionType || '')).length, boxes = eds.filter(x => /coffret/i.test(x.e.editionType || '')).length;
+ const shops = {}; eds.forEach(x => { const n = (x.e.purchaseLocation || '').trim(); if (!n) return; const o2 = (shops[n] ||= { n: 0, b: 0 }); o2.n++; o2.b += x.b; });
+ const sRows = Object.entries(shops).sort((a, b) => b[1].n - a[1].n).slice(0, 4);
+ const ppl = f => { const mp = {}; movies.forEach(m => (f === 'd' ? String(m.director || '').split(',') : (m.cast || []).slice(0, 4)).map(v => String(v || '').trim()).filter(Boolean).forEach(n => mp[n] = (mp[n] || 0) + 1)); return Object.entries(mp).filter(r => r[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 3); };
+ const dirs = ppl('d'), acts = ppl('a');
+ // Records
+ const dearest = priced.slice().sort((a, b) => b.b - a.b)[0];
+ const deal = priced.filter(x => x.v > x.b).sort((a, b) => (b.v - b.b) - (a.v - a.b))[0];
+ const yearOf = m => Number(String(m.releaseDate || '').slice(0, 4)) || 0;
+ const dated = movies.filter(yearOf);
+ const oldest = dated.slice().sort((a, b) => yearOf(a) - yearOf(b))[0];
+ const decades = {}; dated.forEach(m => { const d = Math.floor(yearOf(m) / 10) * 10; decades[d] = (decades[d] || 0) + 1; });
+ const topDec = Object.entries(decades).sort((a, b) => b[1] - a[1])[0];
+ const runtime = movies.reduce((t, m) => t + (Number(m.runtime) || 0), 0);
+ const seen = movies.filter(m => m.seen).length;
+ const poster = m => `<button type="button" class="yr-post" onclick='closeYearReview();openMovieDetail(${JSON.stringify(m.id)})' title="${escapeHtml(m.title)}"><img src="${safeImageUrl(m.poster)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></button>`;
+ const rec = (label, x, extra) => x ? `<div class="yr-rec">${poster(x.m || x)}<div><small>${label}</small><b>${escapeHtml((x.m || x).title)}</b><span>${extra}</span></div></div>` : '';
+ const latest = eds.slice().sort((a, b) => b.d - a.d).slice(0, 12).map(x => x.m).filter((m, i, a) => a.indexOf(m) === i).slice(0, 8);
+ o.innerHTML = `<div class="yr-panel">${head}<div class="yr-body">
+  <div class="ck-c yr-hero">
+   <small>En ${year}, vous avez ajouté</small>
+   <div class="yr-big"><b>${eds.length}</b><span>édition${eds.length > 1 ? 's' : ''}<br>${movies.length} titre${movies.length > 1 ? 's' : ''}</span></div>
+   <div class="yr-strip">${latest.map(poster).join('')}</div>
+  </div>
+  <div class="yr-grid">
+   <div class="ck-c yr-kpi"><small>Dépensé</small><b>${eur(spent)}</b><span>${priced.length ? `${eur2(avg)} en moyenne` : 'prix non renseignés'}</span></div>
+   <div class="ck-c yr-kpi"><small>Valeur aujourd’hui</small><b>${eur(value)}</b><span class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${eur(Math.abs(gain))}</span></div>
+   <div class="ck-c yr-kpi"><small>À regarder</small><b>${Math.round(runtime / 60)} h</b><span>${seen}/${movies.length} déjà vu${seen > 1 ? 's' : ''}</span></div>
+   <div class="ck-c yr-kpi"><small>Steelbooks</small><b>${steel}</b><span>${boxes ? `${boxes} coffret${boxes > 1 ? 's' : ''}` : 'aucun coffret'}</span></div>
+  </div>
+  <div class="ck-c"><p class="ck-t"><i class="ck-dot"></i>Mois par mois${topMonth[1].n ? `<em>pic en ${MF[topMonth[0]]}</em>` : ''}</p>
+   <div class="yr-months">${months.map((mo, i) => `<div class="yr-mo${i === topMonth[0] && mo.n ? ' is-top' : ''}" title="${MF[i]} : ${mo.n} · ${eur(mo.b)}"><i style="height:${Math.max(mo.n ? 6 : 2, mo.n / mMax * 100)}%"></i><b>${mo.n || ''}</b><span>${MN[i]}</span></div>`).join('')}</div>
+  </div>
+  <div class="ck-c"><p class="ck-t"><i class="ck-dot"></i>Formats</p>
+   <div class="yr-stk">${fRows.map(([k, n]) => `<i class="yr-f-${FC[k] || 'o'}" style="flex:${n}"></i>`).join('')}</div>
+   <div class="yr-flegend">${fRows.map(([k, n]) => `<span><i class="yr-f-${FC[k] || 'o'}"></i>${escapeHtml(k)} <b>${n}</b> <em>${Math.round(n / eds.length * 100)} %</em></span>`).join('')}</div>
+  </div>
+  ${gRows.length ? `<div class="ck-c"><p class="ck-t"><i class="ck-dot"></i>Genres de l’année<em>${escapeHtml(gRows[0][0])} en tête</em></p>
+   <div class="yr-bars">${gRows.map(([g, n], i) => `<div class="yr-bar${i === 0 ? ' is-top' : ''}"><span>${escapeHtml(g)}</span><div><i style="width:${n / gMax * 100}%"></i></div><b>${n}</b></div>`).join('')}</div></div>` : ''}
+  ${sRows.length ? `<div class="ck-c"><p class="ck-t"><i class="ck-dot"></i>Où vous avez acheté</p>
+   <div class="yr-shops">${sRows.map(([n, v], i) => `<div class="yr-shop${i === 0 ? ' is-top' : ''}"><b>${escapeHtml(n)}</b><span>${v.n} achat${v.n > 1 ? 's' : ''}${v.b ? ' · ' + eur(v.b) : ''}</span></div>`).join('')}</div></div>` : ''}
+  <div class="ck-c"><p class="ck-t"><i class="ck-dot"></i>Les records</p>
+   <div class="yr-recs">
+    ${rec('Le plus cher', dearest, dearest ? eur2(dearest.b) : '')}
+    ${rec('La meilleure affaire', deal, deal ? `payé ${eur2(deal.b)} · vaut ${eur2(deal.v)}` : '')}
+    ${rec('Le plus ancien', oldest, oldest ? `sorti en ${yearOf(oldest)}` : '')}
+   </div>
+   ${topDec ? `<p class="yr-note">Décennie préférée : <b>années ${String(topDec[0]).slice(2)}</b> (${topDec[1]} film${topDec[1] > 1 ? 's' : ''})</p>` : ''}
+  </div>
+  ${dirs.length || acts.length ? `<div class="ck-c"><p class="ck-t"><i class="ck-dot"></i>Têtes d’affiche</p>
+   <div class="yr-ppl">${dirs.map(([n, c]) => `<span><small>Réalisation</small><b>${escapeHtml(n)}</b><em>${c} films</em></span>`).join('')}${acts.map(([n, c]) => `<span><small>Avec</small><b>${escapeHtml(n)}</b><em>${c} films</em></span>`).join('')}</div></div>` : ''}
+ </div></div>`;
+ window.slidingPillRefresh?.();
+}
 function ckSetPeriod(p) { ckPeriod = p; try { localStorage.setItem('ck_period', p); } catch (_) {} renderStatsVisual(); }
 function ckEditionDate(m, e) { const d = new Date(e.purchaseDate ? e.purchaseDate + 'T12:00:00' : (m.addedAt || 0)); return isNaN(d) ? new Date(0) : d; }
 function renderStatsVisual() {
@@ -15316,7 +15467,9 @@ function renderStatsVisual() {
  const sc = eds.filter(x => x.b > 0 && x.m.voteAverage > 0).map(x => ({ x: x.b, y: x.m.voteAverage, k: x.k, id: x.m.id, t: x.m.title }));
  const sxMax = Math.max(20, ...sc.map(p => p.x)), syMin = Math.min(5, ...sc.map(p => p.y)), SX = v => 22 + v / sxMax * 270, SY = v => 108 - (v - syMin) / (10 - syMin) * 98;
  const seg = (k, l) => `<button type="button" class="choice-option ${ckPeriod === k ? 'is-active' : ''}" aria-pressed="${ckPeriod === k}" onclick="ckSetPeriod('${k}')">${l}</button>`;
+ const yrNow = new Date().getFullYear();
  box.innerHTML = `<div class="ck">
+ <button type="button" class="ck-c ck-full ck-yearbtn" onclick="openYearReview()"><span class="ck-yb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></span><span class="ck-yb-tx"><b>Mon année ${yrNow}</b><small>Bilan : achats, dépenses, genres, formats…</small></span><span class="ck-yb-go" aria-hidden="true">›</span></button>
  <div class="ck-c ck-hero">
   <p class="ck-t"><i class="ck-dot"></i>Valeur de la collection${buy ? `<em class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : ''}${String(pct).replace('.', ',')} %</em>` : ''}</p>
   <div class="ck-herorow">
