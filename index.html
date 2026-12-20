@@ -7478,9 +7478,9 @@ html.tab-entering html:is(.ui-v2,#fl1):is(.ui-v2,#fl2):is(.ui-v2,#fl3):is(.ui-v2
 
 /* Fiche film (consultation) : image du film en fond, infos en transparence, sections Technique · Film · Prix. */
 .movie-detail-shell.has-v2.movie-detail-view > :not(.mdv2) { display: none !important; }
-#detailModal > div:has(.movie-detail-view.has-v2) { padding: 0 !important; }
-#modalContent:has(> .movie-detail-view.has-v2) { padding-top: 0 !important; }
-#detailModal > div:has(.movie-detail-view.has-v2) > .detail-modal-close { color: #fff !important; background: rgba(0,0,0,.38) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important; }
+#detailModal > div:is(:has(.movie-detail-view.has-v2), :has(.mdv2.is-editing)) { padding: 0 !important; }
+#modalContent:is(:has(> .movie-detail-view.has-v2), :has(.mdv2.is-editing)) { padding-top: 0 !important; }
+#detailModal > div:is(:has(.movie-detail-view.has-v2), :has(.mdv2.is-editing)) > .detail-modal-close { color: #fff !important; background: rgba(0,0,0,.38) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important; }
 
 .movie-detail-shell.movie-detail-editing > .mdv2 { display: none !important; }
 :root { --rgb-bg: 5, 5, 5; } body.theme-light { --rgb-bg: 238, 240, 243; }
@@ -8145,6 +8145,39 @@ html:is(.ui-v2,#me1):is(.ui-v2,#me2):is(.ui-v2,#me3):is(.ui-v2,#me4):is(.ui-v2,#
 html:is(.ui-v2,#me1):is(.ui-v2,#me2):is(.ui-v2,#me3):is(.ui-v2,#me4):is(.ui-v2,#me5):is(.ui-v2,#me6):is(.ui-v2,#me7) body #modalContent .movie-detail-editing.has-v2 :is(button.app-action, .app-action) { box-shadow: none !important; }
 #editDoneBar { min-height: 46px !important; padding: 0 26px !important; font-size: 15px !important; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .6) !important; }
 #editDoneBar::before { content: '✓'; margin-right: 8px; font-weight: 800; }
+/* Fiche en mode modification (modèle de la fiche) */
+.movie-detail-shell.movie-detail-editing > .mdv2.is-editing { display: block !important; }
+.movie-detail-shell.movie-detail-editing:has(> .mdv2.is-editing) > :not(.mdv2) { display: none !important; }
+.mdv2-act.is-done { background: rgb(var(--rgb-accent)) !important; color: rgb(4, 22, 28) !important; font-weight: 700; }
+.mdv2.is-editing .mdv2-f { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid rgba(var(--rgb-neutral), .08); font-size: 14px; }
+.mdv2.is-editing .mdv2-f > span { flex: none; color: var(--v2-muted, #9aa0a8); }
+.mdv2.is-editing .mdv2-f.is-wide { flex-direction: column; align-items: stretch; gap: 7px; }
+.mdv2.is-editing :is(.mdv2-f, .mdv2-ed-f) :is(input:not([type=checkbox]), select, textarea) { width: 100%; min-width: 0; max-width: 60%; box-sizing: border-box; padding: 9px 12px; border: 0; border-radius: 12px; font: inherit; font-size: 15px; text-align: right; color: var(--v2-text); background: rgba(var(--rgb-neutral), .08); -webkit-appearance: none; appearance: none; }
+.mdv2.is-editing :is(.mdv2-f.is-wide, .mdv2-ed-f) :is(input, select, textarea) { max-width: none; text-align: left; }
+.mdv2.is-editing select { background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%) !important; background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52% !important; background-size: 5px 5px !important; background-repeat: no-repeat !important; padding-right: 28px !important; }
+.mdv2.is-editing textarea { resize: vertical; min-height: 70px; line-height: 1.4; }
+.mdv2.is-editing :is(input, select, textarea):focus { outline: none; box-shadow: inset 0 0 0 1.5px rgb(var(--rgb-accent)); }
+.mdv2.is-editing :is(input, textarea)::placeholder { color: rgba(var(--rgb-neutral), .38); }
+.mdv2.is-editing .mdv2-ed { align-items: center; }
+.mdv2.is-editing .mdv2-ed-f { flex: 1; min-width: 0; } .mdv2.is-editing .mdv2-ed-f small { display: block; font-size: 12px; color: var(--v2-muted); margin-bottom: 5px; }
+.mdv2.is-editing .mdv2-ed-f input { font-weight: 700; }
+.mdv2-delb { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 12px; color: rgb(248, 113, 113); background: rgba(248, 113, 113, .12); cursor: pointer; }
+.mdv2-eds-edit { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; } .mdv2-eds-edit .mdv2-eds { flex: 1; min-width: 0; margin: 0; }
+.mdv2-addb { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; font-size: 22px; line-height: 1; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); cursor: pointer; }
+.mdv2-discs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.mdv2-discs label { display: flex; flex-direction: column; gap: 4px; } .mdv2-discs small { font-size: 11px; color: var(--v2-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mdv2.is-editing .mdv2-discs input { max-width: none; text-align: center; padding: 9px 4px; }
+.mdv2-inrow { display: flex; gap: 8px; } .mdv2-inrow input { flex: 1; text-align: left !important; max-width: none !important; }
+.mdv2-pillb { flex: none; padding: 0 16px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); cursor: pointer; }
+.mdv2-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.mdv2-switch i { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: rgba(var(--rgb-neutral), .2); transition: background .2s; }
+.mdv2-switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.mdv2-switch input:checked + i { background: rgb(var(--rgb-accent)); } .mdv2-switch input:checked + i::after { transform: translateX(18px); }
+.mdv2-note { margin: 0 0 10px; font-size: 13px; color: var(--v2-muted); line-height: 1.45; } .mdv2-note b { color: var(--v2-text); }
+.mdv2-danger { margin-top: 22px; } .mdv2-danger button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px; border: 0; border-radius: 14px; font: inherit; font-size: 14px; font-weight: 600; color: rgb(248, 113, 113); background: rgba(248, 113, 113, .1); cursor: pointer; }
+html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4):is(.is-ipad,#ip5) body #detailModal .mdv2-acts { position: fixed !important; z-index: 450 !important; top: calc(14px + env(safe-area-inset-top, 0px)) !important; left: 18px !important; }
+html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4):is(.is-ipad,#ip5) body:has(.mdv2.is-editing) #editDoneBar { display: none !important; }
+html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4):is(.is-ipad,#ip5) body #detailModal .mdv2-act { height: 50px !important; min-width: 50px !important; padding: 0 16px !important; font-size: 14px !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -10970,18 +11003,8 @@ function mdv2Html(movie) {
  const bg = movie.backdrop || movie.poster;
  const publisher = ed.publisher ? String(ed.publisher).replace(/\s+(Home Entertainment|Pictures|Video|Vidéo|Entertainment).*$/i, '') : '';
  const facts = [movie.imdbUserRating ? ['IMDb', String(movie.imdbUserRating).replace('.', ',')] : null, movie.voteAverage > 0 ? ['TMDB', movie.voteAverage.toFixed(1).replace('.', ',')] : null, movie.runtime ? ['Durée', formatRuntime(movie.runtime)] : null, year ? ['Sortie', year] : null].filter(Boolean).slice(0, 3);
- return `<section class="mdv2" aria-label="Fiche du film">
- <div class="mdv2-bg" style="background-image:url('${safeImageUrl(bg)}')"></div>
- <header class="mdv2-hero">
-  <div class="mdv2-acts">${movie.isWishlist ? `<button type="button" class="mdv2-act ${movie.preordered ? 'is-seen' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="Précommande">${ic('package', 'w-4 h-4')}<span class="mdv2-lbl">${movie.preordered ? 'Précommandé' : 'Précommander'}</span></button><button type="button" class="mdv2-act" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-4 h-4')}<span class="mdv2-lbl">Acheté</span></button>` : ''}<button type="button" class="mdv2-act" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche">${ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">Modifier</span></button></div>
-  <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
-  ${movie.isWishlist ? '' : `<button type="button" class="mdv2-seen ${movie.seen ? 'is-on' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${movie.seen ? '✓ Vu' : 'Non vu'}</button>`}
-  ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg> Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
- </header>
- <div class="mdv2-bar">
-  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="mdv2Go(this,'film')">${series ? 'Série' : 'Film'}</button><button type="button" class="${on('prix')}" onclick="mdv2Go(this,'prix')">Données personnelles</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
- </div>
- <div class="mdv2-body">
+ const mdv2Editing = !!movieDetailEditMode && !movie.isWishlist;
+ const mdv2ViewBody = () => `<div class="mdv2-body">
   <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
    ${eds.length > 1 ? `<div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, i) => `<button type="button" class="choice-option ${i === mdv2EditionIdx ? 'is-active' : ''}" aria-pressed="${i === mdv2EditionIdx}" onclick="mdv2PickEdition(${idArg}, ${i})">${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</button>`).join('')}</div>` : ''}
    <div class="mdv2-ed">${editionCaseHtml(movie, ed)}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
@@ -11008,8 +11031,70 @@ function mdv2Html(movie) {
    ${kv('Code-barres', ed.barcode)}
   </div>
   ${movie.isWishlist ? '' : `<div class="mdv2-refresh"><button type="button" onclick="refreshSingleMovie(${idArg}, this)" aria-label="Actualiser toutes les infos de ce titre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span>Actualiser les infos</span></button></div>`}
+ </div>`;
+ return `<section class="mdv2${mdv2Editing ? ' is-editing' : ''}" aria-label="Fiche du film">
+ <div class="mdv2-bg" style="background-image:url('${safeImageUrl(bg)}')"></div>
+ <header class="mdv2-hero">
+  <div class="mdv2-acts">${movie.isWishlist ? `<button type="button" class="mdv2-act ${movie.preordered ? 'is-seen' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="Précommande">${ic('package', 'w-4 h-4')}<span class="mdv2-lbl">${movie.preordered ? 'Précommandé' : 'Précommander'}</span></button><button type="button" class="mdv2-act" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-4 h-4')}<span class="mdv2-lbl">Acheté</span></button>` : ''}<button type="button" class="mdv2-act${mdv2Editing ? ' is-done' : ''}" onclick="toggleMovieDetailEdit(this)" title="${mdv2Editing ? 'Terminer les modifications' : 'Modifier la fiche'}">${mdv2Editing ? '✓' : ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">${mdv2Editing ? 'Terminer' : 'Modifier'}</span></button></div>
+  <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
+  ${movie.isWishlist ? '' : `<button type="button" class="mdv2-seen ${movie.seen ? 'is-on' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${movie.seen ? '✓ Vu' : 'Non vu'}</button>`}
+  ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg> Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
+ </header>
+ <div class="mdv2-bar">
+  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="mdv2Go(this,'film')">${series ? 'Série' : 'Film'}</button><button type="button" class="${on('prix')}" onclick="mdv2Go(this,'prix')">Données personnelles</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
  </div>
+ ${mdv2Editing ? mdv2EditBody(movie, ed, eds, idArg) : mdv2ViewBody()}
 </section>`;
+}
+
+// Fiche en mode modification : même modèle que la fiche (en-tête, onglets, lignes), avec des champs modifiables.
+function mdv2EditBody(movie, ed, eds, idArg) {
+ const i = mdv2EditionIdx, on = k => mdv2Tab === k ? 'is-active' : '';
+ const series = isSeries(movie);
+ const E = (field, val, type = 'text', ph = '', extra = '') => `<input type="${type}" value="${escapeHtml(val ?? '')}" placeholder="${escapeHtml(ph)}" ${extra} onchange="updateEditionField(${idArg}, ${i}, '${field}', this.value)">`;
+ const T = (field, val, ph = '') => `<textarea rows="3" placeholder="${escapeHtml(ph)}" onchange="updateEditionField(${idArg}, ${i}, '${field}', this.value)">${escapeHtml(val ?? '')}</textarea>`;
+ const S = (field, val, opts) => `<select onchange="updateEditionField(${idArg}, ${i}, '${field}', this.value)">${opts.map(o => `<option value="${escapeHtml(o)}" ${o === val ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}</select>`;
+ const row = (label, ctl, wide) => `<label class="mdv2-f${wide ? ' is-wide' : ''}"><span>${label}</span>${ctl}</label>`;
+ const comp = normalizeDiscComposition(ed.discComposition);
+ const discs = `<div class="mdv2-discs">${DISC_TYPES.map(t => `<label><small>${escapeHtml(t.label)}</small><input type="number" min="0" max="99" inputmode="numeric" value="${comp[t.key] || 0}" onchange="updateEditionDiscCount(${idArg}, ${i}, '${t.key}', this.value)"></label>`).join('')}</div>`;
+ const edBar = `<div class="mdv2-eds-edit"><div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, k) => `<button type="button" class="choice-option ${k === i ? 'is-active' : ''}" aria-pressed="${k === i}" onclick="mdv2PickEdition(${idArg}, ${k})">${escapeHtml(e.title || e.format || 'Édition ' + (k + 1))}</button>`).join('')}</div><button type="button" class="mdv2-addb" onclick="addEditionToMovie(${idArg})" title="Ajouter une édition" aria-label="Ajouter une édition">+</button></div>`;
+ const box = ed.inBoxSet || ed.boxSet?.title;
+ return `<div class="mdv2-body">
+  <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
+   ${edBar}
+   <div class="mdv2-ed">${editionCaseHtml(movie, ed)}<div class="mdv2-ed-f"><small>Nom de l’édition</small>${E('title', ed.title, 'text', 'Édition Standard')}</div>${eds.length > 1 ? `<button type="button" class="mdv2-delb" onclick="removeEdition(${idArg}, ${i})" title="Supprimer cette édition" aria-label="Supprimer cette édition">${ic('trash', 'w-4 h-4')}</button>` : ''}</div>
+   <p class="mdv2-h"><span>Image</span></p>
+   ${row('Format', S('format', ed.format || 'Blu-ray 1080p', ['4K UHD', 'Blu-ray 1080p', 'DVD']))}
+   ${row('Boîtier', S('editionType', ed.editionType || 'Amaray', [...new Set(['Amaray', 'Steelbook', 'Digibook', 'Coffret Collector', ed.editionType].filter(Boolean))]))}
+   ${row('Codec', E('videoCodec', ed.videoCodec, 'text', 'HEVC / H.265'))}
+   ${row('Format d’image', E('aspectRatio', ed.aspectRatio, 'text', '2.39:1'))}
+   ${row('Disques', discs, true)}
+   ${row('Bonus', E('extras', ed.extras, 'text', 'Making-of, scènes coupées…'), true)}
+   <p class="mdv2-h"><span>Son</span></p>
+   ${row('Pistes audio', T('audioTracks', ed.audioTracks, 'Français: DTS-HD MA 5.1 · Anglais: Dolby Atmos'), true)}
+   <p class="mdv2-h"><span>Sous-titres</span></p>
+   ${row('Langues', T('subtitles', ed.subtitles, 'Français, Anglais'), true)}
+   <p class="mdv2-h"><span>Source</span></p>
+   <div class="mdv2-f is-wide"><span>Fiche Blu-ray.com</span><div class="mdv2-inrow"><input id="blurayUrl-${i}" type="url" value="${escapeHtml(ed.blurayUrl || '')}" placeholder="Lien de l’édition exacte"><button type="button" id="blurayLoad-${i}" class="mdv2-pillb" onclick="attachBlurayEdition(${idArg}, ${i})">Importer</button></div></div>
+   ${row('Éditeur', E('publisher', ed.publisher, 'text', 'Studio'))}
+   ${row('Photo personnalisée', E('image', ed.image, 'url', 'Lien d’une image (facultatif)'), true)}
+   <label class="mdv2-f mdv2-switch"><span>Incluse dans un coffret</span><input type="checkbox" ${box ? 'checked' : ''} onchange="toggleEditionBoxSet(${idArg}, ${i}, this.checked)"><i aria-hidden="true"></i></label>
+   ${box ? `${`<label class="mdv2-f"><span>Nom du coffret</span><input type="text" value="${escapeHtml(ed.boxSet?.title || '')}" onchange="updateEditionBoxSetField(${idArg}, ${i}, 'title', this.value)"></label>`}` : ''}
+  </div>
+  <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>${series ? 'La série' : 'Le film'}</h3>
+   <p class="mdv2-note">Les informations ${series ? 'de la série' : 'du film'} (synopsis, casting, genres) viennent de TMDB : utilisez « Actualiser les infos » pour les mettre à jour.</p>
+   <label class="mdv2-f"><span>Sortie Blu-ray FR</span><input type="date" value="${escapeHtml(movie.blurayReleaseDateFR || '')}" onchange="updateBlurayDate(${idArg}, this.value)"></label>
+  </div>
+  <div class="mdv2-sec ${on('prix')}" data-sec="prix"><h3>Données personnelles</h3>
+   ${eds.length > 1 ? `<p class="mdv2-note">Édition : <b>${escapeHtml(ed.title || ed.format || 'Édition ' + (i + 1))}</b></p>` : ''}
+   <label class="mdv2-f"><span>Lieu d’achat</span><select onchange="updateEditionField(${idArg}, ${i}, 'purchaseLocation', this.value)">${purchaseLocationOptions(ed.purchaseLocation || 'Fnac')}</select></label>
+   ${row('Date d’achat', E('purchaseDate', ed.purchaseDate, 'date'))}
+   ${row('Prix payé (€)', E('purchasePrice', ed.purchasePrice, 'number', '0', 'inputmode="decimal" step="0.01" min="0"'))}
+   ${row('Valeur estimée (€)', E('estimatedPrice', ed.estimatedPrice, 'number', '0', 'inputmode="decimal" step="0.01" min="0"'))}
+   ${row('Code-barres', E('barcode', ed.barcode, 'text', 'EAN', 'inputmode="numeric"'))}
+   <div class="mdv2-danger"><button type="button" onclick="deleteMovie(${idArg})">${ic('trash', 'w-4 h-4')}<span>Supprimer ${series ? 'cette série' : 'ce film'} de la collection</span></button></div>
+  </div>
+ </div>`;
 }
 function mdv2Scroller(el) { let n = el?.parentElement; while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) return n; n = n.parentElement; } return null; }
 function mdv2Go(btn, key) {
