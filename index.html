@@ -8001,6 +8001,17 @@ html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#
 html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; margin-top: 8px; }
 html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore > * { grid-column: 1 / -1 !important; width: auto !important; max-width: none !important; margin: 0 !important; border-radius: 22px !important; border: 0 !important; background: linear-gradient(180deg, rgba(var(--rgb-neutral), .075), rgba(var(--rgb-neutral), .035)) !important; box-shadow: inset 0 1px 0 rgba(var(--rgb-neutral), .08), inset 0 0 0 .5px rgba(var(--rgb-neutral), .12) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 @media (min-width: 768px) { html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; margin-top: 12px; } html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore > * { grid-column: auto !important; } }
+/* Jaquette d'édition vue de face : boîtier, bandeau du format, affiche à plat */
+.ed-case { position: relative; display: flex !important; flex-direction: column; flex: none; width: 62px; aspect-ratio: 27 / 40; height: auto !important; padding: 0 !important; overflow: hidden; border-radius: 7px !important; background: rgb(12, 14, 18) !important; border: 0 !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), inset 0 0 0 2px rgba(255, 255, 255, .06), 0 10px 20px -12px rgba(0, 0, 0, .75) !important; object-fit: initial !important; }
+.ed-case-bd { background: rgb(18, 72, 160) !important; }
+.ed-case-band { flex: none; display: flex; align-items: center; justify-content: center; gap: .3em; height: 13%; font-style: normal; color: #fff; font-size: 7px; line-height: 1; letter-spacing: .04em; white-space: nowrap; }
+.ed-case-band b { font-weight: 900; font-size: 1.25em; letter-spacing: 0; } .ed-case-band span { font-weight: 600; opacity: .9; }
+.ed-case img { flex: 1; min-height: 0; width: calc(100% - 4px) !important; height: auto !important; margin: 0 2px 2px; object-fit: cover !important; border-radius: 0 0 5px 5px !important; border: 0 !important; box-shadow: none !important; background: #000; max-width: none !important; }
+.ed-case::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 38%); }
+.mdv2-ed .ed-case { width: 64px; } .mdv2-ed .ed-case-band { font-size: 6.5px; }
+figure.edition-cover-desktop .ed-case { width: 100% !important; max-width: 150px; margin: 0 auto; } figure.edition-cover-desktop .ed-case-band { font-size: 11px; }
+html:is(.ui-v2,#ed1):is(.ui-v2,#ed2):is(.ui-v2,#ed3):is(.ui-v2,#ed4):is(.ui-v2,#ed5):is(.ui-v2,#ed6):is(.ui-v2,#ed7) body #modalContent .movie-detail-view .movie-detail-editions .edition-card .ed-case.edition-cover-mobile:not(.ed-case-bd) { background: rgb(12, 14, 18) !important; } html:is(.ui-v2,#ed1):is(.ui-v2,#ed2):is(.ui-v2,#ed3):is(.ui-v2,#ed4):is(.ui-v2,#ed5):is(.ui-v2,#ed6):is(.ui-v2,#ed7) body #modalContent .movie-detail-view .movie-detail-editions .edition-card .ed-case.edition-cover-mobile { border-radius: 7px !important; display: flex !important; width: 62px !important; height: auto !important; object-fit: initial !important; }
+html.ui-v2 body #modalContent .movie-detail-editing.has-v2 .edition-card .ed-case.detail-edition-cover { height: auto !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -10843,7 +10854,7 @@ function mdv2Html(movie) {
  <div class="mdv2-body">
   <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
    ${eds.length > 1 ? `<div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, i) => `<button type="button" class="choice-option ${i === mdv2EditionIdx ? 'is-active' : ''}" aria-pressed="${i === mdv2EditionIdx}" onclick="mdv2PickEdition(${idArg}, ${i})">${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</button>`).join('')}</div>` : ''}
-   <div class="mdv2-ed">${ed.image ? `<img src="${safeImageUrl(ed.image)}" alt="" onerror="this.remove()">` : ''}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
+   <div class="mdv2-ed">${editionCaseHtml(movie, ed)}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
    <p class="mdv2-h"><span>Image</span>${refBtn('refImage', !!movie.refImage, '<svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>', 'g')}</p>
    ${fmt ? `<div class="mdv2-kv"><span>Format</span><b class="mdv2-kvb">${mdv2Badges(fmt) || escapeHtml(fmt)}</b></div>` : ''}${mdv2Hdr(ed) ? `<div class="mdv2-kv"><span>HDR</span><b class="mdv2-kvb">${mdv2Badges(mdv2Hdr(ed)) || escapeHtml(String(mdv2Hdr(ed)))}</b></div>` : ''}${kv('Codec', ed.videoCodec)}${kv('Disques', mdv2Discs(ed))}
    <p class="mdv2-h"><span>Son</span>${refBtn('refSound', !!movie.refSound, '♪', 'c')}</p>
@@ -14706,14 +14717,11 @@ ${[ed.purchaseLocation, (parseFloat(ed.purchasePrice) > 0 ? Number(ed.purchasePr
 </div>
 </div>
 <div class="flex flex-shrink-0 items-start gap-1.5">
-${!ed.image && !detailEditing && movie.poster ? `<img src="${safeImageUrl(movie.poster)}" alt="" loading="lazy" class="edition-cover-mobile edition-cover-fallback detail-edition-cover">` : ''}${ed.image ? `<img src="${safeImageUrl(ed.image)}" alt="Jaquette de ${escapeHtml(ed.title || movie.title)}" loading="lazy" onerror="this.style.display='none'" class="edition-cover-mobile detail-edition-cover w-16 h-24 sm:w-20 sm:h-30 object-contain bg-black/40 rounded-xl shadow-lg border border-cyan-400/20">` : ''}
+${editionCaseHtml(movie, ed, 'edition-cover-mobile detail-edition-cover')}
 ${movie.editions.length > 1 ? `<button type="button" onclick="event.stopPropagation();removeEdition(${movieIdArg}, ${idx})" class="delete-icon-button edition-delete-button" title="Supprimer cette édition" aria-label="Supprimer cette édition">${ic('trash','w-3 h-3')}</button>` : ''}
 </div>
 </div>
-${ed.image ? `<figure class="edition-cover-desktop">
-<img src="${safeImageUrl(ed.image)}" alt="Jaquette de ${escapeHtml(ed.title || movie.title)}" loading="lazy" onerror="this.closest('.edition-card').classList.remove('has-edition-cover');this.closest('figure').style.display='none'" class="detail-edition-cover object-contain bg-black/40 rounded-xl shadow-lg border border-cyan-400/20">
-<figcaption class="mt-1 text-center text-[9px] text-gray-500">Boîtier de l’édition</figcaption>
-</figure>` : ''}
+${editionCaseHtml(movie, ed) ? `<figure class="edition-cover-desktop">${editionCaseHtml(movie, ed, 'detail-edition-cover')}<figcaption class="mt-1 text-center text-[9px] text-gray-500">Boîtier de l’édition</figcaption></figure>` : ''}
 ${editionTechDesktopQuery.matches ? '' : '<details class="edition-more-details rounded-xl border border-white/10 bg-black/10"' + (detailEditing ? ' open' : '') + '><summary class="edition-more-summary">Détails de l’édition <span class="text-gray-500 font-normal">· achat, support et technique</span></summary><div class="edition-more-content space-y-2.5">'}
 <div class="edition-form-fields grid grid-cols-2 gap-2">
 <div>
@@ -15387,6 +15395,14 @@ function ckGradients(box) {
   });
   if (defs) svg.insertAdjacentHTML('afterbegin', `<defs>${defs}</defs>`);
  });
+}
+function editionCaseHtml(movie, ed, cls = '') {
+ const f = String(ed?.format || movie?.format || '');
+ const k = /4k|uhd|ultra/i.test(f) ? '4k' : /dvd/i.test(f) && !/blu/i.test(f) ? 'dvd' : 'bd';
+ const band = k === '4k' ? '<b>4K</b><span>ULTRA HD</span>' : k === 'dvd' ? '<b>DVD</b><span>VIDEO</span>' : '<b>Blu-ray</b><span>DISC</span>';
+ const art = hasDisplayedThumbnail(movie?.poster) ? movie.poster : ed?.image;
+ if (!art) return '';
+ return `<span class="ed-case ed-case-${k} ${cls}" role="img" aria-label="Jaquette ${escapeHtml(ed?.title || movie?.title || '')}"><i class="ed-case-band">${band}</i><img src="${safeImageUrl(art)}" alt="" loading="lazy" onerror="this.closest('.ed-case').style.display='none'"></span>`;
 }
 // Interactions : bulle de la courbe et points du nuage (un toucher affiche, le second ouvre la fiche).
 function ckWire(box) {
