@@ -8830,10 +8830,10 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <p class="text-[11px] text-gray-400">Mettre à jour les fiches films déjà ajoutées.</p>
 </div>
 </div>
-<button id="refreshTmdbBtn" onclick="refreshAllTMDBInfo()" class="app-action app-action-cyan w-full px-3 py-2.5 text-xs">
-<span class="icon-inline w-3.5 h-3.5" data-icon="refresh"></span><span id="refreshTmdbBtnText">Rafraîchir les infos TMDB (durée, réalisateur, acteurs...)</span>
+<button id="refreshTmdbBtn" onclick="refreshWholeCollection()" class="app-action app-action-cyan w-full px-3 py-2.5 text-xs">
+<span class="icon-inline w-3.5 h-3.5" data-icon="refresh"></span><span id="refreshTmdbBtnText">Actualiser toute la collection</span>
 </button>
-<p class="text-[10px] text-gray-500">Récupère la durée, le réalisateur et les acteurs principaux pour tous les films déjà dans votre collection et votre wishlist.</p>
+<p class="text-[10px] text-gray-500">Met à jour les infos des films (durée, réalisateur, acteurs, notes, sagas) puis complète les éditions depuis Blu-ray.com (jaquettes, pistes audio, sous-titres). Peut prendre quelques minutes ; l'écran n'est redessiné qu'une fois à la fin. Pour un seul film, utilisez « Actualiser les infos » en bas de sa fiche.</p>
 </div>
 
 <div class="modern-panel space-options-panel p-4 md:p-5 space-y-3">
@@ -9324,7 +9324,7 @@ function preserveAppScroll(render) {
 let hasCompletedInitialSync = false;
 async function syncAllData(silent = false) {
 if (!navigator.onLine) { setSyncStatus('offline'); if (!silent) showToast('Mode hors ligne.'); return false; }
-setSyncStatus('syncing');
+if (!silent) setSyncStatus('syncing');
 const quietRefresh = silent && hasCompletedInitialSync;
 const before = quietRefresh ? appDataSignature() : null;
 const collectionOk = await fetchCollectionFromCloud({ quiet: silent, deferRender: true });
@@ -9540,19 +9540,11 @@ brReveal();
 plexResumePendingLogin();
 brEnableMotion();
 setTimeout(() => loadReleases(false, { silent: true }), 2500);
-setTimeout(() => backfillCollectionInfo(), 8000);
 setMediaTypeFilter(document.getElementById('filterMediaType')?.value || 'all');
 
 window.addEventListener('online', () => syncAllData(true));
 window.addEventListener('offline', () => setSyncStatus('offline'));
 
-// Rafraîchissement automatique et silencieux des infos TMDB, une fois par jour maximum
-const todayStr = new Date().toISOString().slice(0, 10);
-if (localStorage.getItem('lastAutoRefreshTMDB') !== todayStr) {
-refreshAllTMDBInfo(true).then(() => {
-localStorage.setItem('lastAutoRefreshTMDB', todayStr);
-});
-}
 });
 
 function updateDesktopNavOffsets() {
@@ -12179,8 +12171,8 @@ const blurayDateFR = isTv ? null : await fetchBlurayReleaseDateFR(tmdbId);
 return { genres, runtime, director, cast, imdbId, voteAverage, voteCount, budget, revenue, collectionId, collectionName, blurayDateFR, extras };
 }
 
-async function refreshAllTMDBInfo(silent = false) {
-const btn = document.getElementById('refreshTmdbBtn');
+async function refreshAllTMDBInfo(silent = false, onProgress = null) {
+const btn = onProgress ? null : document.getElementById('refreshTmdbBtn');
 const allMovies = [...collection, ...wishlist].filter(m => m.tmdb_id);
 
 if (allMovies.length === 0) {
@@ -12227,9 +12219,10 @@ console.error("Erreur lors du rafraîchissement de", movie.title, e);
 }
 done++;
 if (btn) document.getElementById('refreshTmdbBtnText').innerText = `Mise à jour... (${done}/${allMovies.length})`;
+onProgress?.(done, allMovies.length);
 }
 
-if (!silent || updated > 0) {
+if (!onProgress && (!silent || updated > 0)) {
 preserveAppScroll(() => {
 renderCollection();
 renderWishlist();
@@ -12240,7 +12233,7 @@ renderHomeRecent();
 if (btn) {
 btn.disabled = false;
 btn.classList.remove('opacity-60', 'pointer-events-none');
-document.getElementById('refreshTmdbBtnText').innerText = 'Rafraîchir les infos TMDB (durée, réalisateur, acteurs...)';
+document.getElementById('refreshTmdbBtnText').innerText = 'Actualiser toute la collection';
 }
 
 if (!silent) {
@@ -17206,7 +17199,7 @@ function refreshAfterEnrich(movie) {
 const autoEnrichRunning = new Set();
 let blurayAutoFailures = 0;
 let dvdfrAutoFailures = 0;
-async function autoEnrichMovie(movie, { quiet = false } = {}) {
+async function autoEnrichMovie(movie, { quiet = false, noRender = false } = {}) {
  if (!movie || !navigator.onLine || autoEnrichRunning.has(movie.id)) return false;
  autoEnrichRunning.add(movie.id);
  const before = JSON.stringify(movie);
@@ -17262,7 +17255,7 @@ async function autoEnrichMovie(movie, { quiet = false } = {}) {
   if (JSON.stringify(movie) === before) return false;
   const result = await updateMovieInCloud(movie);
   if (result.success) {
-   refreshAfterEnrich(movie);
+   if (!noRender) refreshAfterEnrich(movie);
    const matches = (movie.editions || []).flatMap(ed => [ed.dvdfrUrl && ed.dvdfrAutoMatch, ed.blurayUrl && ed.blurayAutoMatch]).filter(Boolean);
    if (!quiet && matches.includes('barcode')) showToast(`Édition de « ${movie.title} » complétée automatiquement.`);
    else if (!quiet && matches.includes('title')) showToast(`Édition probable de « ${movie.title} » trouvée : vérifiez-la dans la fiche.`);
@@ -17275,9 +17268,10 @@ async function autoEnrichMovie(movie, { quiet = false } = {}) {
 
 // Rattrapage silencieux de la collection existante, un titre à la fois.
 let collectionBackfillStarted = false;
-async function backfillCollectionInfo() {
- if (collectionBackfillStarted || !navigator.onLine) return;
+async function backfillCollectionInfo(onProgress) {
+ if (collectionBackfillStarted || !navigator.onLine) return 0;
  collectionBackfillStarted = true;
+ let done = 0, changed = 0;
  const pending = [...collection, ...wishlist].filter(movie => movie.tmdb_id && (
   movie.tmdbExtrasVersion !== TMDB_EXTRAS_VERSION ||
   (!movie.isWishlist && (movie.editions || []).some(ed => !ed.blurayUrl && (!String(ed.image || '').trim() || /^\d{8,14}$/.test(String(ed.barcode || '').replace(/\D/g, ''))) && ed.blurayAutoVersion !== BLURAY_AUTO_VERSION)) ||
@@ -17287,9 +17281,29 @@ async function backfillCollectionInfo() {
  for (const movie of pending) {
   if (!navigator.onLine) break;
   if (!collection.includes(movie) && !wishlist.includes(movie)) continue;
-  await autoEnrichMovie(movie, { quiet: true });
-  // Rythme modéré pour ne pas surcharger TMDB, DVDFr et Blu-ray.com.
-  await new Promise(resolve => setTimeout(resolve, 2500));
+  if (await autoEnrichMovie(movie, { quiet: true, noRender: true })) changed++;
+  onProgress?.(++done, pending.length);
+  // Rythme modéré pour ne pas surcharger TMDB et Blu-ray.com.
+  await new Promise(resolve => setTimeout(resolve, 1200));
+ }
+ collectionBackfillStarted = false;
+ return changed;
+}
+// Bouton « Actualiser toute la collection » : TMDB puis éditions, un seul redessin à la fin.
+async function refreshWholeCollection() {
+ const btn = document.getElementById('refreshTmdbBtn'), txt = document.getElementById('refreshTmdbBtnText');
+ if (!navigator.onLine) return showToast('Pas de connexion : actualisation impossible.');
+ if (btn?.disabled) return;
+ if (btn) { btn.disabled = true; btn.classList.add('opacity-60'); }
+ try {
+  await refreshAllTMDBInfo(true, (d, n) => { if (txt) txt.textContent = `Infos des films… ${d}/${n}`; });
+  const changed = await backfillCollectionInfo((d, n) => { if (txt) txt.textContent = `Éditions à compléter… ${d}/${n}`; });
+  preserveAppScroll(() => { renderCollection(); renderWishlist(); renderHomeRecent(); renderIncompletePanel(); updateSettingsCounters(); });
+  localStorage.setItem('last_full_refresh', new Date().toISOString());
+  showToast(changed ? `Collection actualisée : ${changed} titre(s) complété(s).` : 'Collection actualisée.');
+ } finally {
+  if (btn) { btn.disabled = false; btn.classList.remove('opacity-60'); }
+  if (txt) txt.textContent = 'Actualiser toute la collection';
  }
 }
 </script>
