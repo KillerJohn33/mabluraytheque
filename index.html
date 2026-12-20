@@ -17124,7 +17124,7 @@ function applyBlurayEdition(edition, data) {
  const cleanList = (text, sep) => String(text || '').split(sep).map(v => v.replace(/\(\s*(more|less)\s*\)/gi, '').trim()).filter(v => v && !/^\(?\s*(more|less)\s*\)?$/i.test(v));
  const curAudio = cleanList(edition.audioTracks, /\s*·\s*/), newAudio = cleanList((data.audioTracks || []).join(' · '), /\s*·\s*/);
  const fr = list => list.some(t => /fran[cç]ais|french|\bvf\b/i.test(t));
- if (newAudio.length && ((data.force && (fr(newAudio) || !fr(curAudio))) || newAudio.length >= curAudio.length)) edition.audioTracks = newAudio.join(' · ');
+ if (newAudio.length && (fr(newAudio) || !fr(curAudio)) && (data.force || newAudio.length >= curAudio.length)) edition.audioTracks = newAudio.join(' · ');
  else edition.audioTracks = curAudio.join(' · ');
  const curSubs = cleanList(edition.subtitles, /\s*,\s*/), newSubs = cleanList((data.subtitles || []).join(', '), /\s*,\s*/);
  if (newSubs.length && (data.force || newSubs.length >= curSubs.length)) edition.subtitles = newSubs.join(', ');
