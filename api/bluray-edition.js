@@ -81,9 +81,18 @@ async function fetchPage(url, signal) {
 // Fiche française sans piste française : on complète avec une autre édition française du même film.
 async function fillFromSiblings(edition, html, signal) {
   if (!/\(France\)/i.test(edition.title) || hasFrench(edition.audioTracks) || !edition.parentId) return edition;
-  const urls = siblingUrls(html, edition.id, edition.parentId, /-4K-Blu-ray\//i.test(edition.url));
+  const is4k = /-4K-Blu-ray\//i.test(edition.url);
+  const slug = (edition.url.match(/\/movies\/([^/]+)\//) || [])[1] || '';
+  const keyword = edition.title.replace(/\s*(4K\s*)?Blu-ray.*$/i, '').trim();
+  let found = [];
+  try {
+    const params = new URLSearchParams({ quicksearch: '1', quicksearch_country: 'FR', quicksearch_keyword: keyword, section: 'bluraymovies' });
+    const sh = await fetchPage(`${SITE}/search/?${params}`, signal);
+    found = [...new Set([...sh.matchAll(/href="(?:https:\/\/www\.blu-ray\.com)?(\/movies\/([^/"]+)\/(\d+)\/)"/gi)].filter(m => m[2] === slug && m[3] !== edition.id).map(m => SITE + m[1]))];
+  } catch (_) {}
+  const urls = [...new Set([...found, ...siblingUrls(html, edition.id, edition.parentId, is4k)])].slice(0, 8);
   const pages = await Promise.all(urls.map(u => fetchPage(u, signal).then(h => parseEdition(h, u, (u.match(/\/(\d+)\/$/) || [])[1])).catch(() => null)));
-  const best = pages.filter(e => e && /\(France\)/i.test(e.title) && hasFrench(e.audioTracks))
+  const best = pages.filter(e => e && e.parentId === edition.parentId && /\(France\)/i.test(e.title) && hasFrench(e.audioTracks))
     .sort((a, b) => b.audioTracks.length - a.audioTracks.length)[0];
   if (!best) return edition;
   return { ...edition, audioTracks: best.audioTracks, subtitles: best.subtitles.length > edition.subtitles.length ? best.subtitles : edition.subtitles, tracksFrom: best.url };
