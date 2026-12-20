@@ -8188,6 +8188,13 @@ html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-case
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-caselist { display: flex; flex-direction: column; gap: 14px; }
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-cbar { grid-column: 2 / -1; display: flex; gap: 2px; height: 6px; margin-top: 6px; border-radius: 4px; overflow: hidden; text-decoration: none; }
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-cbar s { display: block; text-decoration: none; }
+.ck-cavg { display: none; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-caserow { flex: 1; align-items: stretch !important; gap: 16px; margin-top: 12px; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-donut { align-self: center; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-caselist { gap: 8px !important; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-caselist > div { flex: 1; align-content: center; padding: 10px 12px; border-radius: 14px; background: rgba(var(--rgb-neutral), .05); }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-cavg { grid-column: 2 / -1; display: block; margin-top: 2px; font-size: 11px; color: var(--v2-muted); }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-chips { margin-top: 12px; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -15575,7 +15582,7 @@ function renderStatsVisual() {
  const DT = { bluray4k: ['4K UHD', '#5fb0ff'], bluray: ['Blu-ray', '#a79bff'], bluray3d: ['Blu-ray 3D', '#7dd3c0'], dvd: ['DVD', '#f6c18a'], bonus: ['Bonus', 'rgba(var(--rgb-neutral),.55)'] };
  const dt = { bluray4k: 0, bluray: 0, bluray3d: 0, dvd: 0, bonus: 0 }; eds.forEach(({ e }) => { const c = normalizeDiscComposition(e.discComposition); Object.keys(dt).forEach(k => dt[k] += c[k] || 0); });
  const dtRows = Object.entries(dt).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
- const cases = {}; eds.forEach(({ e, k }) => { const t = e.editionType || 'Amaray'; (cases[t] ||= { n: 0, f: {} }).n++; cases[t].f[k] = (cases[t].f[k] || 0) + 1; });
+ const cases = {}; eds.forEach(({ e, k, b, v }) => { const t = e.editionType || 'Amaray'; const c = (cases[t] ||= { n: 0, f: {}, b: 0, nb: 0, v: 0 }); c.n++; c.f[k] = (c.f[k] || 0) + 1; if (b > 0) { c.b += b; c.nb++; } c.v += v || 0; });
  const caseRows = Object.entries(cases).sort((a, b) => b[1].n - a[1].n);
  const casePal = ['rgb(var(--rgb-accent))', '#a79bff', '#f6c18a', '#5fb0ff', '#34d399', '#ff7aa8', '#c9c9cf'];
  let acc = 0; const donut = caseRows.map(([, v], i) => { const len = v.n / eds.length * 100, seg = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${casePal[Math.min(i, 6)]}" stroke-width="5.5" stroke-dasharray="${Math.max(0, len - .8).toFixed(2)} ${(100 - Math.max(0, len - .8)).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}"/>`; acc += len; return seg; }).join('');
@@ -15665,7 +15672,7 @@ function renderStatsVisual() {
  <div class="ck-c ck-full ck-cases"><p class="ck-t"><i class="ck-dot"></i>Boîtiers<em>${eds.length} édition${eds.length > 1 ? 's' : ''}</em></p>
   <div class="ck-caserow">
    <div class="ck-donut"><svg viewBox="0 0 42 42">${donut}</svg><span><b>${caseRows[0] ? Math.round(caseRows[0][1].n / eds.length * 100) : 0} %</b><small>${escapeHtml(caseRows[0] ? caseRows[0][0] : '')}</small></span></div>
-   <div class="ck-caselist">${caseRows.map(([name, v], i) => `<div><i style="background:${casePal[Math.min(i, 6)]}"></i><span>${escapeHtml(name)}</span><b>${v.n}</b><em>${Math.round(v.n / eds.length * 100)} %</em><p>${Object.entries(v.f).sort((a, b) => b[1] - a[1]).map(([f, n]) => `<span style="color:${colorOf(f)}">${escapeHtml(f === '4K UHD' ? '4K' : f)} ${n}</span>`).join(' · ')}</p><u class="ck-cbar">${Object.entries(v.f).sort((a, b) => b[1] - a[1]).map(([f, n]) => `<s class="yr-f-${f === '4K UHD' ? 'k4' : f === 'DVD' ? 'dvd' : f === 'Blu-ray' ? 'bd' : 'o'}" style="flex:${n}"></s>`).join('')}</u></div>`).join('')}</div>
+   <div class="ck-caselist">${caseRows.map(([name, v], i) => `<div><i style="background:${casePal[Math.min(i, 6)]}"></i><span>${escapeHtml(name)}</span><b>${v.n}</b><em>${Math.round(v.n / eds.length * 100)} %</em><p>${Object.entries(v.f).sort((a, b) => b[1] - a[1]).map(([f, n]) => `<span style="color:${colorOf(f)}">${escapeHtml(f === '4K UHD' ? '4K' : f)} ${n}</span>`).join(' · ')}</p><small class="ck-cavg">${v.nb ? `moy. ${Math.round(v.b / v.nb)} € · valeur ${Math.round(v.v)} €` : `valeur ${Math.round(v.v)} €`}</small><u class="ck-cbar">${Object.entries(v.f).sort((a, b) => b[1] - a[1]).map(([f, n]) => `<s class="yr-f-${f === '4K UHD' ? 'k4' : f === 'DVD' ? 'dvd' : f === 'Blu-ray' ? 'bd' : 'o'}" style="flex:${n}"></s>`).join('')}</u></div>`).join('')}</div>
   </div>
   <div class="ck-chips"><span><b style="color:rgb(var(--rgb-accent))">${steel}</b> steelbook${steel > 1 ? 's' : ''}${steel4k ? ` dont ${steel4k} en 4K` : ''}</span><span><b>${boxes}</b> coffret${boxes > 1 ? 's' : ''}</span></div></div>
  <div class="ck-c ck-full ck-time"><div class="ck-t"><i class="ck-dot"></i>Payé et valeur dans le temps</div>
