@@ -8003,7 +8003,12 @@ html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#
 @media (min-width: 768px) { html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; margin-top: 12px; } html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsMore > * { grid-column: auto !important; } }
 /* Jaquette d'édition redressée à plat */
 img.ed-flat { opacity: 0; transition: none; } img.ed-flat.is-flat { opacity: 1; object-fit: cover !important; border-radius: 6px !important; background: transparent !important; border: 0 !important; }
-.mdv2-ed img.ed-flat { width: 56px; height: auto; aspect-ratio: auto; }
+.mdv2-ed img.ed-flat { width: 56px; aspect-ratio: .785; height: auto; cursor: zoom-in; } .mdv2-ed img.ed-flat.is-flat { aspect-ratio: auto; }
+@media (max-width: 767px) { .mdv2-ed img.ed-flat { width: 84px; } }
+.flat-zoom { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transition: opacity .22s ease; }
+.flat-zoom.is-on { opacity: 1; }
+.flat-zoom img { max-width: min(78vw, 420px); max-height: 70vh; border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8); transform: scale(.94); transition: transform .26s cubic-bezier(.32, 1.28, .5, 1); }
+.flat-zoom.is-on img { transform: scale(1); }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -15391,28 +15396,60 @@ function ckGradients(box) {
 function editionCaseHtml(movie, ed, cls = '') {
  const src = ed?.image || '';
  if (!src) return '';
- const cached = flatCoverCache.get(src);
- return `<img class="ed-flat ${cached ? 'is-flat' : ''} ${cls}" src="${cached || safeImageUrl(src)}" data-flat-src="${escapeHtml(src)}" alt="Jaquette ${escapeHtml(ed?.title || movie?.title || '')}" loading="lazy" onload="flattenCoverImg(this)" onerror="this.style.display='none'">`;
+ const cached = window.flatCoverCache?.get(src); try { prewarmFlatCovers(); } catch (_) {}
+ return `<img class="ed-flat ${cached ? 'is-flat' : ''} ${cls}" src="${cached || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" data-flat-src="${escapeHtml(src)}" alt="Jaquette ${escapeHtml(ed?.title || movie?.title || '')}" decoding="async" onload="flattenCoverImg(this)" onclick="openFlatCover(this, event)" onerror="this.style.display='none'">`;
 }
 // Redressement des photos 3D de boîtier (Blu-ray.com) en vue de face
-const flatCoverCache = new Map();
-try { Object.entries(JSON.parse(localStorage.getItem('flatCovers') || '{}')).forEach(([k, v]) => flatCoverCache.set(k, v)); } catch (_) {}
-const flatCoverPending = new Map();
-function saveFlatCovers() { try { const o = {}; [...flatCoverCache].slice(-60).forEach(([k, v]) => { if (v.startsWith('data:')) o[k] = v; }); localStorage.setItem('flatCovers', JSON.stringify(o)); } catch (_) {} }
+var flatCoverCache = window.flatCoverCache || (window.flatCoverCache = new Map());
+var flatCoverPending = new Map();
+var FLAT_CACHE = 'flat-covers-v2';
+var flatKey = src => 'https://flat.local/' + encodeURIComponent(src);
+try { localStorage.removeItem('flatCovers'); } catch (_) {}
+// Copie locale des jaquettes redressées (Cache Storage) chargée en mémoire dès l'ouverture
+var flatCoverReady = (async () => {
+ try { const c = await caches.open(FLAT_CACHE); const keys = await c.keys();
+  await Promise.all(keys.map(async r => { const res = await c.match(r); if (!res) return; const src = decodeURIComponent(r.url.slice('https://flat.local/'.length)); flatCoverCache.set(src, URL.createObjectURL(await res.blob())); }));
+ } catch (_) {}
+})();
+function flatCoverRun(src) {
+ if (flatCoverCache.has(src)) return Promise.resolve(flatCoverCache.get(src));
+ if (!flatCoverPending.has(src)) flatCoverPending.set(src, (flatCoverReady || Promise.resolve()).then(async () => {
+  if (flatCoverCache.has(src)) return flatCoverCache.get(src);
+  const url = await computeFlatCover(src).catch(() => '');
+  if (!url) { flatCoverCache.set(src, ''); return ''; }
+  try { const blob = await (await fetch(url)).blob(); const c = await caches.open(FLAT_CACHE); await c.put(flatKey(src), new Response(blob, { headers: { 'Content-Type': 'image/jpeg' } })); const o = URL.createObjectURL(blob); flatCoverCache.set(src, o); return o; } catch (_) { flatCoverCache.set(src, url); return url; }
+ }));
+ return flatCoverPending.get(src);
+}
 function flattenCoverImg(img) {
  const src = img.dataset.flatSrc; if (!src || img.classList.contains('is-flat')) return;
- const done = url => { if (url && img.isConnected) { img.src = url; } img.classList.add('is-flat'); };
- if (flatCoverCache.has(src)) return done(flatCoverCache.get(src));
- if (!flatCoverPending.has(src)) flatCoverPending.set(src, computeFlatCover(src).then(url => { flatCoverCache.set(src, url || ''); if (url) saveFlatCovers(); return url; }).catch(() => ''));
- flatCoverPending.get(src).then(done);
+ flatCoverRun(src).then(url => { if (!img.isConnected) return; const u = url || safeImageUrl(src); if (img.src !== u) img.src = u; img.classList.add('is-flat'); });
+}
+// Prépare en arrière-plan toutes les jaquettes de la collection (une à la fois)
+var flatPrewarmDone = false;
+function prewarmFlatCovers() {
+ if (flatPrewarmDone || typeof collection === 'undefined' || !collection?.length) return; flatPrewarmDone = true;
+ const list = [...new Set(collection.flatMap(m => (m.editions || []).map(e => e.image)).filter(Boolean))];
+ const idle = cb => (window.requestIdleCallback || (f => setTimeout(f, 200)))(cb);
+ const next = () => { const src = list.shift(); if (!src) return; flatCoverReady.then(() => flatCoverCache.has(src) ? null : flatCoverRun(src)).finally(() => idle(next)); };
+ setTimeout(() => idle(next), 2500);
+}
+window.addEventListener('load', () => setTimeout(function t() { if (typeof collection === 'undefined' || !collection?.length) return setTimeout(t, 3000); prewarmFlatCovers(); }, 3000));
+function openFlatCover(img, ev) {
+ ev?.stopPropagation(); const url = img.currentSrc || img.src; if (!url) return;
+ const o = document.createElement('div'); o.className = 'flat-zoom'; o.innerHTML = `<img src="${url}" alt="">`;
+ o.onclick = () => { o.classList.remove('is-on'); setTimeout(() => o.remove(), 220); };
+ document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('is-on'));
 }
 function computeFlatCover(src) {
- return new Promise(resolve => {
+ const load = u => new Promise(resolve => {
   const im = new Image(); im.crossOrigin = 'anonymous';
   im.onload = () => { try { resolve(flattenCoverCanvas(im)); } catch (_) { resolve(''); } };
   im.onerror = () => resolve('');
-  im.src = 'https://images.weserv.nl/?url=' + encodeURIComponent(src) + '&w=500&output=png';
+  im.src = 'https://images.weserv.nl/?url=' + encodeURIComponent(u) + '&w=900&output=png';
  });
+ const hd = /static-bluray\.com\/.*_(large|medium|small)\.jpg/i.test(src) ? src.replace(/_(large|medium|small)\.jpg/i, '_front.jpg') : '';
+ return (hd ? load(hd) : Promise.resolve('')).then(u => u || load(src));
 }
 function flattenCoverCanvas(im) {
  const W = im.naturalWidth, H = im.naturalHeight; if (!W || !H) return '';
@@ -15437,7 +15474,7 @@ function flattenCoverCanvas(im) {
  const OW = Math.round(flat ? x1 - xs : OH * .785);
  const o = document.createElement('canvas'); o.width = OW; o.height = OH; const og = o.getContext('2d');
  for (let u = 0; u < OW; u++) { const t = (u + .5) / OW; const x = (xs * (1 - t) * hL + x1 * t * hR) / ((1 - t) * hL + t * hR); const yt = T.k * x + T.q, yb = B.k * x + B.q; og.drawImage(c, x, yt, 1, yb - yt, u, 0, 1, OH); }
- return o.toDataURL('image/jpeg', .9);
+ return o.toDataURL('image/jpeg', .88);
 }
 // Interactions : bulle de la courbe et points du nuage (un toucher affiche, le second ouvre la fiche).
 function ckWire(box) {
