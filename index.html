@@ -8181,6 +8181,13 @@ html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4):is(
 /* Mode modification : champs teintés de cyan pour se distinguer de la fiche classique */
 html:is(.ui-v2,#mf1):is(.ui-v2,#mf2):is(.ui-v2,#mf3):is(.ui-v2,#mf4):is(.ui-v2,#mf5):is(.ui-v2,#mf6):is(.ui-v2,#mf7):is(.ui-v2,#mf8):is(.ui-v2,#mf9) body #modalContent .mdv2.is-editing :is(input:not([type=checkbox]), select, textarea) { background-color: rgba(var(--rgb-accent), .12) !important; box-shadow: inset 0 0 0 1px rgba(var(--rgb-accent), .32) !important; }
 html:is(.ui-v2,#mf1):is(.ui-v2,#mf2):is(.ui-v2,#mf3):is(.ui-v2,#mf4):is(.ui-v2,#mf5):is(.ui-v2,#mf6):is(.ui-v2,#mf7):is(.ui-v2,#mf8):is(.ui-v2,#mf9) body #modalContent .mdv2.is-editing :is(input:not([type=checkbox]), select, textarea):focus { background-color: rgba(var(--rgb-accent), .18) !important; box-shadow: inset 0 0 0 1.5px rgb(var(--rgb-accent)) !important; }
+.ck-cbar { display: none; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-caserow { flex: 1; align-items: center; gap: 22px; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-donut { width: 150px; height: 150px; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-donut b { font-size: 26px; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-caselist { display: flex; flex-direction: column; gap: 14px; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-cbar { grid-column: 2 / -1; display: flex; gap: 2px; height: 6px; margin-top: 6px; border-radius: 4px; overflow: hidden; text-decoration: none; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-cbar s { display: block; text-decoration: none; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -15658,7 +15665,7 @@ function renderStatsVisual() {
  <div class="ck-c ck-full ck-cases"><p class="ck-t"><i class="ck-dot"></i>Boîtiers<em>${eds.length} édition${eds.length > 1 ? 's' : ''}</em></p>
   <div class="ck-caserow">
    <div class="ck-donut"><svg viewBox="0 0 42 42">${donut}</svg><span><b>${caseRows[0] ? Math.round(caseRows[0][1].n / eds.length * 100) : 0} %</b><small>${escapeHtml(caseRows[0] ? caseRows[0][0] : '')}</small></span></div>
-   <div class="ck-caselist">${caseRows.map(([name, v], i) => `<div><i style="background:${casePal[Math.min(i, 6)]}"></i><span>${escapeHtml(name)}</span><b>${v.n}</b><em>${Math.round(v.n / eds.length * 100)} %</em><p>${Object.entries(v.f).sort((a, b) => b[1] - a[1]).map(([f, n]) => `<span style="color:${colorOf(f)}">${escapeHtml(f === '4K UHD' ? '4K' : f)} ${n}</span>`).join(' · ')}</p></div>`).join('')}</div>
+   <div class="ck-caselist">${caseRows.map(([name, v], i) => `<div><i style="background:${casePal[Math.min(i, 6)]}"></i><span>${escapeHtml(name)}</span><b>${v.n}</b><em>${Math.round(v.n / eds.length * 100)} %</em><p>${Object.entries(v.f).sort((a, b) => b[1] - a[1]).map(([f, n]) => `<span style="color:${colorOf(f)}">${escapeHtml(f === '4K UHD' ? '4K' : f)} ${n}</span>`).join(' · ')}</p><u class="ck-cbar">${Object.entries(v.f).sort((a, b) => b[1] - a[1]).map(([f, n]) => `<s class="yr-f-${f === '4K UHD' ? 'k4' : f === 'DVD' ? 'dvd' : f === 'Blu-ray' ? 'bd' : 'o'}" style="flex:${n}"></s>`).join('')}</u></div>`).join('')}</div>
   </div>
   <div class="ck-chips"><span><b style="color:rgb(var(--rgb-accent))">${steel}</b> steelbook${steel > 1 ? 's' : ''}${steel4k ? ` dont ${steel4k} en 4K` : ''}</span><span><b>${boxes}</b> coffret${boxes > 1 ? 's' : ''}</span></div></div>
  <div class="ck-c ck-full ck-time"><div class="ck-t"><i class="ck-dot"></i>Payé et valeur dans le temps</div>
