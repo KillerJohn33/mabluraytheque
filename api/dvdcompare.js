@@ -81,7 +81,7 @@ export default async function handler(req, res) {
     const best = releases.find(r => upc && r.upc === upc) || releases.find(r => r.steelbook === steel) || releases[0];
     res.setHeader('Cache-Control', 's-maxage=86400, stale-while-revalidate=604800');
     return res.status(200).json({ ...best, url, source: SITE });
-  } catch (e) { return res.status(502).json({ error: 'DVDCompare indisponible', detail: String(e?.message || e).slice(0, 120) }); }
+  } catch (_) { return res.status(502).json({ error: 'DVDCompare indisponible' }); }
   finally { clearTimeout(timer); }
 }
 export { parseFilm, parseSearchTitle };
