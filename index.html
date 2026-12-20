@@ -7539,9 +7539,6 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 .mdv2-refresh button.is-busy svg { animation: mdv2spin .9s linear infinite; }
 @keyframes mdv2spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .mdv2-refresh button.is-busy svg { animation: none; } }
-.mdv2-extras { margin: 0 0 6px; padding: 0 0 10px; list-style: none; font-size: 13px; line-height: 1.4; color: var(--v2-text, #fff); }
-.mdv2-extras li { position: relative; padding: 4px 0 4px 14px; } .mdv2-extras li::before { content: ''; position: absolute; left: 2px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: rgb(var(--rgb-accent)); }
-.mdv2-extras li.sub { padding-left: 28px; color: var(--v2-muted, #9aa0a8); font-size: 12.5px; } .mdv2-extras li.sub::before { left: 16px; width: 4px; height: 4px; background: rgba(var(--rgb-neutral), .45); }
 .mdv2-kv b.mdv2-kv-muted { color: var(--v2-muted, #9aa0a8); font-weight: 500; }
 .mdv2-ed b { display: block; font-size: 16px; } .mdv2-ed p { margin: 3px 0 0; font-size: 12.5px; color: var(--v2-muted, #9aa0a8); }
 .mdv2-syn { margin: 0; font-size: 14px; line-height: 1.55; color: var(--v2-text, #e4e7ea); opacity: .88; }
@@ -10879,7 +10876,7 @@ function mdv2Html(movie) {
    ${eds.length > 1 ? `<div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, i) => `<button type="button" class="choice-option ${i === mdv2EditionIdx ? 'is-active' : ''}" aria-pressed="${i === mdv2EditionIdx}" onclick="mdv2PickEdition(${idArg}, ${i})">${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</button>`).join('')}</div>` : ''}
    <div class="mdv2-ed">${editionCaseHtml(movie, ed)}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
    <p class="mdv2-h"><span>Image</span>${refBtn('refImage', !!movie.refImage, '<svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>', 'g')}</p>
-   ${fmt ? `<div class="mdv2-kv"><span>Format</span><b class="mdv2-kvb">${mdv2Badges(fmt) || escapeHtml(fmt)}</b></div>` : ''}${mdv2Hdr(ed) ? `<div class="mdv2-kv"><span>HDR</span><b class="mdv2-kvb">${mdv2Badges(mdv2Hdr(ed)) || escapeHtml(String(mdv2Hdr(ed)))}</b></div>` : ''}${kv('Codec', ed.videoCodec)}${kv('Format d’image', ed.aspectRatio)}${kv('Résolution', editionResolutionText(ed))}${mdv2Discs(ed) ? `<div class="mdv2-kv mdv2-kv-discs"><span>Disques</span><b>${escapeHtml(mdv2Discs(ed))}${mdv2DiscIcons(ed)}</b></div>` : ''}<div class="mdv2-kv"><span>Bonus</span><b class="${editionBonusText(ed) ? '' : 'mdv2-kv-muted'}">${escapeHtml(editionBonusText(ed) || 'Aucun indiqué')}</b></div>${Array.isArray(ed.extrasList) && ed.extrasList.length && !ed.extras ? `<ul class="mdv2-extras">${ed.extrasList.map(x => `<li class="${/^-/.test(x) ? 'sub' : ''}">${escapeHtml(x.replace(/^-\s*/, ''))}</li>`).join('')}</ul>` : ''}
+   ${fmt ? `<div class="mdv2-kv"><span>Format</span><b class="mdv2-kvb">${mdv2Badges(fmt) || escapeHtml(fmt)}</b></div>` : ''}${mdv2Hdr(ed) ? `<div class="mdv2-kv"><span>HDR</span><b class="mdv2-kvb">${mdv2Badges(mdv2Hdr(ed)) || escapeHtml(String(mdv2Hdr(ed)))}</b></div>` : ''}${kv('Codec', ed.videoCodec)}${kv('Format d’image', ed.aspectRatio)}${kv('Résolution', editionResolutionText(ed))}${mdv2Discs(ed) ? `<div class="mdv2-kv mdv2-kv-discs"><span>Disques</span><b>${escapeHtml(mdv2Discs(ed))}${mdv2DiscIcons(ed)}</b></div>` : ''}<div class="mdv2-kv"><span>Bonus</span><b class="${editionBonusText(ed) ? '' : 'mdv2-kv-muted'}">${escapeHtml(editionBonusText(ed) || 'Aucun indiqué')}</b></div>
    <p class="mdv2-h"><span>Son</span>${refBtn('refSound', !!movie.refSound, '♪', 'c')}</p>
    ${tracks.length ? tracks.map(t => `<div class="mdv2-trk"><span>${escapeHtml(t.lang)}</span><em class="mdv2-ch">${escapeHtml(t.ch)}</em>${mdv2Badges(t.codec) ? `<b class="mdv2-kvb">${mdv2Badges(t.codec)}</b>` : `<b class="mdv2-trk-txt">${escapeHtml(t.codec)}</b>`}</div>`).join('') : '<p class="mdv2-empty">Pistes son non renseignées. Touchez « Modifier » pour les ajouter.</p>'}
    ${subs ? `<p class="mdv2-h"><span>Sous-titres</span></p>${kv('Langues', subs)}` : ''}
@@ -17110,27 +17107,8 @@ function editionBonusText(ed) {
  const manual = String(ed?.extras || '').trim();
  const n = Number(ed?.discComposition?.bonus) || 0;
  const disc = n ? `${n} disque${n > 1 ? 's' : ''} bonus` : '';
- const list = Array.isArray(ed?.extrasList) && ed.extrasList.length ? `${ed.extrasList.filter(x => !/^-/.test(x)).length} bonus` : '';
- return [disc, manual || list].filter(Boolean).join(' · ');
-}
-// Secours DVDCompare.net : complète les pistes, sous-titres et bonus quand Blu-ray.com est incomplet.
-const DVDCOMPARE_VERSION = 1;
-function editionLacksFrench(ed) { return !/fran[cç]ais|french|\bvf\b/i.test(String(ed.audioTracks || '')); }
-async function fetchDvdcompareEdition(movie, ed) {
- const f = String(ed.format || ''); const fmt = /4k|uhd/i.test(f) ? '4k' : /dvd/i.test(f) && !/blu/i.test(f) ? 'dvd' : 'bd';
- const q = new URLSearchParams({ title: movie.originalTitle || movie.title || '', original: movie.title || '', year: String(movie.releaseDate || '').slice(0, 4), fmt, upc: String(ed.barcode || ''), steelbook: /steelbook/i.test(ed.editionType || ed.title || '') ? '1' : '0' });
- const r = await fetch('/api/dvdcompare?' + q.toString());
- return r.ok ? r.json() : null;
-}
-function applyDvdcompareEdition(ed, data) {
- if (!data) return;
- const cur = String(ed.audioTracks || '').split(/\s*·\s*/).filter(Boolean);
- if (data.audio?.length && (data.audio.length > cur.length || editionLacksFrench(ed))) ed.audioTracks = data.audio.join(' · ');
- const curSubs = String(ed.subtitles || '').split(/\s*,\s*/).filter(Boolean);
- if (data.subtitles?.length > curSubs.length) ed.subtitles = data.subtitles.join(', ');
- if (data.extras?.length) ed.extrasList = data.extras;
- if (data.aspectRatio && !ed.aspectRatio) ed.aspectRatio = data.aspectRatio;
- ed.dvdcompareUrl = data.url || ed.dvdcompareUrl || '';
+ if (manual) return [disc, manual].filter(Boolean).join(' · ');
+ return disc;
 }
 function applyBlurayEdition(edition, data) {
  const exact = data.match === 'barcode';
@@ -17199,9 +17177,6 @@ async function refreshSingleMovie(movieId, btn) {
     const r = await fetch(`/api/bluray-edition?url=${encodeURIComponent(ed.blurayUrl)}`, { cache: 'no-store' });
     if (r.ok) { const data = await r.json(); applyBlurayEdition(ed, { ...data, match: ed.blurayAutoMatch || 'barcode', force: true }); }
    } catch (_) {}
-  }
-  for (const ed of movie.editions || []) {
-   try { applyDvdcompareEdition(ed, await fetchDvdcompareEdition(movie, ed)); ed.dvdcompareVersion = DVDCOMPARE_VERSION; } catch (_) {}
   }
   if (JSON.stringify(movie) !== before) await updateMovieInCloud(movie);
   refreshAfterEnrich(movie);
@@ -17280,11 +17255,6 @@ async function autoEnrichMovie(movie, { quiet = false } = {}) {
     } catch (_) { blurayAutoFailures++; }
    }
   }
-  if (!movie.isWishlist) for (const edition of movie.editions || []) {
-   if (edition.dvdcompareVersion === DVDCOMPARE_VERSION || !editionLacksFrench(edition)) continue;
-   try { applyDvdcompareEdition(edition, await fetchDvdcompareEdition(movie, edition)); } catch (_) {}
-   edition.dvdcompareVersion = DVDCOMPARE_VERSION;
-  }
   if (JSON.stringify(movie) === before) return false;
   const result = await updateMovieInCloud(movie);
   if (result.success) {
@@ -17308,8 +17278,7 @@ async function backfillCollectionInfo() {
   movie.tmdbExtrasVersion !== TMDB_EXTRAS_VERSION ||
   (!movie.isWishlist && (movie.editions || []).some(ed => !ed.blurayUrl && (!String(ed.image || '').trim() || /^\d{8,14}$/.test(String(ed.barcode || '').replace(/\D/g, ''))) && ed.blurayAutoVersion !== BLURAY_AUTO_VERSION)) ||
   (!movie.isWishlist && (movie.editions || []).some(ed => ed.blurayUrl && ed.blurayTracksVersion !== BLURAY_TRACKS_VERSION)) ||
-  (movie.editions || []).some(ed => !ed.dvdfrUrl && !String(ed.image || '').trim() && ed.dvdfrAutoVersion !== DVDFR_AUTO_VERSION) ||
-  (!movie.isWishlist && (movie.editions || []).some(ed => ed.dvdcompareVersion !== DVDCOMPARE_VERSION && editionLacksFrench(ed)))
+  (movie.editions || []).some(ed => !ed.dvdfrUrl && !String(ed.image || '').trim() && ed.dvdfrAutoVersion !== DVDFR_AUTO_VERSION)
  ));
  for (const movie of pending) {
   if (!navigator.onLine) break;
