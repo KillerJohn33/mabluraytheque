@@ -8178,6 +8178,9 @@ html:is(.ui-v2,#me1):is(.ui-v2,#me2):is(.ui-v2,#me3):is(.ui-v2,#me4):is(.ui-v2,#
 html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4):is(.is-ipad,#ip5) body #detailModal .mdv2-acts { position: fixed !important; z-index: 450 !important; top: calc(14px + env(safe-area-inset-top, 0px)) !important; left: 18px !important; }
 html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4):is(.is-ipad,#ip5) body:has(.mdv2.is-editing) #editDoneBar { display: none !important; }
 html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4):is(.is-ipad,#ip5) body #detailModal .mdv2-act { height: 50px !important; min-width: 50px !important; padding: 0 16px !important; font-size: 14px !important; }
+/* Mode modification : champs teintés de cyan pour se distinguer de la fiche classique */
+html:is(.ui-v2,#mf1):is(.ui-v2,#mf2):is(.ui-v2,#mf3):is(.ui-v2,#mf4):is(.ui-v2,#mf5):is(.ui-v2,#mf6):is(.ui-v2,#mf7):is(.ui-v2,#mf8):is(.ui-v2,#mf9) body #modalContent .mdv2.is-editing :is(input:not([type=checkbox]), select, textarea) { background-color: rgba(var(--rgb-accent), .12) !important; box-shadow: inset 0 0 0 1px rgba(var(--rgb-accent), .32) !important; }
+html:is(.ui-v2,#mf1):is(.ui-v2,#mf2):is(.ui-v2,#mf3):is(.ui-v2,#mf4):is(.ui-v2,#mf5):is(.ui-v2,#mf6):is(.ui-v2,#mf7):is(.ui-v2,#mf8):is(.ui-v2,#mf9) body #modalContent .mdv2.is-editing :is(input:not([type=checkbox]), select, textarea):focus { background-color: rgba(var(--rgb-accent), .18) !important; box-shadow: inset 0 0 0 1.5px rgb(var(--rgb-accent)) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
