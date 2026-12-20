@@ -8195,6 +8195,18 @@ html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-case
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-caselist > div { flex: 1; align-content: center; padding: 10px 12px; border-radius: 14px; background: rgba(var(--rgb-neutral), .05); }
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-cavg { grid-column: 2 / -1; display: block; margin-top: 2px; font-size: 11px; color: var(--v2-muted); }
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-cases .ck-chips { margin-top: 12px; }
+/* Top 10 éditions */
+.ck-tops { order: 9; } .ck-shops ~ .ck-tops {}
+.ck-topcols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 8px; }
+.ck-trow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 0; border: 0; border-top: 1px solid rgba(var(--rgb-neutral), .07); background: none; font: inherit; color: var(--v2-text); text-align: left; cursor: pointer; }
+.ck-trow > em { flex: none; width: 18px; font-style: normal; font-size: 12px; font-weight: 800; color: var(--v2-muted); text-align: center; }
+.ck-trow:first-of-type > em, .ck-trow:nth-of-type(2) > em, .ck-trow:nth-of-type(3) > em { color: rgb(var(--rgb-accent)); }
+.ck-trow > img { flex: none; width: 28px; height: 42px; border-radius: 5px; object-fit: cover; background: rgba(var(--rgb-neutral), .1); }
+.ck-trow > span { flex: 1; min-width: 0; } .ck-trow > span b { display: block; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ck-trow > span small { display: block; font-size: 11px; color: var(--v2-muted); }
+.ck-trow > strong { flex: none; text-align: right; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; } .ck-trow > strong small { display: block; font-size: 10.5px; font-weight: 500; color: var(--v2-muted); }
+.ck-trow .up { color: var(--v2-green, rgb(52, 211, 153)); }
+@media (min-width: 768px) { .ck-tops { grid-column: 1 / -1 !important; } .ck-topcols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-tops { order: 7; grid-column: 1 / -1; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -15690,6 +15702,18 @@ function renderStatsVisual() {
   <div class="ck-stk">${shopRows.map(([n, o], i) => `<i style="flex:${o.n};background:${n === 'Non précisé' ? 'rgba(var(--rgb-neutral),.18)' : shopPal[Math.min(i, 6)]}"></i>`).join('')}</div>
   ${shopRows[0] && shopRows[0][0] !== 'Non précisé' ? `<div class="ck-shoptop"><span class="ck-shopic">${escapeHtml(shopRows[0][0].slice(0, 1).toUpperCase())}</span><div><small>Boutique n°1</small><b>${escapeHtml(shopRows[0][0])}</b></div><div class="ck-r"><small>Part</small><b>${Math.round(shopRows[0][1].n / eds.length * 100)} %</b></div><div><small>Dépensé</small><b>${eur(shopRows[0][1].b)}</b></div></div>` : ''}
   <div class="ck-shoplist">${shopRows.map(([n, o], i) => `<div><span class="ck-sn"><i style="background:${n === 'Non précisé' ? 'rgba(var(--rgb-neutral),.3)' : shopPal[Math.min(i, 6)]}"></i>${escapeHtml(n)}</span><s><i style="width:${(o.n / shopMax * 100).toFixed(1)}%;background:${n === 'Non précisé' ? 'rgba(var(--rgb-neutral),.3)' : shopPal[Math.min(i, 6)]}"></i></s><b>${o.n}</b><small>${o.b ? `${eur(o.b)} · moy. ${eur(o.b / o.n)}` : '—'}</small><p>${Object.entries(o.f).sort((a, b) => b[1] - a[1]).map(([f, c]) => `<span style="color:${colorOf(f)}">${escapeHtml(f === '4K UHD' ? '4K' : f)} ${c}</span>`).join(' · ')}</p></div>`).join('')}</div></div>
+ ${(() => {
+  const all = eds.filter(x => x.b > 0 || x.v > 0);
+  const dear = all.filter(x => x.b > 0).slice().sort((p, q) => q.b - p.b).slice(0, 10);
+  const gains = all.filter(x => x.b > 0 && x.e.estimatedPrice).map(x => ({ ...x, g: x.v - x.b })).filter(x => x.g > 0).sort((p, q) => q.g - p.g).slice(0, 10);
+  if (!dear.length && !gains.length) return '';
+  const row = (x, i, val, sub) => `<button type="button" class="ck-trow" onclick='openMovieDetail(${JSON.stringify(x.m.id)})'><em>${i + 1}</em><img src="${safeImageUrl(x.m.poster)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span><b>${escapeHtml(x.m.title)}</b><small>${escapeHtml([x.k === '4K UHD' ? '4K' : x.k, x.e.editionType].filter(Boolean).join(' · '))}</small></span><strong>${val}<small>${sub}</small></strong></button>`;
+  return `<div class="ck-c ck-full ck-tops"><p class="ck-t"><i class="ck-dot"></i>Top 10 de vos éditions</p>
+  <div class="ck-topcols">
+   <div><p class="ck-sub">Les plus chères</p>${dear.map((x, i) => row(x, i, eur(x.b), x.v ? 'vaut ' + eur(x.v) : '')).join('') || '<p class="ck-mu">Aucun prix renseigné.</p>'}</div>
+   <div><p class="ck-sub">Les plus grosses plus-values</p>${gains.map((x, i) => row(x, i, `<span class="up">+${eur(x.g)}</span>`, 'payé ' + eur(x.b))).join('') || '<p class="ck-mu">Aucune plus-value pour l’instant.</p>'}</div>
+  </div></div>`;
+ })()}
  ${personCard('ck-dirs', 'Réalisateurs', people('director'), 'film')}
  ${personCard('ck-actors', 'Acteurs', people('cast'), 'film')}
  ${genreRows.length ? `<div class="ck-c ck-full ck-genres"><p class="ck-t"><i class="ck-dot"></i>Genres<em>${Object.keys(gm).length} genres</em></p>
