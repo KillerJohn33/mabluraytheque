@@ -17121,10 +17121,10 @@ function applyBlurayEdition(edition, data) {
  // Pistes audio et sous-titres : la liste Blu-ray.com complète remplace une liste plus courte ou tronquée.
  const cleanList = (text, sep) => String(text || '').split(sep).map(v => v.replace(/\(\s*(more|less)\s*\)/gi, '').trim()).filter(v => v && !/^\(?\s*(more|less)\s*\)?$/i.test(v));
  const curAudio = cleanList(edition.audioTracks, /\s*·\s*/), newAudio = cleanList((data.audioTracks || []).join(' · '), /\s*·\s*/);
- if (newAudio.length && newAudio.length >= curAudio.length) edition.audioTracks = newAudio.join(' · ');
+ if (newAudio.length && (data.force || newAudio.length >= curAudio.length)) edition.audioTracks = newAudio.join(' · ');
  else edition.audioTracks = curAudio.join(' · ');
  const curSubs = cleanList(edition.subtitles, /\s*,\s*/), newSubs = cleanList((data.subtitles || []).join(', '), /\s*,\s*/);
- if (newSubs.length && newSubs.length >= curSubs.length) edition.subtitles = newSubs.join(', ');
+ if (newSubs.length && (data.force || newSubs.length >= curSubs.length)) edition.subtitles = newSubs.join(', ');
  else edition.subtitles = curSubs.join(', ');
  applyBlurayPicture(edition, data);
  edition.blurayTracksVersion = BLURAY_TRACKS_VERSION;
@@ -17164,12 +17164,20 @@ async function refreshSingleMovie(movieId, btn) {
   }
   // Force la relecture des sources des éditions (Blu-ray.com, code-barres).
   (movie.editions || []).forEach(ed => {
-   if (ed.blurayUrl) ed.blurayTracksVersion = 0; else delete ed.blurayAutoVersion;
+   if (!ed.blurayUrl) delete ed.blurayAutoVersion;
    if (/^\d{8,14}$/.test(String(ed.barcode || '').replace(/\D/g, ''))) ed.metadataChecked = false;
   });
   movie.tmdbExtrasVersion = TMDB_EXTRAS_VERSION;
   blurayAutoFailures = 0;
   await autoEnrichMovie(movie, { quiet: true });
+  // Pistes audio et sous-titres : la liste complète de Blu-ray.com remplace toujours l'ancienne.
+  for (const ed of movie.editions || []) {
+   if (!ed.blurayUrl) continue;
+   try {
+    const r = await fetch(`/api/bluray-edition?url=${encodeURIComponent(ed.blurayUrl)}`, { cache: 'no-store' });
+    if (r.ok) { const data = await r.json(); applyBlurayEdition(ed, { ...data, match: ed.blurayAutoMatch || 'barcode', force: true }); }
+   } catch (_) {}
+  }
   if (JSON.stringify(movie) !== before) await updateMovieInCloud(movie);
   refreshAfterEnrich(movie);
   showToast('Infos du titre actualisées.');
