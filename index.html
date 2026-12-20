@@ -8097,7 +8097,10 @@ html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .c
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-time { grid-column: span 8; grid-row: span 3; }
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > :is(.ck-seen, .ck-dec, .ck-run) { grid-column: span 4; }
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-time > svg, html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-time .ck-chart { flex: 1 1 auto; }
-html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > :is(.ck-cases, .ck-plex, .ck-actors, .ck-dirs, .ck-scat, .ck-shops) { justify-content: space-between; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > :is(.ck-cases, .ck-plex, .ck-shops) { justify-content: space-between; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-plex { order: 11; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-dirs { order: 12; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-actors { order: 13; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > :is(.ck-dirs, .ck-actors) { justify-content: flex-start; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-scat svg { flex: 1 1 auto; }
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-genres .ck-gmos { flex: 1 1 auto; align-content: stretch; }
 html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-works .ck-herorow, html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-works > :last-child { margin-top: auto; }
 /* iPad : accueil en grille sans vide (sections appariées) */
@@ -8114,6 +8117,16 @@ html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body #deskHome .nh-bento { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-auto-rows: 1fr; gap: 12px !important; }
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body #deskHome .nh-bento > .nh-wheel { grid-row: span 2; }
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body #deskHome .nh-bento > .nh-mini { height: auto !important; }
+/* iPad : appariement des cartes par style */
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-yearbtn { order: 0; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-hero { order: 1; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-works { order: 2; grid-column: span 6; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-seen { order: 3; grid-column: span 6; justify-content: center; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-fmts { order: 4; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-sup { order: 5; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-cases { order: 6; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-shops { order: 7; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-time { order: 8; grid-column: span 8; grid-row: span 2; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-dec { order: 9; grid-column: span 4; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-run { order: 10; grid-column: span 4; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-scat { order: 11; grid-column: 1 / -1; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-genres { order: 12; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-plex { order: 13; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-dirs { order: 14; } html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .ck-actors { order: 15; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-scat svg { max-height: 230px; }
+html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-works .ck-spark, html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck-works svg { max-height: 70px; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
