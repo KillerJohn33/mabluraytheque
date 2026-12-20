@@ -7522,6 +7522,16 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 .mdv2-eds { margin: 0 0 12px; }
 .mdv2-ed { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 16px; background: rgba(var(--rgb-neutral, 255,255,255), .07); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .mdv2-ed img { width: 48px; height: 60px; flex: none; object-fit: cover; border-radius: 8px; }
+.mdv2-kv-discs b { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+.mdv2-cds { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.mdv2-cd { --c: rgb(var(--rgb-accent)); position: relative; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, rgb(var(--rgb-bg)) 0 2.5px, var(--c) 3px 4.5px, transparent 5px 6.5px, rgba(var(--rgb-neutral), .18) 7px); box-shadow: inset 0 0 0 1.5px var(--c); opacity: .95; }
+.mdv2-cd-k4 { --c: rgb(95, 176, 255); } .mdv2-cd-bd { --c: rgb(167, 155, 255); } .mdv2-cd-dvd { --c: rgb(246, 193, 138); } .mdv2-cd-bn { --c: rgba(var(--rgb-neutral), .6); }
+.mdv2-shop { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 14px 16px; border-radius: 16px; background: rgba(var(--rgb-accent), .12); }
+.mdv2-shop > i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .16); }
+.mdv2-shop svg { width: 22px; height: 22px; }
+.mdv2-shop small { display: block; font-size: 12px; color: var(--v2-muted, #9aa0a8); }
+.mdv2-shop b { display: block; font-size: 20px; font-weight: 750; letter-spacing: -.01em; line-height: 1.2; }
+.mdv2-shop span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--v2-muted, #9aa0a8); }
 .mdv2-kv b.mdv2-kv-muted { color: var(--v2-muted, #9aa0a8); font-weight: 500; }
 .mdv2-ed b { display: block; font-size: 16px; } .mdv2-ed p { margin: 3px 0 0; font-size: 12.5px; color: var(--v2-muted, #9aa0a8); }
 .mdv2-syn { margin: 0; font-size: 14px; line-height: 1.55; color: var(--v2-text, #e4e7ea); opacity: .88; }
@@ -10795,6 +10805,11 @@ function mdv2Discs(ed) {
  const c = normalizeDiscComposition(ed.discComposition); const lab = { bluray4k: '4K UHD', bluray: 'Blu-ray', bluray3d: 'Blu-ray 3D', dvd: 'DVD', bonus: 'Bonus' };
  return Object.keys(lab).filter(k => c[k] > 0).map(k => `${c[k]} × ${lab[k]}`).join(' · ');
 }
+function mdv2DiscIcons(ed) {
+ const c = normalizeDiscComposition(ed.discComposition); const cls = { bluray4k: 'k4', bluray: 'bd', bluray3d: 'bd', dvd: 'dvd', bonus: 'bn' };
+ const discs = Object.keys(cls).flatMap(k => Array.from({ length: Math.min(c[k] || 0, 12) }, () => `<i class="mdv2-cd mdv2-cd-${cls[k]}" aria-hidden="true"></i>`));
+ return discs.length ? `<span class="mdv2-cds" title="${discs.length} disque${discs.length > 1 ? 's' : ''}">${discs.join('')}</span>` : '';
+}
 function mdv2Money(v) { return (Number(v) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
 // Badges techniques (style monochrome maison, réutilisés dans la fiche)
 function mdv2Badges(text) {
@@ -10847,14 +10862,14 @@ function mdv2Html(movie) {
   ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg> Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
  </header>
  <div class="mdv2-bar">
-  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="mdv2Go(this,'film')">${series ? 'Série' : 'Film'}</button><button type="button" class="${on('prix')}" onclick="mdv2Go(this,'prix')">Prix</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
+  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="mdv2Go(this,'film')">${series ? 'Série' : 'Film'}</button><button type="button" class="${on('prix')}" onclick="mdv2Go(this,'prix')">Données personnelles</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
  </div>
  <div class="mdv2-body">
   <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
    ${eds.length > 1 ? `<div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, i) => `<button type="button" class="choice-option ${i === mdv2EditionIdx ? 'is-active' : ''}" aria-pressed="${i === mdv2EditionIdx}" onclick="mdv2PickEdition(${idArg}, ${i})">${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</button>`).join('')}</div>` : ''}
    <div class="mdv2-ed">${editionCaseHtml(movie, ed)}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
    <p class="mdv2-h"><span>Image</span>${refBtn('refImage', !!movie.refImage, '<svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>', 'g')}</p>
-   ${fmt ? `<div class="mdv2-kv"><span>Format</span><b class="mdv2-kvb">${mdv2Badges(fmt) || escapeHtml(fmt)}</b></div>` : ''}${mdv2Hdr(ed) ? `<div class="mdv2-kv"><span>HDR</span><b class="mdv2-kvb">${mdv2Badges(mdv2Hdr(ed)) || escapeHtml(String(mdv2Hdr(ed)))}</b></div>` : ''}${kv('Codec', ed.videoCodec)}${kv('Format d’image', editionPictureText(ed))}${kv('Disques', mdv2Discs(ed))}<div class="mdv2-kv"><span>Bonus</span><b class="${editionBonusText(ed) ? '' : 'mdv2-kv-muted'}">${escapeHtml(editionBonusText(ed) || 'Aucun indiqué')}</b></div>
+   ${fmt ? `<div class="mdv2-kv"><span>Format</span><b class="mdv2-kvb">${mdv2Badges(fmt) || escapeHtml(fmt)}</b></div>` : ''}${mdv2Hdr(ed) ? `<div class="mdv2-kv"><span>HDR</span><b class="mdv2-kvb">${mdv2Badges(mdv2Hdr(ed)) || escapeHtml(String(mdv2Hdr(ed)))}</b></div>` : ''}${kv('Codec', ed.videoCodec)}${kv('Format d’image', ed.aspectRatio)}${kv('Résolution', editionResolutionText(ed))}${mdv2Discs(ed) ? `<div class="mdv2-kv mdv2-kv-discs"><span>Disques</span><b>${escapeHtml(mdv2Discs(ed))}${mdv2DiscIcons(ed)}</b></div>` : ''}<div class="mdv2-kv"><span>Bonus</span><b class="${editionBonusText(ed) ? '' : 'mdv2-kv-muted'}">${escapeHtml(editionBonusText(ed) || 'Aucun indiqué')}</b></div>
    <p class="mdv2-h"><span>Son</span>${refBtn('refSound', !!movie.refSound, '♪', 'c')}</p>
    ${tracks.length ? tracks.map(t => `<div class="mdv2-trk"><span>${escapeHtml(t.lang)}</span><em class="mdv2-ch">${escapeHtml(t.ch)}</em>${mdv2Badges(t.codec) ? `<b class="mdv2-kvb">${mdv2Badges(t.codec)}</b>` : `<b class="mdv2-trk-txt">${escapeHtml(t.codec)}</b>`}</div>`).join('') : '<p class="mdv2-empty">Pistes son non renseignées. Touchez « Modifier » pour les ajouter.</p>'}
    ${subs ? `<p class="mdv2-h"><span>Sous-titres</span></p>${kv('Langues', subs)}` : ''}
@@ -10867,8 +10882,9 @@ function mdv2Html(movie) {
    ${kv(series ? 'Création' : 'Réalisation', movie.director)}${kv('Genres', (movie.genres || []).join(', '))}${kv('Sortie', movie.releaseDate ? new Date(movie.releaseDate + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '')}${movie.originalTitle && normalizeTitleForCompare(movie.originalTitle) !== normalizeTitleForCompare(movie.title) ? kv('Titre original', movie.originalTitle) : ''}${kv('Pays', (movie.countries || []).join(', '))}${kv('Studios', (movie.studios || []).slice(0, 3).join(', '))}${movie.certificationFR ? kv('Âge', /^\d+$/.test(movie.certificationFR) ? `-${movie.certificationFR} ans` : movie.certificationFR) : ''}
    ${plex ? kv('Plex', 'Disponible' + (plexQualityLabel(plex) ? ' · ' + plexQualityLabel(plex) : '')) : ''}
   </div>
-  <div class="mdv2-sec ${on('prix')}" data-sec="prix"><h3>Prix</h3>
-   <div class="mdv2-big"><b>${mdv2Money(buy)}</b><span>${['payé' + (date ? ' le ' + date : ''), ed.purchaseLocation].filter(Boolean).map(escapeHtml).join(' · ')}</span></div>
+  <div class="mdv2-sec ${on('prix')}" data-sec="prix"><h3>Données personnelles</h3>
+   ${ed.purchaseLocation ? `<div class="mdv2-shop"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><small>Acheté chez</small><b>${escapeHtml(ed.purchaseLocation)}</b>${date ? `<span>le ${escapeHtml(date)}</span>` : ''}</div></div>` : ''}
+   <div class="mdv2-big"><b>${mdv2Money(buy)}</b><span>${'payé' + (!ed.purchaseLocation && date ? ' le ' + escapeHtml(date) : '')}</span></div>
    <div class="mdv2-vals"><div><small>Valeur estimée</small><b>${mdv2Money(est)}</b></div><div><small>Plus-value</small><b class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${mdv2Money(Math.abs(gain))}</b></div></div>
    ${eds.length > 1 ? `<div class="mdv2-edprices">${eds.map((e, i) => { const b = parseFloat(e.purchasePrice) || 0, v = parseFloat(e.estimatedPrice) || 0; return `<button type="button" class="${i === mdv2EditionIdx ? 'is-active' : ''}" onclick="mdv2PickEdition(${idArg}, ${i})"><span><strong>${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</strong><small>${escapeHtml([e.format, e.editionType].filter(Boolean).join(' · '))}</small></span><b>${mdv2Money(b)}<small>${v ? 'valeur ' + mdv2Money(v) : ''}</small></b></button>`; }).join('')}</div>` : ''}
    ${eds.length > 1 ? kv(`Total des ${eds.length} éditions`, mdv2Money(totals.totalPurchase) + ' · valeur ' + mdv2Money(totals.totalEstimated)) : ''}
@@ -17069,6 +17085,9 @@ function applyBlurayPicture(edition, data) {
  if (data.aspectRatio && !edition.aspectRatioManual) edition.aspectRatio = data.aspectRatio;
  if (data.originalAspectRatio) edition.originalAspectRatio = data.originalAspectRatio;
  if (data.resolution) edition.resolution = data.resolution;
+}
+function editionResolutionText(ed) {
+ return String(ed?.resolution || '').replace(/^Native 4K \(2160p\)$/i, '2160p (4K natif)').replace(/^Upscaled 4K \(2160p\)$/i, '2160p (4K upscalé)').replace(/^4K \(2160p\)$/i, '2160p');
 }
 function editionPictureText(ed) {
  if (!ed?.aspectRatio && !ed?.resolution) return '';
