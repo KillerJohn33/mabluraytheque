@@ -6659,7 +6659,7 @@ html.is-ipad #deskV2Row { display: none !important; }
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body { --side: 264px; --top: 72px; --desk-max: 1320px; }
 
 /* ---------- Ancienne navigation masquée ---------- */
-html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body > header, html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #topNav, html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body .mobile-section-hero, html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #homeCustomizeBar .home-customize-copy { display: none !important; }
+html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body > header, html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #topNav, html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #homeCustomizeBar .home-customize-copy { display: none !important; }
 
 /* ---------- Barre latérale ---------- */
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) #deskSide {
@@ -6744,7 +6744,6 @@ html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body > main { display
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body > main > * { width: 100%; max-width: var(--desk-max); margin: 0 auto !important; }
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body > main > [id^="tab"] { padding-top: 0 !important; }
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body > main > [id^="tab"] > :first-child:not(.hidden) { margin-top: 0 !important; }
-html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #collectionTopBars { display: none !important; }
 
 /* Accueil : bloc « Ajouter un titre » sur une ligne */
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) #searchSection > .space-y-4 { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 12px; padding: 18px; border-radius: var(--v2-radius); background: var(--v2-panel); box-shadow: var(--v2-hair), var(--v2-lift); }
@@ -6766,7 +6765,7 @@ html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body main .coll-list-
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body main button, html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body main [onclick] { cursor: pointer; }
 
 /* Sélecteur Ma collection / Digital / Wishlist : déjà dans la barre latérale */
-html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #collectionTopBars > .tab-switcher, html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #tabDigital .tab-switcher, html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #tabWishlist .tab-switcher { display: none !important; }
+/* (onglets Ma collection / Digital / Sagas affichés comme sur téléphone et iPad) */
 
 /* ---------- Fiches : panneau latéral à droite ---------- */
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #detailModal { justify-content: flex-end !important; align-items: stretch !important; padding: 0 !important; background: rgba(0, 0, 0, .38) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
@@ -6792,8 +6791,6 @@ html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #searchSection >
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #searchSection > .space-y-4 > .flex.justify-center,
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #searchSection #scanner-container,
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #searchSection #batchScanPanel,
-html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #collectionQuickChips [data-quick-format],
-html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #tabWishlist > div:has(#wishlistTotalCount),
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body label:has(#uiV2Toggle) { display: none !important; }
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #tabWishlist .wishlist-card-tag { display: none !important; }
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #collectionQuickChips #collectionSagaToggle { margin-left: auto; }
@@ -8242,6 +8239,24 @@ html.desk-v2:is(.desk-v2,#sd1):is(.desk-v2,#sd2):is(.desk-v2,#sd3):is(.desk-v2,#
 html.desk-v2:is(.desk-v2,#sd1):is(.desk-v2,#sd2):is(.desk-v2,#sd3):is(.desk-v2,#sd4):is(.desk-v2,#sd5) #statsVisual .ck-fmts .ck-fmtt { flex: 1 1 auto; align-content: stretch; align-items: stretch; }
 html.desk-v2:is(.desk-v2,#sd1):is(.desk-v2,#sd2):is(.desk-v2,#sd3):is(.desk-v2,#sd4):is(.desk-v2,#sd5) #statsVisual .ck-fmts .ck-fmtt > div { height: auto; justify-content: space-between; }
 html.desk-v2:is(.desk-v2,#sd1):is(.desk-v2,#sd2):is(.desk-v2,#sd3):is(.desk-v2,#sd4):is(.desk-v2,#sd5) #statsVisual .ck-fmts .ck-fmtt > div > .ck-fmtb { align-self: flex-start; }
+/* PC : même langage que la barre de navigation du téléphone / iPad */
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-nav { gap: 6px !important; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item { height: 48px !important; border-radius: 16px !important; font-size: 15px !important; font-weight: 600 !important; color: var(--v2-muted) !important; background: none !important; box-shadow: none !important; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item > svg { width: 22px !important; height: 22px !important; padding: 0 !important; margin: 0 1px !important; background: none !important; box-shadow: none !important; color: inherit !important; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item:hover { color: var(--v2-text) !important; background: rgba(var(--rgb-neutral), .06) !important; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item.on { color: rgb(var(--rgb-accent)) !important; background: rgba(var(--rgb-accent), .16) !important; box-shadow: none !important; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item.on::before { display: none !important; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item.on svg { color: rgb(var(--rgb-accent)) !important; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item.on em { color: rgb(var(--rgb-accent)) !important; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-brand { padding-bottom: 26px !important; }
+/* PC : sagas aux proportions de l'app */
+html.desk-v2 #sagasBox .saga-card { padding: 18px; }
+html.desk-v2 #sagasBox .saga-info h3 { font-size: 20px; }
+html.desk-v2 #sagasBox .saga-info small { font-size: 13.5px; }
+html.desk-v2 #sagasBox .saga-it { width: 96px; }
+html.desk-v2 #sagasBox .saga-it span { font-size: 12px; }
+html.desk-v2 #sagasBox .saga-sum b { font-size: 26px; }
+html.desk-v2 #sagasBox .saga-sum small { font-size: 13px; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -17707,27 +17722,11 @@ async function refreshWholeCollection() {
    <div class="ds-brand"><span class="ds-brand-ico">${svg('disc')}</span>Blu-raythèque</div>
    <nav class="ds-nav">
     <button type="button" class="ds-item" data-tab="home">${svg('home')}<span class="ds-l">Accueil</span></button>
-    <button type="button" class="ds-item" data-tab="collection">${svg('disc')}<span class="ds-l">Collection</span><em data-count="collection"></em></button>
-    <button type="button" class="ds-item" data-tab="digital">${svg('cloud')}<span class="ds-l">Numérique</span><em data-count="digital"></em></button>
-    <button type="button" class="ds-item" data-tab="wishlist">${svg('star')}<span class="ds-l">Wishlist</span><em data-count="wishlist"></em></button>
-    <button type="button" class="ds-item" data-tab="releases">${svg('calendar')}<span class="ds-l">Sorties</span><em data-count="releases"></em></button>
-    <button type="button" class="ds-item" data-tab="stats">${svg('barchart')}<span class="ds-l">Statistiques</span></button>
+    <button type="button" class="ds-item" data-tab="collection" data-tabs="digital sagas">${svg('disc')}<span class="ds-l">Collection</span><em data-count="collection"></em></button>
+    <button type="button" class="ds-item" data-tab="wishlist" data-tabs="releases">${svg('star')}<span class="ds-l">Wishlist</span><em data-count="wishlist"></em></button>
+    <button type="button" class="ds-item" data-tab="stats">${svg('barchart')}<span class="ds-l">Stats</span></button>
+    <button type="button" class="ds-item" data-space="installation" data-space-any="1">${svg('user')}<span class="ds-l">Mon espace</span></button>
    </nav>
-   <div class="ds-title">Formats</div>
-   <div class="ds-nav ds-formats">
-    <button type="button" class="ds-item small" data-format="4K UHD"><span class="ds-dot" style="background:#5fb0ff"></span><span class="ds-l">4K UHD</span><em data-count="4K UHD"></em></button>
-    <button type="button" class="ds-item small" data-format="Blu-ray 1080p"><span class="ds-dot" style="background:#a79bff"></span><span class="ds-l">Blu-ray</span><em data-count="Blu-ray 1080p"></em></button>
-    <button type="button" class="ds-item small" data-format="DVD"><span class="ds-dot" style="background:#f6c18a"></span><span class="ds-l">DVD</span><em data-count="DVD"></em></button>
-    <button type="button" class="ds-item small" data-case="Steelbook">${svg('package')}<span class="ds-l">Steelbooks</span><em data-count="Steelbook"></em></button>
-    <button type="button" class="ds-item small" data-ref="1"><span class="ds-ref-star"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg></span><span class="ds-l">Références</span><em data-count="refs"></em></button>
-   </div>
-   <button type="button" class="ds-value" data-tab="stats"><small>Valeur estimée</small><b data-value="estimated">—</b><span data-value="purchase"></span></button>
-   <div class="ds-title">Mon espace</div>
-   <div class="ds-nav ds-space">
-    <button type="button" class="ds-item small" data-space="installation">${svg('tv')}<span class="ds-l">Installation</span></button>
-    <button type="button" class="ds-item small" data-space="subscriptions">${svg('wallet')}<span class="ds-l">Abonnements</span></button>
-    <button type="button" class="ds-item small" data-space="options">${svg('settings')}<span class="ds-l">Options</span></button>
-   </div>
    <div class="ds-spacer"></div>
    <button type="button" class="ds-user" data-space="profile"><span class="ds-av" data-avatar>B</span><span><b data-user-name>Mon profil</b><small><i data-sync-dot></i><span data-sync-label>Synchronisé</span></small></span></button>`;
   const top = document.createElement('div');
@@ -17788,12 +17787,12 @@ async function refreshWholeCollection() {
   const tab = typeof currentTab !== 'undefined' ? currentTab : 'home';
   const format = document.getElementById('filterFormat')?.value || 'all';
   const caseValue = document.getElementById('filterCase')?.value || 'all';
-  side.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('on', !el.classList.contains('ds-value') && el.dataset.tab === tab && !(tab === 'collection' && (format !== 'all' || caseValue !== 'all'))));
+  side.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('on', !el.classList.contains('ds-value') && (el.dataset.tab === tab || (el.dataset.tabs || '').split(' ').includes(tab)) && !(tab === 'collection' && (format !== 'all' || caseValue !== 'all'))));
   side.querySelectorAll('[data-format]').forEach(el => el.classList.toggle('on', tab === 'collection' && el.dataset.format === format));
   side.querySelectorAll('[data-case]').forEach(el => el.classList.toggle('on', tab === 'collection' && el.dataset.case === caseValue));
   side.querySelectorAll('[data-ref]').forEach(el => el.classList.toggle('on', tab === 'collection' && typeof collectionRefFilter !== 'undefined' && collectionRefFilter));
   const space = typeof activeSpaceSection !== 'undefined' ? activeSpaceSection : '';
-  side.querySelectorAll('[data-space]').forEach(el => el.classList.toggle('on', tab === 'settings' && el.dataset.space === space));
+  side.querySelectorAll('[data-space]').forEach(el => el.classList.toggle('on', tab === 'settings' && (el.dataset.spaceAny || el.dataset.space === space)));
 
   // Compteurs et valeur
   const counts = {
@@ -17810,11 +17809,11 @@ async function refreshWholeCollection() {
    const n = counts[el.dataset.format || el.dataset.case] || 0;
    el.style.setProperty('--share', collection.length ? (n / collection.length).toFixed(3) : '0');
   });
-  side.querySelector('[data-tab="digital"]').style.display = counts.digital ? '' : 'none';
+  { const d = side.querySelector('[data-tab="digital"]'); if (d) d.style.display = counts.digital ? '' : 'none'; }
   let purchase = 0, estimated = 0;
   collection.forEach(m => { const t = calculateMovieTotals(m); purchase += t.totalPurchase; estimated += t.totalEstimated; });
-  side.querySelector('[data-value="estimated"]').textContent = euro(estimated || purchase);
-  side.querySelector('[data-value="purchase"]').textContent = purchase ? `${euro(purchase)} d’achats` : '';
+  { const v = side.querySelector('[data-value="estimated"]'); if (v) v.textContent = euro(estimated || purchase); }
+  { const v = side.querySelector('[data-value="purchase"]'); if (v) v.textContent = purchase ? `${euro(purchase)} d’achats` : ''; }
 
   // Profil et synchronisation
   const profile = (typeof profileData !== 'undefined' && profileData.profile) || {};
