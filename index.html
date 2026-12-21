@@ -8006,7 +8006,7 @@ body.theme-light .ck-g { color: #062a33; } body.theme-light .ck-g s { background
 .ck-bars i { display: block; width: 100%; border-radius: 4px; background: rgba(var(--rgb-accent), .35); }
 .ck-bars i.on { background: rgb(var(--rgb-accent)); }
 .ck-bars small { font-size: 9.5px; color: var(--v2-muted); }
-.ck-bars2 i { background: linear-gradient(180deg, #818cf8, rgba(129,140,248,.35)); }
+.ck-bars2 i { background: linear-gradient(180deg, #a79bff, rgba(167,155,255,.35)); }
 .ck-bars2 { gap: 3px; margin-bottom: 2px; }
 .ck-axr { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--v2-muted); margin-bottom: 4px; }
 .ck-sc circle { cursor: pointer; transition: r .15s; } .ck-sc circle.on { stroke: var(--v2-text); stroke-width: 2; r: 7; }
@@ -8062,7 +8062,7 @@ html.yr-lock, html.yr-lock body { overflow: hidden; }
 .yr-mo.is-top i { background: linear-gradient(0deg, rgb(59, 130, 246), rgb(var(--rgb-accent))); }
 .yr-mo b { order: -1; font-size: 10.5px; font-weight: 700; color: var(--v2-muted); min-height: 12px; } .yr-mo span { font-size: 10.5px; color: var(--v2-muted); }
 .yr-stk { display: flex; gap: 3px; height: 14px; margin: 12px 0 10px; border-radius: 8px; overflow: hidden; }
-.yr-f-k4 { background: #38bdf8; } .yr-f-bd { background: #818cf8; } .yr-f-dvd { background: #2dd4bf; } .yr-f-o { background: rgba(var(--rgb-neutral), .4); }
+.yr-f-k4 { background: linear-gradient(90deg, rgb(34, 211, 238), rgb(59, 130, 246)); } .yr-f-bd { background: linear-gradient(90deg, rgb(167, 139, 250), rgb(232, 121, 249)); } .yr-f-dvd { background: linear-gradient(90deg, rgb(251, 191, 36), rgb(251, 113, 133)); } .yr-f-o { background: rgba(var(--rgb-neutral), .4); }
 .yr-flegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; } .yr-flegend span { display: inline-flex; align-items: center; gap: 6px; } .yr-flegend span > i { width: 10px; height: 10px; border-radius: 3px; } .yr-flegend em { font-style: normal; color: var(--v2-muted); }
 .yr-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .yr-bar { display: grid; grid-template-columns: 110px 1fr 28px; align-items: center; gap: 10px; font-size: 13px; } .yr-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .yr-bar b { text-align: right; }
@@ -15623,7 +15623,7 @@ function ckEditionDate(m, e) { const d = new Date(e.purchaseDate ? e.purchaseDat
 function renderStatsVisual() {
  const box = document.getElementById('statsVisual'); if (!box) return;
  const eur = v => (Number(v) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
- const colorOf = k => ({ '4K UHD': '#38bdf8', 'Blu-ray': '#818cf8', 'Blu-ray 1080p': '#818cf8', 'DVD': '#2dd4bf' }[k] || 'rgba(var(--rgb-neutral),.45)');
+ const colorOf = k => (DESK_FORMATS.find(f => f[0] === k) || [, , 'rgba(var(--rgb-neutral),.45)'])[2];
  const eds = []; let est = 0, buy = 0;
  collection.forEach(m => (m.editions || []).forEach(e => { const b = parseFloat(e.purchasePrice) || 0, v = parseFloat(e.estimatedPrice) || 0; buy += b; est += v || b; eds.push({ m, e, b, v: v || b, d: ckEditionDate(m, e), k: deskFormatKey(e.format) }); }));
  eds.sort((a, b) => a.d - b.d);
@@ -15651,12 +15651,12 @@ function renderStatsVisual() {
  let discs = 0, steel = 0, boxes = 0; eds.forEach(({ e }) => { const c = normalizeDiscComposition(e.discComposition); discs += Object.values(c).reduce((t, n) => t + n, 0); if (/steel/i.test(e.editionType || '')) steel++; if (/coffret/i.test(e.editionType || '') || e.inBoxSet) boxes++; });
  const avg = eds.length ? buy / eds.length : 0;
  // Supports physiques (disques par type) et boîtiers
- const DT = { bluray4k: ['4K UHD', '#38bdf8'], bluray: ['Blu-ray', '#818cf8'], bluray3d: ['Blu-ray 3D', '#5eead4'], dvd: ['DVD', '#2dd4bf'], bonus: ['Bonus', 'rgba(var(--rgb-neutral),.55)'] };
+ const DT = { bluray4k: ['4K UHD', '#5fb0ff'], bluray: ['Blu-ray', '#a79bff'], bluray3d: ['Blu-ray 3D', '#7dd3c0'], dvd: ['DVD', '#f6c18a'], bonus: ['Bonus', 'rgba(var(--rgb-neutral),.55)'] };
  const dt = { bluray4k: 0, bluray: 0, bluray3d: 0, dvd: 0, bonus: 0 }; eds.forEach(({ e }) => { const c = normalizeDiscComposition(e.discComposition); Object.keys(dt).forEach(k => dt[k] += c[k] || 0); });
  const dtRows = Object.entries(dt).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
  const cases = {}; eds.forEach(({ e, k, b, v }) => { const t = e.editionType || 'Amaray'; const c = (cases[t] ||= { n: 0, f: {}, b: 0, nb: 0, v: 0 }); c.n++; c.f[k] = (c.f[k] || 0) + 1; if (b > 0) { c.b += b; c.nb++; } c.v += v || 0; });
  const caseRows = Object.entries(cases).sort((a, b) => b[1].n - a[1].n);
- const casePal = ['rgb(var(--rgb-accent))', '#818cf8', '#2dd4bf', '#38bdf8', '#34d399', '#a5b4fc', '#94a3b8'];
+ const casePal = ['rgb(var(--rgb-accent))', '#a79bff', '#f6c18a', '#5fb0ff', '#34d399', '#ff7aa8', '#c9c9cf'];
  let acc = 0; const donut = caseRows.map(([, v], i) => { const len = v.n / eds.length * 100, seg = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${casePal[Math.min(i, 6)]}" stroke-width="5.5" stroke-dasharray="${Math.max(0, len - .8).toFixed(2)} ${(100 - Math.max(0, len - .8)).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}"/>`; acc += len; return seg; }).join('');
  const steel4k = (cases.Steelbook?.f['4K UHD']) || 0;
  // Genres : nombre de films, part vue
@@ -15667,7 +15667,7 @@ function renderStatsVisual() {
  const dl = Array.isArray(typeof digitalLibrary !== 'undefined' ? digitalLibrary : null) ? digitalLibrary : [];
  const dlMovies = dl.filter(d => d.type === 'movie' && !/concert/i.test(d.sectionTitle || '')).length, dlShows = dl.filter(d => d.type === 'show').length, dlOther = dl.length - dlMovies - dlShows;
  const resOf = d => { const r = String(d.resolution || '').toLowerCase(); return /4k|2160/.test(r) ? '4K' : /1080/.test(r) ? '1080p' : /720/.test(r) ? '720p' : r ? 'SD' : 'Inconnue'; };
- const resC = { '4K': '#38bdf8', '1080p': '#818cf8', '720p': '#5eead4', SD: '#2dd4bf', Inconnue: 'rgba(var(--rgb-neutral),.3)' };
+ const resC = { '4K': '#5fb0ff', '1080p': '#a79bff', '720p': '#7dd3c0', SD: '#f6c18a', Inconnue: 'rgba(var(--rgb-neutral),.3)' };
  const res = {}; dl.forEach(d => { const k = resOf(d); res[k] = (res[k] || 0) + 1; });
  const resRows = Object.entries(res).sort((a, b) => b[1] - a[1]);
  const dlSize = dl.reduce((t, d) => t + (Number(d.fileSize) || 0), 0);
@@ -15678,7 +15678,7 @@ function renderStatsVisual() {
  const shops = {}; eds.forEach(({ e, b, k }) => { const n = (e.purchaseLocation || '').trim() || 'Non précisé'; const o = (shops[n] ||= { n: 0, b: 0, f: {} }); o.n++; o.b += b; o.f[k] = (o.f[k] || 0) + 1; });
  const shopRows = Object.entries(shops).sort((a, b) => (a[0] === 'Non précisé') - (b[0] === 'Non précisé') || b[1].n - a[1].n);
  const shopMax = Math.max(1, ...shopRows.map(r => r[1].n));
- const shopPal = ['rgb(var(--rgb-accent))', '#7dd3fc', '#818cf8', '#38bdf8', '#34d399', '#2dd4bf', '#94a3b8'];
+ const shopPal = ['rgb(var(--rgb-accent))', '#7dd3fc', '#a79bff', '#5fb0ff', '#34d399', '#f6c18a', '#c9c9cf'];
  // Réalisateurs et acteurs : films possédés, part vue, jaquettes
  const people = field => { const map = {}; collection.forEach(m => { const list = field === 'director' ? String(m.director || '').split(',') : (m.cast || []).slice(0, 5); list.map(x => String(x || '').trim()).filter(Boolean).forEach(n => (map[n] ||= []).push(m)); }); return Object.entries(map).filter(([, l]) => l.length > 1 || field === 'director').sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 6); };
  const initials = n => escapeHtml(n.split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase());
@@ -15716,7 +15716,7 @@ function renderStatsVisual() {
   <p class="ck-t"><i class="ck-dot"></i>Valeur de la collection${buy ? `<em class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : ''}${String(pct).replace('.', ',')} %</em>` : ''}</p>
   <div class="ck-herorow">
    <svg viewBox="0 0 150 92" class="ck-gauge" role="img" aria-label="Valeur ${eur(est)} pour ${eur(buy)} payés">
-    <defs><linearGradient id="ckg" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="rgb(var(--rgb-accent))"/></linearGradient></defs>
+    <defs><linearGradient id="ckg" x1="0" x2="1"><stop offset="0" stop-color="#5fb0ff"/><stop offset="1" stop-color="rgb(var(--rgb-accent))"/></linearGradient></defs>
     <path d="M15 82 A60 60 0 0 1 135 82" fill="none" stroke="rgba(var(--rgb-neutral),.1)" stroke-width="12" stroke-linecap="round"/>
     <path d="M15 82 A60 60 0 0 1 ${gx} ${gy}" fill="none" stroke="url(#ckg)" stroke-width="12" stroke-linecap="round"/>
     <path d="M75 16v7" stroke="rgba(var(--rgb-neutral),.35)" stroke-width="1.5"/>
@@ -15754,10 +15754,10 @@ function renderStatsVisual() {
    ${grid}
    <path d="${line('v')} L${X(pts.length - 1).toFixed(1)} 122 L5 122Z" fill="url(#ckva)"/>
    <path d="${line('v')}" fill="none" stroke="url(#ckvl)" stroke-width="2.6" stroke-linejoin="round"/>
-   <path d="${line('b')}" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 4"/>
+   <path d="${line('b')}" fill="none" stroke="#a79bff" stroke-width="2" stroke-dasharray="4 4"/>
    <g class="ck-tip" style="display:none"><line y1="8" y2="122" stroke="rgba(var(--rgb-neutral),.35)"/><circle r="4" fill="var(--v2-text)"/><rect y="2" width="84" height="36" rx="8" class="ck-tipbg"/><text class="ck-ax ck-tip1" y="16"></text><text class="ck-tipv ck-tip2" y="30"></text></g>
   </svg>
-  <p class="ck-leg"><span style="color:rgb(var(--rgb-accent))">━ valeur estimée</span><span style="color:#818cf8">┅ total payé</span><span class="ck-mu ck-r">${mLabel(pts[0].d)} → ${mLabel(pts[pts.length - 1].d)}</span></p></div>
+  <p class="ck-leg"><span style="color:rgb(var(--rgb-accent))">━ valeur estimée</span><span style="color:#a79bff">┅ total payé</span><span class="ck-mu ck-r">${mLabel(pts[0].d)} → ${mLabel(pts[pts.length - 1].d)}</span></p></div>
  <div class="ck-c ck-full ck-shops"><p class="ck-t"><i class="ck-dot"></i>Lieux d’achat<em>${shopRows.length} lieu${shopRows.length > 1 ? 'x' : ''}</em></p>
   <div class="ck-stk">${shopRows.map(([n, o], i) => `<i style="flex:${o.n};background:${n === 'Non précisé' ? 'rgba(var(--rgb-neutral),.18)' : shopPal[Math.min(i, 6)]}"></i>`).join('')}</div>
   ${shopRows[0] && shopRows[0][0] !== 'Non précisé' ? `<div class="ck-shoptop"><span class="ck-shopic">${escapeHtml(shopRows[0][0].slice(0, 1).toUpperCase())}</span><div><small>Boutique n°1</small><b>${escapeHtml(shopRows[0][0])}</b></div><div class="ck-r"><small>Part</small><b>${Math.round(shopRows[0][1].n / eds.length * 100)} %</b></div><div><small>Dépensé</small><b>${eur(shopRows[0][1].b)}</b></div></div>` : ''}
@@ -15803,7 +15803,7 @@ function renderStatsVisual() {
  try { ckGradients(box); } catch (e) { console.warn('dégradés stats', e); }
 }
 // Style « dégradés lumineux » : chaque couleur unie des stats devient un dégradé de sa teinte.
-const CK_GRAD = { '#38bdf8': ['rgb(34, 211, 238)', 'rgb(59, 130, 246)'], '#818cf8': ['rgb(167, 139, 250)', 'rgb(56, 189, 248)'], '#2dd4bf': ['rgb(14, 165, 233)', 'rgb(99, 102, 241)'], '#5eead4': ['rgb(94, 234, 212)', 'rgb(34, 211, 238)'], '#34d399': ['rgb(45, 212, 191)', 'rgb(34, 211, 238)'], '#7dd3fc': ['rgb(125, 211, 252)', 'rgb(129, 140, 248)'], '#a5b4fc': ['rgb(99, 102, 241)', 'rgb(165, 180, 252)'], '#94a3b8': ['rgb(212, 212, 216)', 'rgb(113, 113, 122)'], 'rgb(var(--rgb-accent))': ['rgb(var(--rgb-accent))', 'rgb(59, 130, 246)'] };
+const CK_GRAD = { '#5fb0ff': ['rgb(34, 211, 238)', 'rgb(59, 130, 246)'], '#a79bff': ['rgb(167, 139, 250)', 'rgb(232, 121, 249)'], '#f6c18a': ['rgb(251, 191, 36)', 'rgb(251, 113, 133)'], '#7dd3c0': ['rgb(94, 234, 212)', 'rgb(34, 211, 238)'], '#34d399': ['rgb(52, 211, 153)', 'rgb(34, 211, 238)'], '#7dd3fc': ['rgb(125, 211, 252)', 'rgb(129, 140, 248)'], '#ff7aa8': ['rgb(251, 113, 133)', 'rgb(244, 114, 182)'], '#c9c9cf': ['rgb(212, 212, 216)', 'rgb(113, 113, 122)'], 'rgb(var(--rgb-accent))': ['rgb(var(--rgb-accent))', 'rgb(59, 130, 246)'] };
 function ckGradients(box) {
  const re = /background:\s*(#[0-9a-f]{6}|rgb\(var\(--rgb-accent\)\))/i;
  box.querySelectorAll('.ck [style*="background"]').forEach(el => {
@@ -17841,7 +17841,7 @@ async function refreshWholeCollection() {
    q('seen').textContent = films.length ? Math.round(films.filter(m => m.seen).length / films.length * 100) + ' %' : '0 %';
    const eds = collection.flatMap(m => m.editions || []);
    q('steel').textContent = String(eds.filter(e => /steel/i.test(e.editionType || '')).length);
-   const F = [['4K UHD', '4K', '#38bdf8'], ['Blu-ray 1080p', 'Blu-ray', '#818cf8'], ['DVD', 'DVD', '#2dd4bf']].map(([k, l, c]) => [l, c, eds.filter(e => e.format === k).length]).filter(f => f[2]);
+   const F = [['4K UHD', '4K', '#5fb0ff'], ['Blu-ray 1080p', 'Blu-ray', '#a79bff'], ['DVD', 'DVD', '#f6c18a']].map(([k, l, c]) => [l, c, eds.filter(e => e.format === k).length]).filter(f => f[2]);
    const tot = F.reduce((t, f) => t + f[2], 0) || 1;
    q('fbar').innerHTML = F.map(f => `<i style="flex:${f[2]};background:${f[1]}"></i>`).join('');
    q('flegend').innerHTML = F.map(f => `<span><i style="background:${f[1]}"></i>${f[0]} <b>${Math.round(f[2] / tot * 100)} %</b></span>`).join('');
