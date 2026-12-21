@@ -8266,9 +8266,9 @@ html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main :is(*, *::before, *::after) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* Stats : une seule gamme neutre (gris → blanc) sur tous les appareils, quelle que soit la couleur du fond */
 /* Les jaquettes gardent leurs couleurs : le filtre s'applique aux blocs qui ne contiennent pas d'image. */
-:is(#statsVisual, #statsMore, #yearReview .yr-body, #deskSide .ds-mini) > :not(:has(img)), :is(#statsVisual, #statsMore, #yearReview .yr-body, #deskSide .ds-mini) :has(img) > :not(:has(img)):not(img) { filter: grayscale(1) contrast(1.04); }
+:is(#statsVisual, #statsMore, #yearReview .yr-body, #deskSide .ds-mini) > :not(:has(img)), :is(#statsVisual, #statsMore, #yearReview .yr-body, #deskSide .ds-mini) :has(img) > :not(:has(img)):not(img) { filter: grayscale(1) sepia(1) hue-rotate(168deg) saturate(3.2) brightness(1.06); }
 :is(#statsVisual, #statsMore, #yearReview .yr-body, #deskSide .ds-mini) :has(> img) { background-image: none !important; }
-:is(#statsVisual, #yearReview .yr-body) .ck-gmos > :has(img) { background: rgba(var(--rgb-neutral), .16) !important; }
+:is(#statsVisual, #yearReview .yr-body) .ck-gmos > :has(img) { background: linear-gradient(135deg, rgba(59, 130, 246, .55), rgba(14, 116, 144, .35)) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
