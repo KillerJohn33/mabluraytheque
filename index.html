@@ -8264,6 +8264,8 @@ html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast b { font-size: 13.5px; color: var(--v2-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* PC : rythme commun des transitions du rail (ouverture avec un léger délai, fermeture immédiate) */
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main :is(*, *::before, *::after) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.refs-tab { display: none !important; }
+html.desk-v2 .refs-tab { display: inline-flex !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -8510,9 +8512,10 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <div id="tabCollection" class="hidden space-y-4">
 <div id="collectionTopBars" class="space-y-2">
 <div class="choice-bar w-full tab-switcher" role="group" aria-label="Affichage de la collection">
-<button type="button" class="choice-option is-active" aria-pressed="true" disabled>Ma collection</button>
+<button type="button" id="collMainTab" onclick="openRefsView(false)" class="choice-option is-active" aria-pressed="true">Ma collection</button>
 <button type="button" onclick="switchTab('digital')" class="choice-option" aria-pressed="false">Digital</button>
 <button type="button" onclick="switchTab('sagas')" class="choice-option" aria-pressed="false">Sagas</button>
+<button type="button" onclick="openRefsView(true)" id="collRefsTab" class="choice-option refs-tab" aria-pressed="false">Références</button>
 </div>
 </div>
 
@@ -8636,6 +8639,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <button type="button" onclick="switchTab('collection')" class="choice-option" aria-pressed="false">Ma collection</button>
 <button type="button" onclick="switchTab('digital')" class="choice-option" aria-pressed="false">Digital</button>
 <button type="button" class="choice-option is-active" aria-pressed="true" disabled>Sagas</button>
+<button type="button" onclick="openRefsView(true)" class="choice-option refs-tab" aria-pressed="false">Références</button>
 </div>
 <div id="sagasBox"></div>
 </div>
@@ -8647,6 +8651,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <button type="button" onclick="switchTab('collection')" class="choice-option" aria-pressed="false">Ma collection</button>
 <button type="button" class="choice-option is-active" aria-pressed="true" disabled>Digital</button>
 <button type="button" onclick="switchTab('sagas')" class="choice-option" aria-pressed="false">Sagas</button>
+<button type="button" onclick="openRefsView(true)" class="choice-option refs-tab" aria-pressed="false">Références</button>
 </div>
 <div id="digitalOverviewBar" class="glass-card rounded-2xl ov-ring-card">
 <div id="digitalOverviewRing" class="ov-ring"><span><strong id="digitalMovieCountTop">0</strong><small>film<span id="digitalMoviePlural"></span></small></span></div>
@@ -11220,7 +11225,20 @@ async function toggleMovieRef(movieId, key) {
  if (!r?.success) { movie[key] = prev; mdv2KeepScroll(() => openMovieDetail(movie.id, true)); showToast('⚠️ Impossible d’enregistrer pour le moment.'); return; }
  renderCollection(); try { renderHomeRecent(); } catch (_) {}
 }
-function toggleRefFilter() { collectionRefFilter = !collectionRefFilter; document.documentElement.classList.toggle('filters-on-r', collectionRefFilter); renderCollection(); showToast(collectionRefFilter ? 'Seules les références image / son sont affichées' : 'Toute la collection est affichée'); }
+// PC : onglet « Références » à côté de Sagas (films marqués référence image ou son)
+function syncRefTabs() {
+ const main = document.getElementById('collMainTab'), refs = document.getElementById('collRefsTab');
+ if (!main || !refs) return;
+ main.classList.toggle('is-active', !collectionRefFilter); main.setAttribute('aria-pressed', String(!collectionRefFilter));
+ refs.classList.toggle('is-active', collectionRefFilter); refs.setAttribute('aria-pressed', String(collectionRefFilter));
+}
+function openRefsView(on) {
+ collectionRefFilter = !!on;
+ document.documentElement.classList.toggle('filters-on-r', collectionRefFilter);
+ if (currentTab !== 'collection') switchTab('collection');
+ renderCollection(); syncRefTabs();
+}
+function toggleRefFilter() { collectionRefFilter = !collectionRefFilter; document.documentElement.classList.toggle('filters-on-r', collectionRefFilter); renderCollection(); syncRefTabs(); showToast(collectionRefFilter ? 'Seules les références image / son sont affichées' : 'Toute la collection est affichée'); }
 
 // Bouton unique « Filtrer » (téléphone/iPad) : regroupe toutes les options de la page Collection / Digital
 function openFilterSheet() {
