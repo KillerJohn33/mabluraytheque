@@ -8206,11 +8206,11 @@ html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,
 /* Barre latérale PC « rail compact » : icônes seules, s'ouvre au survol par-dessus le contenu (ordinateur uniquement). */
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body { --side: 76px; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide { width: 76px !important; padding: 18px 12px 14px !important; overflow-x: hidden !important; white-space: nowrap; transition: width 320ms cubic-bezier(.22, .8, .3, 1); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide { width: 76px !important; padding: 18px 12px 14px !important; overflow-x: hidden !important; white-space: nowrap; transition: width var(--rb-dur) var(--rb-ease) var(--rb-delay); }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:is(:hover, :has(:focus-visible)) { width: 264px !important; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main { transform-origin: 100% 0; transition: transform 320ms cubic-bezier(.22, .8, .3, 1); will-change: transform; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main { transform-origin: 100% 0; transition: transform var(--rb-dur) var(--rb-ease) var(--rb-delay); will-change: transform; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body:has(#deskSide:is(:hover, :has(:focus-visible))) > main { transform: scale(var(--rb-scale, .86)); }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskTop { transition: left 320ms cubic-bezier(.22, .8, .3, 1); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskTop { transition: left var(--rb-dur) var(--rb-ease) var(--rb-delay); }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body:has(#deskSide:is(:hover, :has(:focus-visible))) #deskTop { left: 264px !important; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide > * { width: 240px; flex-shrink: 0; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-spacer { flex: 1 0 16px; }
@@ -8224,7 +8224,7 @@ html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-title { padding-top: 10px !important; padding-bottom: 4px !important; font-size: 0 !important; border-top: 1px solid rgba(var(--rgb-accent), .14); margin: 8px 8px 0; width: 36px; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-value { height: 0; margin: 0 !important; padding: 0 !important; overflow: hidden; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-brand { color: transparent; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-nav { clip-path: inset(0 0 0 0 round 12px); transition: clip-path 320ms cubic-bezier(.22, .8, .3, 1); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-nav { clip-path: inset(0 0 0 0 round 12px); transition: clip-path var(--rb-dur) var(--rb-ease) var(--rb-delay); }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-nav { clip-path: inset(0 calc(100% - 52px) 0 0 round 12px); }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item[data-format]::after, html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item[data-case]::after { transition: opacity .2s; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) :is(.ds-item[data-format], .ds-item[data-case])::after { opacity: 0; }
@@ -8257,6 +8257,33 @@ html.desk-v2 #sagasBox .saga-it { width: 96px; }
 html.desk-v2 #sagasBox .saga-it span { font-size: 12px; }
 html.desk-v2 #sagasBox .saga-sum b { font-size: 26px; }
 html.desk-v2 #sagasBox .saga-sum small { font-size: 13px; }
+/* PC : mini-stats visibles quand la barre est dépliée */
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mini { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; transition: opacity 280ms ease 160ms, transform 420ms cubic-bezier(.2, .85, .25, 1) 120ms; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-mini { opacity: 0; transform: translateX(-10px); pointer-events: none; transition-duration: 120ms, 200ms; transition-delay: 0ms, 0ms; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mv { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 0; border-radius: 18px; text-align: left; cursor: pointer; font-family: inherit; color: var(--v2-text); background: linear-gradient(135deg, rgba(var(--rgb-accent), .22), rgba(var(--rgb-accent), .06)); box-shadow: inset 0 0 0 1px rgba(var(--rgb-accent), .22); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mv small { font-size: 12px; color: var(--v2-muted); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mv b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mv span { font-size: 12px; font-weight: 700; color: var(--v2-muted); } html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mv span.up { color: var(--v2-green, #34d399); } html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mv span.down { color: var(--v2-red, #f87171); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mk > div { padding: 10px 6px; border-radius: 14px; text-align: center; background: rgba(var(--rgb-neutral), .07); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mk b { display: block; font-size: 17px; font-weight: 800; color: var(--v2-text); font-variant-numeric: tabular-nums; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mk small { font-size: 11px; color: var(--v2-muted); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mf { padding: 12px; border-radius: 14px; background: rgba(var(--rgb-neutral), .07); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mfbar { display: flex; gap: 3px; height: 8px; border-radius: 8px; overflow: hidden; } html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mfbar i { border-radius: 8px; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mfl { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: 11.5px; color: var(--v2-muted); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mfl span { display: inline-flex; align-items: center; gap: 5px; } html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mfl i { width: 7px; height: 7px; border-radius: 50%; } html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mfl b { color: var(--v2-text); font-weight: 700; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px; background: rgba(var(--rgb-neutral), .07); cursor: pointer; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast:empty { display: none; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast img { width: 34px; height: 50px; object-fit: cover; border-radius: 7px; flex: none; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast span { display: flex; flex-direction: column; min-width: 0; } html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast small { font-size: 11px; color: var(--v2-muted); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast b { font-size: 13.5px; color: var(--v2-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* PC : rythme commun des transitions du rail (ouverture avec un léger délai, fermeture immédiate) */
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body { --rb-dur: 420ms; --rb-ease: cubic-bezier(.2, .85, .25, 1); --rb-delay: 0ms; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body:has(#deskSide:is(:hover, :has(:focus-visible))) { --rb-delay: 90ms; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide { will-change: width; contain: layout style; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main { backface-visibility: hidden; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main :is(*, *::before, *::after) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide :is(.ds-l, em, .ds-title, .ds-user > span) { transition: opacity 220ms ease var(--rb-delay) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -14282,7 +14309,9 @@ async function loadReleases(force = false, { silent = false } = {}) {
  if (!silent) renderReleases();
  if ((fresh && !force) || releasesLoading || !navigator.onLine) return;
  releasesLoading = true; releasesError = false;
- if (!silent) renderReleases();
+ // Pas de second rendu si une liste est déjà affichée : la mise à jour se fait en arrière-plan.
+ const hadItems = releasesItems.length > 0, before = hadItems ? JSON.stringify(releasesItems) : '';
+ if (!silent && !hadItems) renderReleases();
  try {
   const response = await fetch('/api/dvdfr?mode=releases');
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -14297,7 +14326,8 @@ async function loadReleases(force = false, { silent = false } = {}) {
   releasesError = true;
  } finally {
   releasesLoading = false;
-  if (currentTab === 'releases') preserveAppScroll(() => renderReleases());
+  const changed = !hadItems || (releasesError ? false : JSON.stringify(releasesItems) !== before);
+  if (currentTab === 'releases') { if (changed) preserveAppScroll(() => renderReleases()); }
   else updateReleasesBadge();
  }
 }
@@ -17727,6 +17757,12 @@ async function refreshWholeCollection() {
     <button type="button" class="ds-item" data-tab="stats">${svg('barchart')}<span class="ds-l">Stats</span></button>
     <button type="button" class="ds-item" data-space="installation" data-space-any="1">${svg('user')}<span class="ds-l">Mon espace</span></button>
    </nav>
+   <div class="ds-mini" aria-hidden="true">
+    <button type="button" class="ds-mv" data-tab="stats"><small>Valeur estimée</small><b data-mini="value">—</b><span data-mini="gain"></span></button>
+    <div class="ds-mk"><div><b data-mini="films">0</b><small>films</small></div><div><b data-mini="seen">0 %</b><small>vus</small></div><div><b data-mini="steel">0</b><small>steelbooks</small></div></div>
+    <div class="ds-mf"><div class="ds-mfbar" data-mini="fbar"></div><div class="ds-mfl" data-mini="flegend"></div></div>
+    <div class="ds-mlast" data-mini="last"></div>
+   </div>
    <div class="ds-spacer"></div>
    <button type="button" class="ds-user" data-space="profile"><span class="ds-av" data-avatar>B</span><span><b data-user-name>Mon profil</b><small><i data-sync-dot></i><span data-sync-label>Synchronisé</span></small></span></button>`;
   const top = document.createElement('div');
@@ -17814,6 +17850,25 @@ async function refreshWholeCollection() {
   collection.forEach(m => { const t = calculateMovieTotals(m); purchase += t.totalPurchase; estimated += t.totalEstimated; });
   { const v = side.querySelector('[data-value="estimated"]'); if (v) v.textContent = euro(estimated || purchase); }
   { const v = side.querySelector('[data-value="purchase"]'); if (v) v.textContent = purchase ? `${euro(purchase)} d’achats` : ''; }
+  // Mini-stats de la barre dépliée
+  { const q = k => side.querySelector(`[data-mini="${k}"]`); if (q('value')) {
+   q('value').textContent = euro(estimated || purchase);
+   const gain = estimated && purchase ? estimated - purchase : 0;
+   q('gain').textContent = gain ? `${gain > 0 ? '+' : '−'}${euro(Math.abs(gain))} vs payé` : (purchase ? `${euro(purchase)} payés` : '');
+   q('gain').className = gain > 0 ? 'up' : gain < 0 ? 'down' : '';
+   const films = collection.filter(m => !isSeries(m));
+   q('films').textContent = String(films.length);
+   q('seen').textContent = films.length ? Math.round(films.filter(m => m.seen).length / films.length * 100) + ' %' : '0 %';
+   const eds = collection.flatMap(m => m.editions || []);
+   q('steel').textContent = String(eds.filter(e => /steel/i.test(e.editionType || '')).length);
+   const F = [['4K UHD', '4K', '#5fb0ff'], ['Blu-ray 1080p', 'Blu-ray', '#a79bff'], ['DVD', 'DVD', '#f6c18a']].map(([k, l, c]) => [l, c, eds.filter(e => e.format === k).length]).filter(f => f[2]);
+   const tot = F.reduce((t, f) => t + f[2], 0) || 1;
+   q('fbar').innerHTML = F.map(f => `<i style="flex:${f[2]};background:${f[1]}"></i>`).join('');
+   q('flegend').innerHTML = F.map(f => `<span><i style="background:${f[1]}"></i>${f[0]} <b>${Math.round(f[2] / tot * 100)} %</b></span>`).join('');
+   const last = [...collection].sort((a, b) => String(b.addedAt || '').localeCompare(String(a.addedAt || '')))[0];
+   q('last').innerHTML = last ? `<img src="${safeImageUrl(last.poster)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span><small>Dernier ajout</small><b>${escapeHtml(last.title || '')}</b></span>` : '';
+   q('last').onclick = last ? () => openMovieDetail(last.id) : null;
+  } }
 
   // Profil et synchronisation
   const profile = (typeof profileData !== 'undefined' && profileData.profile) || {};
