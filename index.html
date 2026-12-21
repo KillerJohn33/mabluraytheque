@@ -7527,12 +7527,11 @@ body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text
 .mdv2-cds { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .mdv2-cd { --c: rgb(var(--rgb-accent)); position: relative; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, rgb(var(--rgb-bg)) 0 2.5px, var(--c) 3px 4.5px, transparent 5px 6.5px, rgba(var(--rgb-neutral), .18) 7px); box-shadow: inset 0 0 0 1.5px var(--c); opacity: .95; }
 .mdv2-cd-k4 { --c: rgb(95, 176, 255); } .mdv2-cd-bd { --c: rgb(167, 155, 255); } .mdv2-cd-dvd { --c: rgb(246, 193, 138); } .mdv2-cd-bn { --c: rgba(var(--rgb-neutral), .6); }
-.mdv2-shop { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 14px 16px; border-radius: 16px; background: rgba(var(--rgb-accent), .12); }
-.mdv2-shop > i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .16); }
-.mdv2-shop svg { width: 22px; height: 22px; }
-.mdv2-shop small { display: block; font-size: 12px; color: var(--v2-muted, #9aa0a8); }
-.mdv2-shop b { display: block; font-size: 20px; font-weight: 750; letter-spacing: -.01em; line-height: 1.2; }
-.mdv2-shop span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--v2-muted, #9aa0a8); }
+.mdv2-shop { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 14px; border-radius: 18px; background: linear-gradient(120deg, rgba(var(--rgb-accent), .14), rgba(59, 130, 246, .08)); box-shadow: inset 0 0 0 1px rgba(var(--rgb-accent), .22); }
+.mdv2-shopic { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; font-size: 24px; font-weight: 850; color: #fff; background: linear-gradient(135deg, rgb(var(--rgb-accent)), rgb(59, 130, 246)); }
+.mdv2-shopt { flex: 1; min-width: 0; } .mdv2-shopt small, .mdv2-shopd small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--v2-muted, #9aa0a8); }
+.mdv2-shopt b { display: block; margin-top: 2px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mdv2-shopd { flex: none; text-align: right; padding-left: 14px; border-left: 1px solid rgba(var(--rgb-neutral), .12); } .mdv2-shopd b { display: block; margin-top: 2px; font-size: 14px; font-weight: 700; }
 .mdv2-refresh { display: flex; justify-content: center; margin: 22px 0 6px; }
 .mdv2-refresh button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 0; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--v2-muted, #9aa0a8); background: rgba(var(--rgb-neutral), .06); box-shadow: none; cursor: pointer; }
 .mdv2-refresh button:active { background: rgba(var(--rgb-accent), .14); color: rgb(var(--rgb-accent)); }
@@ -11052,7 +11051,7 @@ function mdv2Html(movie) {
    ${plex ? kv('Plex', 'Disponible' + (plexQualityLabel(plex) ? ' · ' + plexQualityLabel(plex) : '')) : ''}
   </div>
   <div class="mdv2-sec ${on('prix')}" data-sec="prix"><h3>Données personnelles</h3>
-   ${ed.purchaseLocation ? `<div class="mdv2-shop"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><small>Acheté chez</small><b>${escapeHtml(ed.purchaseLocation)}</b>${date ? `<span>le ${escapeHtml(date)}</span>` : ''}</div></div>` : ''}
+   ${ed.purchaseLocation ? `<div class="mdv2-shop"><span class="mdv2-shopic" aria-hidden="true">${escapeHtml(ed.purchaseLocation.trim().slice(0, 1).toUpperCase())}</span><div class="mdv2-shopt"><small>Acheté chez</small><b>${escapeHtml(ed.purchaseLocation)}</b></div>${date ? `<div class="mdv2-shopd"><small>Le</small><b>${escapeHtml(date)}</b></div>` : ''}</div>` : ''}
    <div class="mdv2-big"><b>${mdv2Money(buy)}</b><span>${'payé' + (!ed.purchaseLocation && date ? ' le ' + escapeHtml(date) : '')}</span></div>
    <div class="mdv2-vals"><div><small>Valeur estimée</small><b>${mdv2Money(est)}</b></div><div><small>Plus-value</small><b class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${mdv2Money(Math.abs(gain))}</b></div></div>
    ${eds.length > 1 ? `<div class="mdv2-edprices">${eds.map((e, i) => { const b = parseFloat(e.purchasePrice) || 0, v = parseFloat(e.estimatedPrice) || 0; return `<button type="button" class="${i === mdv2EditionIdx ? 'is-active' : ''}" onclick="mdv2PickEdition(${idArg}, ${i})"><span><strong>${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</strong><small>${escapeHtml([e.format, e.editionType].filter(Boolean).join(' · '))}</small></span><b>${mdv2Money(b)}<small>${v ? 'valeur ' + mdv2Money(v) : ''}</small></b></button>`; }).join('')}</div>` : ''}
