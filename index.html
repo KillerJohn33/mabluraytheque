@@ -6793,7 +6793,6 @@ html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #searchSection #
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #searchSection #batchScanPanel,
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body label:has(#uiV2Toggle) { display: none !important; }
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #tabWishlist .wishlist-card-tag { display: none !important; }
-html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) body #collectionQuickChips #collectionSagaToggle { margin-left: auto; }
 /* Barre latérale en bleu dégradé (thèmes sombre et clair) */
 html:is(.desk-v2,#dk1):is(.desk-v2,#dk2):is(.desk-v2,#dk3) #deskSide {
   background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 45%, #1e3a8a 100%) !important;
@@ -8210,29 +8209,11 @@ html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,
 html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,#sp3) #statsVisual .ck > .ck-tops { order: 7; grid-column: 1 / -1; }
 /* Barre latérale PC « rail compact » : icônes seules, s'ouvre au survol par-dessus le contenu (ordinateur uniquement). */
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body { --side: 76px; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide { width: 76px !important; padding: 18px 12px 14px !important; overflow-x: hidden !important; white-space: nowrap; transition: width var(--rb-dur) var(--rb-ease) var(--rb-delay); }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:is(:hover, :has(:focus-visible)) { width: 264px !important; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main { transform-origin: 100% 0; transition: transform var(--rb-dur) var(--rb-ease) var(--rb-delay); will-change: transform; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body:has(#deskSide:is(:hover, :has(:focus-visible))) > main { transform: scale(var(--rb-scale, .86)); }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskTop { transition: left var(--rb-dur) var(--rb-ease) var(--rb-delay); }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body:has(#deskSide:is(:hover, :has(:focus-visible))) #deskTop { left: 264px !important; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide > * { width: 240px; flex-shrink: 0; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-spacer { flex: 1 0 16px; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-brand { padding: 4px 9px 20px !important; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item { padding: 0 14px !important; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item.small .ds-dot { margin: 0 4px !important; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-user { padding: 8px 4px !important; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide :is(.ds-l, em, .ds-title, .ds-user > span, .ds-value) { transition: opacity .2s; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) :is(.ds-l, em, .ds-title, .ds-user > span, .ds-value) { opacity: 0; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-value { pointer-events: none; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-title { padding-top: 10px !important; padding-bottom: 4px !important; font-size: 0 !important; border-top: 1px solid rgba(var(--rgb-accent), .14); margin: 8px 8px 0; width: 36px; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-value { height: 0; margin: 0 !important; padding: 0 !important; overflow: hidden; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-brand { color: transparent; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-nav { clip-path: inset(0 0 0 0 round 12px); transition: clip-path var(--rb-dur) var(--rb-ease) var(--rb-delay); }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-nav { clip-path: inset(0 calc(100% - 52px) 0 0 round 12px); }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item[data-format]::after, html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-item[data-case]::after { transition: opacity .2s; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) :is(.ds-item[data-format], .ds-item[data-case])::after { opacity: 0; }
 }
 /* PC : statistiques sans espace vide */
 html.desk-v2:is(.desk-v2,#sd1):is(.desk-v2,#sd2):is(.desk-v2,#sd3):is(.desk-v2,#sd4):is(.desk-v2,#sd5) #statsVisual .ck > .ck-works { grid-column: 1 / -1; }
@@ -8264,7 +8245,6 @@ html.desk-v2 #sagasBox .saga-sum b { font-size: 26px; }
 html.desk-v2 #sagasBox .saga-sum small { font-size: 13px; }
 /* PC : mini-stats visibles quand la barre est dépliée */
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mini { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; transition: opacity 280ms ease 160ms, transform 420ms cubic-bezier(.2, .85, .25, 1) 120ms; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:not(:hover):not(:has(:focus-visible)) .ds-mini { opacity: 0; transform: translateX(-10px); pointer-events: none; transition-duration: 120ms, 200ms; transition-delay: 0ms, 0ms; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mv { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 0; border-radius: 18px; text-align: left; cursor: pointer; font-family: inherit; color: var(--v2-text); background: linear-gradient(135deg, rgba(var(--rgb-accent), .22), rgba(var(--rgb-accent), .06)); box-shadow: inset 0 0 0 1px rgba(var(--rgb-accent), .22); }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mv small { font-size: 12px; color: var(--v2-muted); }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mv b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
@@ -8283,12 +8263,7 @@ html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast span { display: flex; flex-direction: column; min-width: 0; } html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast small { font-size: 11px; color: var(--v2-muted); }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast b { font-size: 13.5px; color: var(--v2-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* PC : rythme commun des transitions du rail (ouverture avec un léger délai, fermeture immédiate) */
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body { --rb-dur: 420ms; --rb-ease: cubic-bezier(.2, .85, .25, 1); --rb-delay: 0ms; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body:has(#deskSide:is(:hover, :has(:focus-visible))) { --rb-delay: 90ms; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide { will-change: width; contain: layout style; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main { backface-visibility: hidden; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main :is(*, *::before, *::after) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide :is(.ds-l, em, .ds-title, .ds-user > span) { transition: opacity 220ms ease var(--rb-delay) !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -8561,7 +8536,6 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <button type="button" onclick="setQuickFormatFilter('4K UHD')" data-quick-format="4K UHD" class="quick-chip">4K UHD</button>
 <button type="button" onclick="setQuickFormatFilter('Blu-ray 1080p')" data-quick-format="Blu-ray 1080p" class="quick-chip">Blu-ray</button>
 <button type="button" onclick="setQuickFormatFilter('DVD')" data-quick-format="DVD" class="quick-chip">DVD</button>
-<button type="button" id="collectionSagaToggle" onclick="toggleCollectionGrouping()" aria-pressed="false" class="quick-chip quick-chip-saga ml-auto"><span class="icon-inline w-3 h-3" data-icon="clapper"></span> Sagas</button>
 </div>
 </div>
 <div id="collectionFilterPanel" class="hidden space-y-3">
@@ -18160,10 +18134,6 @@ async function refreshWholeCollection() {
   });
  }, { passive: true });
 })();
-</script>
-<script>
-/* Rail PC : facteur de réduction de l'écran principal quand la barre s'ouvre (76 → 264 px). */
-(() => { const set = () => { const w = window.innerWidth; document.documentElement.style.setProperty('--rb-scale', w > 400 ? ((w - 264) / (w - 76)).toFixed(4) : '1'); }; set(); window.addEventListener('resize', set, { passive: true }); })();
 </script>
 </body>
 </html>
