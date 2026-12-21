@@ -13601,7 +13601,7 @@ if (bulkMode) {
   card.setAttribute('aria-pressed', String(selected));
   card.insertAdjacentHTML('beforeend', `<span class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full flex items-center justify-center border ${selected ? 'bg-cyan-400 text-black border-cyan-300' : 'bg-black/75 text-white border-white/60'}" aria-hidden="true">${selected ? '✓' : ''}</span>`);
 }
- if (!m.isWishlist && plexMatchFor(m)) { const flag = document.createElement('span'); flag.className = 'plex-flag'; flag.textContent = 'PLEX'; flag.title = 'Aussi dans Plex'; card.appendChild(flag); }
+ if (!m.isWishlist && !(collectionRefFilter && (m.refImage || m.refSound)) && plexMatchFor(m)) { const flag = document.createElement('span'); flag.className = 'plex-flag'; flag.textContent = 'PLEX'; flag.title = 'Aussi dans Plex'; card.appendChild(flag); }
 fragment.appendChild(card);
 });
 return fragment;
