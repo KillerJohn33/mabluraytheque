@@ -9489,7 +9489,9 @@ let profileData = { equipment: [], projects: [], subscriptions: [], plex: {}, pr
 let editingEquipmentId = null;
 let editingSubscriptionId = null;
 let collectionViewMode = 'grid';
-let collectionGroupBySaga = localStorage.getItem('collection_group_saga') === '1';
+// Regroupement par saga retiré : les sagas ont leur propre onglet. La collection s'affiche toujours film par film.
+let collectionGroupBySaga = false;
+try { localStorage.removeItem('collection_group_saga'); } catch (_) {}
 let wishlistViewMode = ['grid','list','shelf'].includes(localStorage.getItem('wishlist_view_mode')) ? localStorage.getItem('wishlist_view_mode') : 'grid';
 let html5QrcodeScanner = null;
 let barcodeScanBusy = false;
@@ -11230,7 +11232,6 @@ function openFilterSheet() {
   opts.push({ icon: 'filter', label: 'Filtres et tri', hint: 'Format, type, tri, affichage…', run: () => { const p = document.getElementById('collectionFilterPanel'); if (p?.classList.contains('hidden')) toggleCollectionFilters(); p?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   const inc = document.getElementById('incompleteQuickBtn');
   if (inc && !inc.classList.contains('hidden')) opts.push({ icon: 'alert', label: 'À compléter', hint: `${document.getElementById('incompleteQuickCount')?.textContent || 0} film(s) avec des infos manquantes`, run: () => toggleIncompleteQuick() });
-  opts.push({ icon: 'clapper', label: collectionGroupBySaga ? 'Ne plus regrouper par saga' : 'Regrouper par saga', hint: collectionGroupBySaga ? 'Regroupement activé' : 'Regroupement désactivé', run: () => toggleCollectionGrouping() });
   opts.push({ icon: 'star', label: collectionRefFilter ? 'Afficher toute la collection' : 'Références image / son', hint: collectionRefFilter ? 'Filtre Références actif' : 'Seulement les films marqués ★ ou ♪', run: () => toggleRefFilter() });
   opts.push({ icon: 'list', label: 'Sélectionner', hint: 'Modifier plusieurs films à la fois', run: () => toggleBulkMode() });
  }
