@@ -8211,9 +8211,10 @@ html:is(.is-ipad,#sp1):is(.is-ipad,#sp2):is(.is-ipad,#sp3) #statsVisual .ck > .c
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body { --side: 76px; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide { width: 76px !important; padding: 18px 12px 14px !important; overflow-x: hidden !important; white-space: nowrap; transition: width 320ms cubic-bezier(.22, .8, .3, 1); }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide:is(:hover, :focus-within) { width: 264px !important; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body:has(#deskSide:is(:hover, :focus-within)) { --side: 264px; }
-html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main { transition: margin-left 320ms cubic-bezier(.22, .8, .3, 1); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main { transform-origin: 100% 0; transition: transform 320ms cubic-bezier(.22, .8, .3, 1); will-change: transform; }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body:has(#deskSide:is(:hover, :focus-within)) > main { transform: scale(var(--rb-scale, .86)); }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskTop { transition: left 320ms cubic-bezier(.22, .8, .3, 1); }
+html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body:has(#deskSide:is(:hover, :focus-within)) #deskTop { left: 264px !important; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide > * { width: 240px; flex-shrink: 0; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-spacer { flex: 1 0 16px; }
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-brand { padding: 4px 9px 20px !important; }
@@ -18090,6 +18091,10 @@ async function refreshWholeCollection() {
   });
  }, { passive: true });
 })();
+</script>
+<script>
+/* Rail PC : facteur de réduction de l'écran principal quand la barre s'ouvre (76 → 264 px). */
+(() => { const set = () => { const w = window.innerWidth; document.documentElement.style.setProperty('--rb-scale', w > 400 ? ((w - 264) / (w - 76)).toFixed(4) : '1'); }; set(); window.addEventListener('resize', set, { passive: true }); })();
 </script>
 </body>
 </html>
