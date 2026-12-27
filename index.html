@@ -8266,6 +8266,9 @@ html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main :is(*, *::before, *::after) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .refs-tab { display: none !important; }
 html.desk-v2 .refs-tab { display: inline-flex !important; }
+.mdv2-imdb { margin: 14px 0 0 8px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 5px; border-radius: 999px; background: #f5c518; color: #000; font: 800 15px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; vertical-align: top; }
+.mdv2-imdb b { padding: 5px 7px; border-radius: 999px; background: #000; color: #f5c518; font-size: 11px; font-weight: 900; letter-spacing: .02em; }
+.mdv2-imdb small { margin-left: -3px; font-size: 11px; font-weight: 700; opacity: .65; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -11097,7 +11100,7 @@ function mdv2Html(movie) {
  const facts = [movie.imdbUserRating ? ['IMDb', String(movie.imdbUserRating).replace('.', ',')] : null, movie.voteAverage > 0 ? ['TMDB', movie.voteAverage.toFixed(1).replace('.', ',')] : null, movie.runtime ? ['Durée', formatRuntime(movie.runtime)] : null, year ? ['Sortie', year] : null].filter(Boolean).slice(0, 3);
  const mdv2Editing = !!movieDetailEditMode && !movie.isWishlist;
  const mdv2ViewBody = () => `<div class="mdv2-body">
-  <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
+  <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Édition</h3>
    ${eds.length > 1 ? `<div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, i) => `<button type="button" class="choice-option ${i === mdv2EditionIdx ? 'is-active' : ''}" aria-pressed="${i === mdv2EditionIdx}" onclick="mdv2PickEdition(${idArg}, ${i})">${escapeHtml(e.title || e.format || 'Édition ' + (i + 1))}</button>`).join('')}</div>` : ''}
    <div class="mdv2-ed">${editionCaseHtml(movie, ed)}<div><b>${escapeHtml(ed.title || 'Édition')}</b><p>${[publisher, ed.editionType, ed.format].filter(Boolean).map(escapeHtml).join(' · ')}</p></div></div>
    <p class="mdv2-h"><span>Image</span>${refBtn('refImage', !!movie.refImage, '<svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>', 'g')}</p>
@@ -11106,7 +11109,7 @@ function mdv2Html(movie) {
    ${tracks.length ? tracks.map(t => `<div class="mdv2-trk"><span>${escapeHtml(t.lang)}</span><em class="mdv2-ch">${escapeHtml(t.ch)}</em>${mdv2Badges(t.codec) ? `<b class="mdv2-kvb">${mdv2Badges(t.codec)}</b>` : `<b class="mdv2-trk-txt">${escapeHtml(t.codec)}</b>`}</div>`).join('') : '<p class="mdv2-empty">Pistes son non renseignées. Touchez « Modifier » pour les ajouter.</p>'}
    ${subs ? `<p class="mdv2-h"><span>Sous-titres</span></p>${kv('Langues', subs)}` : ''}
   </div>
-  <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>${series ? 'La série' : 'Le film'}</h3>
+  <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>Détails</h3>
    ${movie.overview ? `<p class="mdv2-syn">${escapeHtml(movie.overview)}</p>` : ''}
    ${facts.length ? `<div class="mdv2-facts">${facts.map(([k, v]) => `<div><small>${k}</small><b>${escapeHtml(v)}</b></div>`).join('')}</div>` : ''}
    ${cast.length ? `<p class="mdv2-h"><span>Casting</span></p><div class="mdv2-cast">${cast.map(n => `<span data-actor="${escapeHtml(String(n))}"><i>${escapeHtml(String(n).split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase())}</i>${escapeHtml(n)}</span>`).join('')}</div>` : ''}
@@ -11129,11 +11132,11 @@ function mdv2Html(movie) {
  <header class="mdv2-hero">
   <div class="mdv2-acts">${movie.isWishlist ? `<button type="button" class="mdv2-act ${movie.preordered ? 'is-seen' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="Précommande">${ic('package', 'w-4 h-4')}<span class="mdv2-lbl">${movie.preordered ? 'Précommandé' : 'Précommander'}</span></button><button type="button" class="mdv2-act" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-4 h-4')}<span class="mdv2-lbl">Acheté</span></button>` : ''}<button type="button" class="mdv2-act${mdv2Editing ? ' is-done' : ''}" onclick="toggleMovieDetailEdit(this)" title="${mdv2Editing ? 'Terminer les modifications' : 'Modifier la fiche'}">${mdv2Editing ? '✓' : ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">${mdv2Editing ? 'Terminer' : 'Modifier'}</span></button></div>
   <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
-  ${movie.isWishlist ? '' : `<button type="button" class="mdv2-seen ${movie.seen ? 'is-on' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${movie.seen ? '✓ Vu' : 'Non vu'}</button>`}
+  ${movie.isWishlist ? '' : `<button type="button" class="mdv2-seen ${movie.seen ? 'is-on' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${movie.seen ? '✓ Vu' : 'Non vu'}</button>`}${!movie.isWishlist && movie.imdbUserRating != null && movie.imdbUserRating !== '' && !isNaN(movie.imdbUserRating) ? `<span class="mdv2-imdb" title="Ma note IMDb"><b>IMDb</b>${escapeHtml(String(movie.imdbUserRating).replace('.', ','))}<small>/10</small></span>` : ''}
   ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg> Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
  </header>
  <div class="mdv2-bar">
-  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="mdv2Go(this,'film')">${series ? 'Série' : 'Film'}</button><button type="button" class="${on('prix')}" onclick="mdv2Go(this,'prix')">Données personnelles</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
+  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="mdv2Go(this,'tech')">Édition</button><button type="button" class="${on('film')}" onclick="mdv2Go(this,'film')">Détails</button><button type="button" class="${on('prix')}" onclick="mdv2Go(this,'prix')">Données personnelles</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
  </div>
  ${mdv2Editing ? mdv2EditBody(movie, ed, eds, idArg) : mdv2ViewBody()}
 </section>`;
@@ -11152,7 +11155,7 @@ function mdv2EditBody(movie, ed, eds, idArg) {
  const edBar = `<div class="mdv2-eds-edit"><div class="mdv2-eds choice-bar" role="group" aria-label="Éditions">${eds.map((e, k) => `<button type="button" class="choice-option ${k === i ? 'is-active' : ''}" aria-pressed="${k === i}" onclick="mdv2PickEdition(${idArg}, ${k})">${escapeHtml(e.title || e.format || 'Édition ' + (k + 1))}</button>`).join('')}</div><button type="button" class="mdv2-addb" onclick="addEditionToMovie(${idArg})" title="Ajouter une édition" aria-label="Ajouter une édition">+</button></div>`;
  const box = ed.inBoxSet || ed.boxSet?.title;
  return `<div class="mdv2-body">
-  <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
+  <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Édition</h3>
    ${edBar}
    <div class="mdv2-ed">${editionCaseHtml(movie, ed)}<div class="mdv2-ed-f"><small>Nom de l’édition</small>${E('title', ed.title, 'text', 'Édition Standard')}</div>${eds.length > 1 ? `<button type="button" class="mdv2-delb" onclick="removeEdition(${idArg}, ${i})" title="Supprimer cette édition" aria-label="Supprimer cette édition">${ic('trash', 'w-4 h-4')}</button>` : ''}</div>
    <p class="mdv2-h"><span>Image</span></p>
@@ -11173,7 +11176,7 @@ function mdv2EditBody(movie, ed, eds, idArg) {
    <label class="mdv2-f mdv2-switch"><span>Incluse dans un coffret</span><input type="checkbox" ${box ? 'checked' : ''} onchange="toggleEditionBoxSet(${idArg}, ${i}, this.checked)"><i aria-hidden="true"></i></label>
    ${box ? `${`<label class="mdv2-f"><span>Nom du coffret</span><input type="text" value="${escapeHtml(ed.boxSet?.title || '')}" onchange="updateEditionBoxSetField(${idArg}, ${i}, 'title', this.value)"></label>`}` : ''}
   </div>
-  <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>${series ? 'La série' : 'Le film'}</h3>
+  <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>Détails</h3>
    <p class="mdv2-note">Les informations ${series ? 'de la série' : 'du film'} (synopsis, casting, genres) viennent de TMDB : utilisez « Actualiser les infos » pour les mettre à jour.</p>
    <label class="mdv2-f"><span>Sortie Blu-ray FR</span><input type="date" value="${escapeHtml(movie.blurayReleaseDateFR || '')}" onchange="updateBlurayDate(${idArg}, this.value)"></label>
   </div>
@@ -14091,7 +14094,7 @@ function renderDigitalDetail(item, extra = {}) {
   <p class="mdv2-refline"><span class="c">${isShow ? 'Série' : 'Film'} · Plex${item.sectionTitle ? ' · ' + escapeHtml(item.sectionTitle) : ''}</span></p></div>
  </header>
  <div class="mdv2-bar">
-  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="digitalDetailTab='tech';mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="digitalDetailTab='film';mdv2Go(this,'film')">${isShow ? 'Série' : 'Film'}</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
+  <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="digitalDetailTab='tech';mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="digitalDetailTab='film';mdv2Go(this,'film')">Détails</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
  </div>
  <div class="mdv2-body">
   <div class="mdv2-sec ${on('tech')}" data-sec="tech"><h3>Technique</h3>
@@ -14103,7 +14106,7 @@ function renderDigitalDetail(item, extra = {}) {
    <p class="mdv2-h"><span>Fichier</span></p>
    ${kv('Conteneur', item.container ? String(item.container).toUpperCase() : '')}${kv('Taille', item.fileSize ? formatDigitalSize(item.fileSize) : '')}${kv('Durée', item.duration ? formatRuntime(item.duration) : '')}${kv('Bibliothèque', item.sectionTitle)}${kv('Ajouté sur Plex', item.addedAt ? new Date(item.addedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '')}
   </div>
-  <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>${isShow ? 'La série' : 'Le film'}</h3>
+  <div class="mdv2-sec ${on('film')}" data-sec="film"><h3>Détails</h3>
    ${extra.overview ? `<p class="mdv2-syn">${escapeHtml(extra.overview)}</p>` : ''}
    ${facts.length ? `<div class="mdv2-facts">${facts.map(([k, v]) => `<div><small>${k}</small><b>${escapeHtml(v)}</b></div>`).join('')}</div>` : ''}
    ${cast.length ? `<p class="mdv2-h"><span>Casting</span></p><div class="mdv2-cast">${cast.map(n => `<span data-actor="${escapeHtml(String(n))}"><i>${escapeHtml(String(n).split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase())}</i>${escapeHtml(n)}</span>`).join('')}</div>` : ''}
