@@ -8264,8 +8264,9 @@ html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body #deskSide .ds-mlast b { font-size: 13.5px; color: var(--v2-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* PC : rythme commun des transitions du rail (ouverture avec un léger délai, fermeture immédiate) */
 html.desk-v2:is(.desk-v2,#rb1):is(.desk-v2,#rb2):is(.desk-v2,#rb3):is(.desk-v2,#rb4):is(.desk-v2,#rb5):is(.desk-v2,#rb6):is(.desk-v2,#rb7):is(.desk-v2,#rb8):is(.desk-v2,#rb9):is(.desk-v2,#rb10) body > main :is(*, *::before, *::after) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-.refs-tab { display: none !important; }
-html.desk-v2 .refs-tab { display: inline-flex !important; }
+.tab-switcher:has(.refs-tab) { overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+.tab-switcher:has(.refs-tab)::-webkit-scrollbar { display: none; }
+.tab-switcher:has(.refs-tab) > .choice-option { flex: none; white-space: nowrap; }
 .mdv2-imdb { margin: 14px 0 0 8px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(0,0,0,.22); color: #fff; font: 700 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; vertical-align: top; }
 .mdv2-imdb b { color: #f5c518; font-size: 12px; font-weight: 800; }
 .mdv2-imdb small { margin-left: -3px; font-size: 11px; font-weight: 600; opacity: .55; }
@@ -8287,6 +8288,7 @@ body.theme-light .mdv2-imdb b { color: #b38a00; }
 html.is-ipad #ipadSpaceNav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .imdb-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
 .imdb-tip { margin: 0; padding: 10px 12px; border-radius: 14px; font-size: 11.5px; line-height: 1.45; color: var(--v2-text); background: rgba(245, 197, 24, .12); box-shadow: inset 0 0 0 1px rgba(245, 197, 24, .28); }
+#deskHome .nh-tabs[hidden] { display: none !important; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -8534,10 +8536,11 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <div id="tabCollection" class="hidden space-y-4">
 <div id="collectionTopBars" class="space-y-2">
 <div class="choice-bar w-full tab-switcher" role="group" aria-label="Affichage de la collection">
-<button type="button" id="collMainTab" onclick="openRefsView(false)" class="choice-option is-active" aria-pressed="true">Ma collection</button>
+<button type="button" id="collMainTab" onclick="setCollectionView('all')" class="choice-option is-active" aria-pressed="true">Ma collection</button>
 <button type="button" onclick="switchTab('digital')" class="choice-option" aria-pressed="false">Digital</button>
 <button type="button" onclick="switchTab('sagas')" class="choice-option" aria-pressed="false">Sagas</button>
-<button type="button" onclick="openRefsView(true)" id="collRefsTab" class="choice-option refs-tab" aria-pressed="false">Références</button>
+<button type="button" onclick="setCollectionView('unseen')" id="collUnseenTab" class="choice-option refs-tab" aria-pressed="false">À voir</button>
+<button type="button" onclick="setCollectionView('refs')" id="collRefsTab" class="choice-option refs-tab" aria-pressed="false">Références</button>
 </div>
 </div>
 
@@ -8661,7 +8664,8 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <button type="button" onclick="switchTab('collection')" class="choice-option" aria-pressed="false">Ma collection</button>
 <button type="button" onclick="switchTab('digital')" class="choice-option" aria-pressed="false">Digital</button>
 <button type="button" class="choice-option is-active" aria-pressed="true" disabled>Sagas</button>
-<button type="button" onclick="openRefsView(true)" class="choice-option refs-tab" aria-pressed="false">Références</button>
+<button type="button" onclick="setCollectionView('unseen')" class="choice-option refs-tab" aria-pressed="false">À voir</button>
+<button type="button" onclick="setCollectionView('refs')" class="choice-option refs-tab" aria-pressed="false">Références</button>
 </div>
 <div id="sagasBox"></div>
 </div>
@@ -8673,7 +8677,8 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <button type="button" onclick="switchTab('collection')" class="choice-option" aria-pressed="false">Ma collection</button>
 <button type="button" class="choice-option is-active" aria-pressed="true" disabled>Digital</button>
 <button type="button" onclick="switchTab('sagas')" class="choice-option" aria-pressed="false">Sagas</button>
-<button type="button" onclick="openRefsView(true)" class="choice-option refs-tab" aria-pressed="false">Références</button>
+<button type="button" onclick="setCollectionView('unseen')" class="choice-option refs-tab" aria-pressed="false">À voir</button>
+<button type="button" onclick="setCollectionView('refs')" class="choice-option refs-tab" aria-pressed="false">Références</button>
 </div>
 <div id="digitalOverviewBar" class="glass-card rounded-2xl ov-ring-card">
 <div id="digitalOverviewRing" class="ov-ring"><span><strong id="digitalMovieCountTop">0</strong><small>film<span id="digitalMoviePlural"></span></small></span></div>
@@ -11261,18 +11266,20 @@ async function toggleMovieRef(movieId, key) {
  renderCollection(); try { renderHomeRecent(); } catch (_) {}
 }
 // PC : onglet « Références » à côté de Sagas (films marqués référence image ou son)
+let collectionUnseenFilter = false;
 function syncRefTabs() {
- const main = document.getElementById('collMainTab'), refs = document.getElementById('collRefsTab');
- if (!main || !refs) return;
- main.classList.toggle('is-active', !collectionRefFilter); main.setAttribute('aria-pressed', String(!collectionRefFilter));
- refs.classList.toggle('is-active', collectionRefFilter); refs.setAttribute('aria-pressed', String(collectionRefFilter));
+ const view = collectionRefFilter ? 'refs' : collectionUnseenFilter ? 'unseen' : 'all';
+ [['collMainTab', 'all'], ['collUnseenTab', 'unseen'], ['collRefsTab', 'refs']].forEach(([id, v]) => { const b = document.getElementById(id); if (b) { b.classList.toggle('is-active', view === v); b.setAttribute('aria-pressed', String(view === v)); } });
 }
-function openRefsView(on) {
- collectionRefFilter = !!on;
+// Onglets de la collection : Ma collection · À voir (non vus) · Références (image ou son)
+function setCollectionView(view) {
+ collectionRefFilter = view === 'refs';
+ collectionUnseenFilter = view === 'unseen';
  document.documentElement.classList.toggle('filters-on-r', collectionRefFilter);
  if (currentTab !== 'collection') switchTab('collection');
  renderCollection(); syncRefTabs();
 }
+function openRefsView(on) { setCollectionView(on ? 'refs' : 'all'); }
 function toggleRefFilter() { collectionRefFilter = !collectionRefFilter; document.documentElement.classList.toggle('filters-on-r', collectionRefFilter); renderCollection(); syncRefTabs(); showToast(collectionRefFilter ? 'Seules les références image / son sont affichées' : 'Toute la collection est affichée'); }
 
 // Bouton unique « Filtrer » (téléphone/iPad) : regroupe toutes les options de la page Collection / Digital
@@ -13300,7 +13307,7 @@ function nhTonightHTML(unseen) {
  const first = reel[0];
  return `<div class="nh-bento">
   <div class="nh-wheel"><small>Que regarder ?</small><div class="nh-reel"><div id="nhReel">${first ? `<img src="${safeImageUrl(first.poster)}" alt="">` : ''}</div></div><strong id="nhReelTitle">${first ? escapeHtml(first.title) : ''}</strong><button type="button" class="nh-spin" onclick="nhSpin()">🎲 Lancer</button></div>
-  <button type="button" class="nh-mini" onclick="setDeskHomeTab('unseen')"><small>À voir</small><b>${unseen.length} film${unseen.length > 1 ? 's' : ''}</b><small>${mins ? `≈ ${Math.round(mins / 60)} h de visionnage` : '&nbsp;'}</small></button>
+  <button type="button" class="nh-mini" onclick="setCollectionView('unseen')"><small>À voir</small><b>${unseen.length} film${unseen.length > 1 ? 's' : ''}</b><small>${mins ? `≈ ${Math.round(mins / 60)} h de visionnage` : '&nbsp;'}</small></button>
   ${ev ? `<button type="button" class="nh-mini" onclick='openMovieDetail(${JSON.stringify(ev.movieId)})'><small>Prochaine sortie</small><b style="color:rgb(var(--rgb-accent))">${days ? `J-${days}` : 'Aujourd’hui'}</b><small>${escapeHtml(ev.title)}</small></button>`
    : `<button type="button" class="nh-mini" onclick="nhSpin(true)"><small>Moins de 2 h</small><b>${short.length} film${short.length > 1 ? 's' : ''}</b><small>Pour une soirée courte</small></button>`}
  </div>`;
@@ -13331,7 +13338,8 @@ function renderDeskHome() {
  if (!box) { box = document.createElement('section'); box.id = 'deskHome'; box.setAttribute('aria-label', 'Accueil'); tab.before(box); }
  const eur = v => (Number(v) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
  const sorted = [...collection].sort((a, b) => new Date(b.addedAt || 0) - new Date(a.addedAt || 0));
- const tabs = [['home', 'Accueil'], ['unseen', 'À voir'], ['refs', 'Références']];
+ deskHomeTab = 'home';
+ const tabs = [];
  const grid = list => `<div class="nh-grid">${list}</div>`;
  const SEC_ICONS = { 'Derniers ajouts': 'clapper', 'En chiffres': 'barchart', 'Progression': 'trend', 'À regarder ce soir': 'dice', 'Mes références image & son': 'star', 'Sur Plex': 'tv' };
  const sec = (title, link, body, cls = '', count = '') => `<section class="nh-sec ${cls}"><div class="nh-sechead"><h2>${SEC_ICONS[title] ? `<span class="nh-secic" aria-hidden="true">${svgMarkup(SEC_ICONS[title])}</span>` : ''}${title}${count !== '' ? `<em class="nh-seccount">${count}</em>` : ''}</h2>${link || ''}</div>${body}</section>`;
@@ -13356,11 +13364,11 @@ function renderDeskHome() {
    + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow, '', sorted.length)
    + sec('En chiffres', lk('Statistiques', "switchTab('stats')"), (() => { const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, n]) => t + n, 0); const others = rows.filter(([k]) => !/4K/i.test(k)); return `<div class="nh-fpills nh-kpis"><button type="button" onclick="switchTab('stats')"><b>${editions}</b><small>éditions</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est || buy)}</b><small>valeur</small></button><button type="button" onclick="switchTab('stats')"><b>${steel}</b><small>Steelbook${steel > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b style="color:#5fb0ff">${k4}</b><small>4K UHD</small></button>${others.map(([k, n, c]) => `<button type="button" onclick="switchTab('stats')"><b style="color:${c}">${n}</b><small>${escapeHtml(k)}</small></button>`).join('')}</div>`; })())
    + sec('Progression', '', nhProgressHTML(editions, steel, rows))
-   + (unseen.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setDeskHomeTab('unseen')"), nhTonightHTML(unseen)) : '')
-   + (refs.length ? sec('Mes références image & son', lk('Toutes', "setDeskHomeTab('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`, '', refs.length) : '')
+   + (unseen.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setCollectionView('unseen')"), nhTonightHTML(unseen)) : '')
+   + (refs.length ? sec('Mes références image & son', lk('Toutes', "setCollectionView('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`, '', refs.length) : '')
    + digRow;
  }
- box.innerHTML = `<nav class="nh-tabs" aria-label="Accueil">${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav>${body}`;
+ box.innerHTML = `<nav class="nh-tabs" aria-label="Accueil"${tabs.length ? '' : ' hidden'}>${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav>${body}`;
  requestAnimationFrame(() => { const a = box.querySelector('.nh-tabs .is-active'), ink = box.querySelector('.nh-ink'); if (a && ink) { ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft}px)`; } });
 }
 function pickRandomMovie() {
@@ -13857,6 +13865,7 @@ renderCollectionOverview();
 
 let filtered = [...collection];
 if (collectionRefFilter) filtered = filtered.filter(m => m.refImage || m.refSound);
+if (collectionUnseenFilter) filtered = filtered.filter(m => !m.seen);
 const mediaTypeFilter = document.getElementById('filterMediaType')?.value || 'all';
 const formatFilter = document.getElementById('filterFormat').value;
 const seenFilter = document.getElementById('filterSeen').value;
