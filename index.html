@@ -8280,6 +8280,11 @@ body.theme-light .mdv2-imdb b { color: #b38a00; }
 .imdb-steps b { font-size: 13px; color: var(--v2-text); } .imdb-steps small { font-size: 11.5px; color: var(--v2-muted); line-height: 1.4; }
 .imdb-import.is-drop { box-shadow: inset 0 0 0 2px #f5c518 !important; }
 .opt-group { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; margin: 6px 4px -4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--v2-muted); }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+ html:not(.is-ipad) #spacePersonalSection:not(.mobile-expanded) { display: none !important; }
+ html:not(.is-ipad) #spacePersonalSection.mobile-expanded { display: block !important; }
+}
+html.is-ipad #ipadSpaceNav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -8379,6 +8384,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <button type="button" data-space-target="profile" onclick="openSpaceSection('profile')" role="menuitem"><span class="icon-inline w-4 h-4" data-icon="user"></span><span><strong>Mon profil</strong><small>Photo, nom et statistiques</small></span></button>
 <button type="button" data-space-target="installation" onclick="openSpaceSection('installation')" role="menuitem"><span class="icon-inline w-4 h-4" data-icon="tv"></span><span><strong>Mon installation</strong><small>Équipements et compatibilités</small></span></button>
 <button type="button" data-space-target="subscriptions" onclick="openSpaceSection('subscriptions')" role="menuitem"><span class="icon-inline w-4 h-4" data-icon="wallet"></span><span><strong>Mes abonnements</strong><small>Streaming, internet, mobile</small></span></button>
+<button type="button" data-space-target="personal" onclick="openSpaceSection('personal')" role="menuitem"><span class="icon-inline w-4 h-4" data-icon="star"></span><span><strong>Données personnelles</strong><small>Notes IMDb</small></span></button>
 <button type="button" data-space-target="options" onclick="openSpaceSection('options')" role="menuitem"><span class="icon-inline w-4 h-4" data-icon="settings"></span><span><strong>Options</strong><small>Préférences, données et services</small></span></button>
 </div>
 </div>
@@ -8857,6 +8863,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <button type="button" data-ipad-space-target="profile" onclick="openSpaceSection('profile')"><span class="icon-inline w-4 h-4" data-icon="user"></span><span>Profil</span></button>
 <button type="button" data-ipad-space-target="installation" onclick="openSpaceSection('installation')"><span class="icon-inline w-4 h-4" data-icon="tv"></span><span>Installation</span></button>
 <button type="button" data-ipad-space-target="subscriptions" onclick="openSpaceSection('subscriptions')"><span class="icon-inline w-4 h-4" data-icon="wallet"></span><span>Abonnements</span></button>
+<button type="button" data-ipad-space-target="personal" onclick="openSpaceSection('personal')"><span class="icon-inline w-4 h-4" data-icon="star"></span><span>Données perso</span></button>
 <button type="button" data-ipad-space-target="options" onclick="openSpaceSection('options')"><span class="icon-inline w-4 h-4" data-icon="settings"></span><span>Options</span></button>
 </nav>
 
@@ -8989,13 +8996,12 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <div class="installation-total"><span><span class="icon-inline w-4 h-4" data-icon="tag"></span> Coût mensuel total</span><strong id="subscriptionMonthlyTotal">0,00 €</strong></div>
 </div>
 
-<button id="mobileOptionsToggle" type="button" class="mobile-installation-toggle" onclick="toggleMobileOptions()" aria-expanded="false" aria-controls="spaceOptionsHeading">
-<span class="flex items-center gap-2 min-w-0"><span class="icon-inline w-4 h-4" data-icon="settings"></span><span class="font-bold">Options</span></span>
+<button id="mobilePersonalToggle" type="button" class="mobile-installation-toggle" onclick="toggleMobilePersonal()" aria-expanded="false" aria-controls="spacePersonalSection">
+<span class="flex items-center gap-2 min-w-0"><span class="icon-inline w-4 h-4" data-icon="star"></span><span class="font-bold">Données personnelles</span></span>
 <span class="mobile-installation-chevron icon-inline w-4 h-4" data-icon="chevronright"></span>
 </button>
-<div id="spaceOptionsHeading" class="space-options-panel flex items-center gap-2 px-1 pt-1"><span class="icon-chip chip-sm" data-icon="settings"></span><div><h3 class="text-sm font-bold text-white">Options de l’application</h3><p class="text-[11px] text-gray-400">Préférences, synchronisation, sauvegardes et configuration.</p></div></div>
-<p class="space-options-panel opt-group">Données personnelles</p>
-<div class="modern-panel space-options-panel p-4 md:p-5 space-y-3 imdb-import" ondragover="event.preventDefault();this.classList.add('is-drop')" ondragleave="this.classList.remove('is-drop')" ondrop="event.preventDefault();this.classList.remove('is-drop');if(event.dataTransfer.files.length)importImdbRatings({target:{files:event.dataTransfer.files,value:''}})">
+<div id="spacePersonalSection">
+<div class="modern-panel p-4 md:p-5 space-y-3 imdb-import" ondragover="event.preventDefault();this.classList.add('is-drop')" ondragleave="this.classList.remove('is-drop')" ondrop="event.preventDefault();this.classList.remove('is-drop');if(event.dataTransfer.files.length)importImdbRatings({target:{files:event.dataTransfer.files,value:''}})">
 <div class="flex items-center gap-2">
 <span class="icon-chip" data-icon="star"></span>
 <div>
@@ -9004,8 +9010,8 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 </div>
 </div>
 <ol class="imdb-steps">
-<li><span>1</span><div><b>Ouvrez vos notes sur IMDb</b><small>Connectez-vous si besoin, puis touchez « ⋯ » ou « Exporter » en haut de la liste.</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/list/ratings" target="_blank" rel="noopener">Ouvrir mes notes IMDb ↗</a></div></li>
-<li><span>2</span><div><b>Téléchargez le fichier</b><small>IMDb prépare le fichier en quelques secondes dans la page « Exports ». Téléchargez ratings.csv.</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/exports/" target="_blank" rel="noopener">Ouvrir mes exports IMDb ↗</a></div></li>
+<li><span>1</span><div><b>Ouvrez vos notes sur IMDb</b><small>Connectez-vous, puis touchez « ⋯ » à côté de « Évaluations » et choisissez « Exporter ». Sur téléphone, l'export n'apparaît qu'en <b>version ordinateur</b> du site (menu du navigateur › « Site pour ordinateur »).</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/list/ratings" target="_blank" rel="noopener">Ouvrir mes notes IMDb ↗</a></div></li>
+<li><span>2</span><div><b>Téléchargez le fichier</b><small>IMDb prépare le fichier (de quelques secondes à quelques minutes) puis l'ajoute à la page « Mes exports », aussi accessible par votre profil › « Exports ». Rechargez la page si elle est vide, puis téléchargez le fichier .csv.</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/exports/" target="_blank" rel="noopener">Ouvrir mes exports IMDb ↗</a></div></li>
 <li><span>3</span><div><b>Importez-le ici</b><small>Choisissez le fichier, ou glissez-le sur ce cadre depuis un ordinateur.</small>
 <label class="app-action app-action-amber w-full px-3 py-2.5 text-xs cursor-pointer">
 <span class="icon-inline w-3.5 h-3.5" data-icon="upload"></span><span>Importer ratings.csv</span>
@@ -9014,7 +9020,12 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 </ol>
 <p class="text-[10px] text-gray-500">La correspondance se fait par l'identifiant IMDb du film, pas par le titre. Vous pouvez réimporter à tout moment : les notes sont simplement mises à jour.</p>
 </div>
-
+</div>
+<button id="mobileOptionsToggle" type="button" class="mobile-installation-toggle" onclick="toggleMobileOptions()" aria-expanded="false" aria-controls="spaceOptionsHeading">
+<span class="flex items-center gap-2 min-w-0"><span class="icon-inline w-4 h-4" data-icon="settings"></span><span class="font-bold">Options</span></span>
+<span class="mobile-installation-chevron icon-inline w-4 h-4" data-icon="chevronright"></span>
+</button>
+<div id="spaceOptionsHeading" class="space-options-panel flex items-center gap-2 px-1 pt-1"><span class="icon-chip chip-sm" data-icon="settings"></span><div><h3 class="text-sm font-bold text-white">Options de l’application</h3><p class="text-[11px] text-gray-400">Préférences, synchronisation, sauvegardes et configuration.</p></div></div>
 <div class="modern-panel space-options-panel p-4 md:p-5 space-y-3">
 <button id="syncStatus" onclick="syncAllData()" class="w-full flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 text-gray-400" title="Synchroniser maintenant">
 <span class="flex items-center gap-2"><span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-gray-500"></span><span class="text-xs font-bold text-white">Synchronisation cloud</span></span>
@@ -11853,6 +11864,15 @@ applyStaticIcons();
 }
 
 // --- NAVIGATION ET TABS ---
+function toggleMobilePersonal(forceOpen) {
+ const section = document.getElementById('spacePersonalSection');
+ const button = document.getElementById('mobilePersonalToggle');
+ if (!section || !button) return;
+ const open = typeof forceOpen === 'boolean' ? forceOpen : !section.classList.contains('mobile-expanded');
+ section.classList.toggle('mobile-expanded', open);
+ button.setAttribute('aria-expanded', String(open));
+ if (open) setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+}
 function toggleMobileProfile(forceOpen) {
  const section = document.getElementById('spaceProfileSection');
  const button = document.getElementById('mobileProfileToggle');
@@ -11884,7 +11904,7 @@ function toggleMobileOptions(forceOpen) {
 }
 
 function applySpaceSection(section = 'installation') {
- activeSpaceSection = ['options', 'subscriptions', 'profile'].includes(section) ? section : 'installation';
+ activeSpaceSection = ['options', 'subscriptions', 'profile', 'personal'].includes(section) ? section : 'installation';
  const desktop = document.documentElement.classList.contains('is-ipad') || window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches;
  const profile = document.getElementById('spaceProfileSection');
  const installation = document.getElementById('spaceInstallationSection');
@@ -11894,6 +11914,7 @@ function applySpaceSection(section = 'installation') {
  const showInstallation = !desktop || activeSpaceSection === 'installation';
  const showSubscriptions = !desktop || activeSpaceSection === 'subscriptions';
  const showOptions = !desktop || activeSpaceSection === 'options';
+ const showPersonal = !desktop || activeSpaceSection === 'personal';
  const isIPad = document.documentElement.classList.contains('is-ipad');
  const applyVisibility = (el, show) => {
   if (!el) return;
@@ -11906,6 +11927,7 @@ function applySpaceSection(section = 'installation') {
  applyVisibility(profile, showProfile);
  applyVisibility(installation, showInstallation);
  applyVisibility(subscriptions, showSubscriptions);
+ applyVisibility(document.getElementById('spacePersonalSection'), showPersonal);
  optionPanels.forEach(panel => applyVisibility(panel, showOptions));
  document.querySelectorAll('#spaceSubmenu [data-space-target]').forEach(button => {
   button.classList.toggle('is-active', button.dataset.spaceTarget === activeSpaceSection);
@@ -11918,7 +11940,7 @@ function applySpaceSection(section = 'installation') {
 }
 
 function openSpaceSection(section) {
- activeSpaceSection = ['options', 'subscriptions', 'profile'].includes(section) ? section : 'installation';
+ activeSpaceSection = ['options', 'subscriptions', 'profile', 'personal'].includes(section) ? section : 'installation';
  switchTab('settings');
  applySpaceSection(activeSpaceSection);
  if (document.documentElement.classList.contains('is-ipad') || window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches) {
@@ -17759,7 +17781,7 @@ async function refreshWholeCollection() {
  const svg = name => (typeof svgMarkup === 'function' ? svgMarkup(name) : '');
  const isDesk = () => document.documentElement.classList.contains('desk-v2');
  const TITLES = { home: 'Accueil', collection: 'Collection', wishlist: 'Wishlist', releases: 'Sorties', digital: 'Numérique', stats: 'Statistiques', settings: 'Mon espace' };
- const SPACE = { profile: 'Mon profil', installation: 'Mon installation', subscriptions: 'Mes abonnements', options: 'Options' };
+ const SPACE = { profile: 'Mon profil', installation: 'Mon installation', subscriptions: 'Mes abonnements', personal: 'Données personnelles', options: 'Options' };
  const euro = value => (Number(value) || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 
  function build() {
