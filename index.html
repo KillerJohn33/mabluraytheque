@@ -8285,6 +8285,8 @@ body.theme-light .mdv2-imdb b { color: #b38a00; }
  html:not(.is-ipad) #spacePersonalSection.mobile-expanded { display: block !important; }
 }
 html.is-ipad #ipadSpaceNav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.imdb-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.imdb-tip { margin: 0; padding: 10px 12px; border-radius: 14px; font-size: 11.5px; line-height: 1.45; color: var(--v2-text); background: rgba(245, 197, 24, .12); box-shadow: inset 0 0 0 1px rgba(245, 197, 24, .28); }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -9009,9 +9011,10 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <p class="text-[11px] text-gray-400">Récupérez vos notes IMDb en 3 étapes.</p>
 </div>
 </div>
+<p class="imdb-tip">L'application IMDb ne permet pas d'exporter. Le plus simple : faites ces étapes sur un ordinateur. Sur téléphone, si le lien ouvre l'application IMDb, touchez « Copier le lien » puis collez-le dans la barre d'adresse de Safari (ou Chrome) et demandez le « site pour ordinateur ».</p>
 <ol class="imdb-steps">
-<li><span>1</span><div><b>Ouvrez vos notes sur IMDb</b><small>Connectez-vous, puis touchez « ⋯ » à côté de « Évaluations » et choisissez « Exporter ». Sur téléphone, l'export n'apparaît qu'en <b>version ordinateur</b> du site (menu du navigateur › « Site pour ordinateur »).</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/list/ratings" target="_blank" rel="noopener">Ouvrir mes notes IMDb ↗</a></div></li>
-<li><span>2</span><div><b>Téléchargez le fichier</b><small>IMDb prépare le fichier (de quelques secondes à quelques minutes) puis l'ajoute à la page « Mes exports », aussi accessible par votre profil › « Exports ». Rechargez la page si elle est vide, puis téléchargez le fichier .csv.</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/exports/" target="_blank" rel="noopener">Ouvrir mes exports IMDb ↗</a></div></li>
+<li><span>1</span><div><b>Ouvrez vos notes sur IMDb</b><small>Connectez-vous, puis touchez « ⋯ » à côté de « Évaluations » et choisissez « Exporter ». Sur téléphone, l'export n'apparaît qu'en <b>version ordinateur</b> du site (menu du navigateur › « Site pour ordinateur »).</small><div class="imdb-links"><a class="app-action px-3 py-2 text-xs" href="https://www.imdb.com/list/ratings" target="_blank" rel="noopener">Ouvrir ↗</a><button type="button" class="app-action px-3 py-2 text-xs" onclick="copyImdbLink('https://www.imdb.com/list/ratings', this)">Copier le lien</button></div></div></li>
+<li><span>2</span><div><b>Téléchargez le fichier</b><small>IMDb prépare le fichier (de quelques secondes à quelques minutes) puis l'ajoute à la page « Mes exports », aussi accessible par votre profil › « Exports ». Rechargez la page si elle est vide, puis téléchargez le fichier .csv.</small><div class="imdb-links"><a class="app-action px-3 py-2 text-xs" href="https://www.imdb.com/exports/" target="_blank" rel="noopener">Ouvrir ↗</a><button type="button" class="app-action px-3 py-2 text-xs" onclick="copyImdbLink('https://www.imdb.com/exports/', this)">Copier le lien</button></div></div></li>
 <li><span>3</span><div><b>Importez-le ici</b><small>Choisissez le fichier, ou glissez-le sur ce cadre depuis un ordinateur.</small>
 <label class="app-action app-action-amber w-full px-3 py-2.5 text-xs cursor-pointer">
 <span class="icon-inline w-3.5 h-3.5" data-icon="upload"></span><span>Importer ratings.csv</span>
@@ -11864,6 +11867,11 @@ applyStaticIcons();
 }
 
 // --- NAVIGATION ET TABS ---
+function copyImdbLink(url, btn) {
+ const done = () => { if (btn) { const t = btn.textContent; btn.textContent = 'Lien copié ✓'; setTimeout(() => { btn.textContent = t; }, 1800); } showToast('Lien copié : collez-le dans la barre d’adresse du navigateur.'); };
+ if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done).catch(() => prompt('Copiez ce lien :', url));
+ else prompt('Copiez ce lien :', url);
+}
 function toggleMobilePersonal(forceOpen) {
  const section = document.getElementById('spacePersonalSection');
  const button = document.getElementById('mobilePersonalToggle');
