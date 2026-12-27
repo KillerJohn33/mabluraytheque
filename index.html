@@ -8279,7 +8279,7 @@ body.theme-light .mdv2-imdb b { color: #b38a00; }
 .imdb-steps li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .imdb-steps b { font-size: 13px; color: var(--v2-text); } .imdb-steps small { font-size: 11.5px; color: var(--v2-muted); line-height: 1.4; }
 .imdb-import.is-drop { box-shadow: inset 0 0 0 2px #f5c518 !important; }
-.imdb-mini { flex: none; padding: 3px 6px; border-radius: 6px; background: #f5c518; color: #000; font-size: 11px; font-weight: 900; letter-spacing: .01em; line-height: 1; }
+.opt-group { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; margin: 6px 4px -4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--v2-muted); }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -8989,15 +8989,31 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <div class="installation-total"><span><span class="icon-inline w-4 h-4" data-icon="tag"></span> Coût mensuel total</span><strong id="subscriptionMonthlyTotal">0,00 €</strong></div>
 </div>
 
-<button id="mobileImdbToggle" type="button" class="mobile-installation-toggle mobile-imdb-toggle" onclick="openImdbImport()">
-<span class="flex items-center gap-2 min-w-0"><span class="imdb-mini">IMDb</span><span class="font-bold">Importer mes notes IMDb</span></span>
-<span class="mobile-installation-chevron icon-inline w-4 h-4" data-icon="chevronright"></span>
-</button>
 <button id="mobileOptionsToggle" type="button" class="mobile-installation-toggle" onclick="toggleMobileOptions()" aria-expanded="false" aria-controls="spaceOptionsHeading">
 <span class="flex items-center gap-2 min-w-0"><span class="icon-inline w-4 h-4" data-icon="settings"></span><span class="font-bold">Options</span></span>
 <span class="mobile-installation-chevron icon-inline w-4 h-4" data-icon="chevronright"></span>
 </button>
 <div id="spaceOptionsHeading" class="space-options-panel flex items-center gap-2 px-1 pt-1"><span class="icon-chip chip-sm" data-icon="settings"></span><div><h3 class="text-sm font-bold text-white">Options de l’application</h3><p class="text-[11px] text-gray-400">Préférences, synchronisation, sauvegardes et configuration.</p></div></div>
+<p class="space-options-panel opt-group">Données personnelles</p>
+<div class="modern-panel space-options-panel p-4 md:p-5 space-y-3 imdb-import" ondragover="event.preventDefault();this.classList.add('is-drop')" ondragleave="this.classList.remove('is-drop')" ondrop="event.preventDefault();this.classList.remove('is-drop');if(event.dataTransfer.files.length)importImdbRatings({target:{files:event.dataTransfer.files,value:''}})">
+<div class="flex items-center gap-2">
+<span class="icon-chip" data-icon="star"></span>
+<div>
+<h3 class="text-sm font-bold text-white">Notes IMDb</h3>
+<p class="text-[11px] text-gray-400">Récupérez vos notes IMDb en 3 étapes.</p>
+</div>
+</div>
+<ol class="imdb-steps">
+<li><span>1</span><div><b>Ouvrez vos notes sur IMDb</b><small>Connectez-vous si besoin, puis touchez « ⋯ » ou « Exporter » en haut de la liste.</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/list/ratings" target="_blank" rel="noopener">Ouvrir mes notes IMDb ↗</a></div></li>
+<li><span>2</span><div><b>Téléchargez le fichier</b><small>IMDb prépare le fichier en quelques secondes dans la page « Exports ». Téléchargez ratings.csv.</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/exports/" target="_blank" rel="noopener">Ouvrir mes exports IMDb ↗</a></div></li>
+<li><span>3</span><div><b>Importez-le ici</b><small>Choisissez le fichier, ou glissez-le sur ce cadre depuis un ordinateur.</small>
+<label class="app-action app-action-amber w-full px-3 py-2.5 text-xs cursor-pointer">
+<span class="icon-inline w-3.5 h-3.5" data-icon="upload"></span><span>Importer ratings.csv</span>
+<input type="file" id="imdbCsvInput" accept=".csv,text/csv" class="hidden" onchange="importImdbRatings(event)">
+</label></div></li>
+</ol>
+<p class="text-[10px] text-gray-500">La correspondance se fait par l'identifiant IMDb du film, pas par le titre. Vous pouvez réimporter à tout moment : les notes sont simplement mises à jour.</p>
+</div>
 
 <div class="modern-panel space-options-panel p-4 md:p-5 space-y-3">
 <button id="syncStatus" onclick="syncAllData()" class="w-full flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 text-gray-400" title="Synchroniser maintenant">
@@ -9095,25 +9111,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <p class="text-[10px] text-gray-500">Met à jour les infos des films (durée, réalisateur, acteurs, notes, sagas) puis complète les éditions depuis Blu-ray.com (jaquettes, pistes audio, sous-titres). Peut prendre quelques minutes ; l'écran n'est redessiné qu'une fois à la fin. Pour un seul film, utilisez « Actualiser les infos » en bas de sa fiche.</p>
 </div>
 
-<div class="modern-panel space-options-panel p-4 md:p-5 space-y-3 imdb-import" ondragover="event.preventDefault();this.classList.add('is-drop')" ondragleave="this.classList.remove('is-drop')" ondrop="event.preventDefault();this.classList.remove('is-drop');if(event.dataTransfer.files.length)importImdbRatings({target:{files:event.dataTransfer.files,value:''}})">
-<div class="flex items-center gap-2">
-<span class="icon-chip" data-icon="star"></span>
-<div>
-<h3 class="text-sm font-bold text-white">Notes IMDb</h3>
-<p class="text-[11px] text-gray-400">Récupérez vos notes IMDb en 3 étapes.</p>
-</div>
-</div>
-<ol class="imdb-steps">
-<li><span>1</span><div><b>Ouvrez vos notes sur IMDb</b><small>Connectez-vous si besoin, puis touchez « ⋯ » ou « Exporter » en haut de la liste.</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/list/ratings" target="_blank" rel="noopener">Ouvrir mes notes IMDb ↗</a></div></li>
-<li><span>2</span><div><b>Téléchargez le fichier</b><small>IMDb prépare le fichier en quelques secondes dans la page « Exports ». Téléchargez ratings.csv.</small><a class="app-action w-full px-3 py-2 text-xs" href="https://www.imdb.com/exports/" target="_blank" rel="noopener">Ouvrir mes exports IMDb ↗</a></div></li>
-<li><span>3</span><div><b>Importez-le ici</b><small>Choisissez le fichier, ou glissez-le sur ce cadre depuis un ordinateur.</small>
-<label class="app-action app-action-amber w-full px-3 py-2.5 text-xs cursor-pointer">
-<span class="icon-inline w-3.5 h-3.5" data-icon="upload"></span><span>Importer ratings.csv</span>
-<input type="file" id="imdbCsvInput" accept=".csv,text/csv" class="hidden" onchange="importImdbRatings(event)">
-</label></div></li>
-</ol>
-<p class="text-[10px] text-gray-500">La correspondance se fait par l'identifiant IMDb du film, pas par le titre. Vous pouvez réimporter à tout moment : les notes sont simplement mises à jour.</p>
-</div>
+
 
 <div class="modern-panel space-options-panel p-4 md:p-5 space-y-3">
 <div class="flex items-center gap-2">
@@ -11875,11 +11873,6 @@ function toggleMobileInstallation(forceOpen) {
  if (open) setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
 }
 
-// Téléphone : accès direct à l'import des notes IMDb (ouvre Options et descend jusqu'au bloc)
-function openImdbImport() {
- toggleMobileOptions(true);
- setTimeout(() => { const box = document.querySelector('.imdb-import'); if (!box) return; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); box.classList.add('is-drop'); setTimeout(() => box.classList.remove('is-drop'), 1400); }, 260);
-}
 function toggleMobileOptions(forceOpen) {
  const tab = document.getElementById('tabSettings');
  const button = document.getElementById('mobileOptionsToggle');
