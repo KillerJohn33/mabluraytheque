@@ -8289,6 +8289,16 @@ html.is-ipad #ipadSpaceNav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .imdb-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
 .imdb-tip { margin: 0; padding: 10px 12px; border-radius: 14px; font-size: 11.5px; line-height: 1.45; color: var(--v2-text); background: rgba(245, 197, 24, .12); box-shadow: inset 0 0 0 1px rgba(245, 197, 24, .28); }
 #deskHome .nh-tabs[hidden] { display: none !important; }
+/* Téléphone : les 5 onglets de la collection tiennent sur une ligne, sans défilement */
+@media (max-width: 767px) {
+ html:is(.ui-v2,#tb1):is(.ui-v2,#tb2):is(.ui-v2,#tb3):is(.ui-v2,#tb4):is(.ui-v2,#tb5):is(.ui-v2,#tb6):is(.ui-v2,#tb7):is(.ui-v2,#tb8):is(.ui-v2,#tb9) body .tab-switcher:has(.refs-tab) { overflow: visible !important; gap: 0 !important; justify-content: space-between !important; }
+ html:is(.ui-v2,#tb1):is(.ui-v2,#tb2):is(.ui-v2,#tb3):is(.ui-v2,#tb4):is(.ui-v2,#tb5):is(.ui-v2,#tb6):is(.ui-v2,#tb7):is(.ui-v2,#tb8):is(.ui-v2,#tb9) body .tab-switcher:has(.refs-tab) > .choice-option { font-size: 14px !important; letter-spacing: -.01em; }
+}
+@media (max-width: 360px) { html:is(.ui-v2,#tb1):is(.ui-v2,#tb2):is(.ui-v2,#tb3):is(.ui-v2,#tb4):is(.ui-v2,#tb5):is(.ui-v2,#tb6):is(.ui-v2,#tb7):is(.ui-v2,#tb8):is(.ui-v2,#tb9) body .tab-switcher:has(.refs-tab) > .choice-option { font-size: 12.5px !important; } }
+/* Téléphone : image du haut de la fiche affichée en pleine largeur, sans zoom ni déformation */
+@media (max-width: 767px) {
+ .mdv2-bg { height: calc(min(100vw, 767px) * .5625 + 60px) !important; background-size: cover !important; background-position: center 20% !important; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+}
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
