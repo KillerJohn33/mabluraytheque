@@ -8190,10 +8190,12 @@ body.theme-light .mdv2-imdb b { color: #b38a00; }
 .mdv2.fx { --fx-ink: 255, 255, 255; min-height: 100vh; }
 body.theme-light .mdv2.fx :is(.g, .mdv2-refb.g.is-on, .mdv2-refb.g) { color: #8a6700; }
 body.theme-light .mdv2.fx { --fx-ink: 15, 23, 42; }
-.fx-tint { position: absolute; left: 0; right: 0; top: 0; height: 1080px; z-index: -2; opacity: 0; pointer-events: none; background: linear-gradient(180deg, rgb(var(--film, 0, 0, 0)) 0, rgb(var(--film, 0, 0, 0)) 46%, rgba(var(--film, 0, 0, 0), .55) 72%, rgba(var(--film, 0, 0, 0), 0) 100%); }
+/* Deux couleurs dominantes de l'image : la première sous le titre, la seconde plus bas, puis le fond de l'app */
+.fx-tint { position: absolute; left: 0; right: 0; top: 0; height: 1180px; z-index: -2; opacity: 0; pointer-events: none; background: linear-gradient(180deg, rgb(var(--film, 0, 0, 0)) 0, rgb(var(--film, 0, 0, 0)) 24%, rgb(var(--film2, 0, 0, 0)) 78%); -webkit-mask-image: linear-gradient(180deg, #000 0, rgba(0,0,0,1.0) 34.0%, rgba(0,0,0,0.972) 40.6%, rgba(0,0,0,0.896) 47.2%, rgba(0,0,0,0.784) 53.8%, rgba(0,0,0,0.648) 60.4%, rgba(0,0,0,0.5) 67.0%, rgba(0,0,0,0.352) 73.6%, rgba(0,0,0,0.216) 80.2%, rgba(0,0,0,0.104) 86.8%, rgba(0,0,0,0.028) 93.4%, rgba(0,0,0,0.0) 100.0%); mask-image: linear-gradient(180deg, #000 0, rgba(0,0,0,1.0) 34.0%, rgba(0,0,0,0.972) 40.6%, rgba(0,0,0,0.896) 47.2%, rgba(0,0,0,0.784) 53.8%, rgba(0,0,0,0.648) 60.4%, rgba(0,0,0,0.5) 67.0%, rgba(0,0,0,0.352) 73.6%, rgba(0,0,0,0.216) 80.2%, rgba(0,0,0,0.104) 86.8%, rgba(0,0,0,0.028) 93.4%, rgba(0,0,0,0.0) 100.0%); }
+@supports (background: linear-gradient(in oklab, red, blue)) { .fx-tint { background: linear-gradient(180deg in oklab, rgb(var(--film, 0, 0, 0)) 0, rgb(var(--film, 0, 0, 0)) 24%, rgb(var(--film2, 0, 0, 0)) 78%); } }
 .mdv2.fx[style*="--film"] .fx-tint { opacity: 1; }
-.fx .mdv2-bg { height: 240px; background-position: center 25%; background-color: transparent; -webkit-mask-image: linear-gradient(180deg, #000 26%, rgba(0,0,0,.45) 56%, transparent 100%); mask-image: linear-gradient(180deg, #000 26%, rgba(0,0,0,.45) 56%, transparent 100%); }
-body.theme-light .fx .mdv2-bg { -webkit-mask-image: linear-gradient(180deg, #000 14%, rgba(0,0,0,.16) 50%, transparent 90%); mask-image: linear-gradient(180deg, #000 14%, rgba(0,0,0,.16) 50%, transparent 90%); }
+.fx .mdv2-bg { height: 280px; background-position: center 25%; background-color: transparent; -webkit-mask-image: linear-gradient(180deg, #000 0, rgba(0,0,0,1.0) 18.0%, rgba(0,0,0,0.957) 28.2%, rgba(0,0,0,0.844) 38.5%, rgba(0,0,0,0.684) 48.8%, rgba(0,0,0,0.5) 59.0%, rgba(0,0,0,0.316) 69.2%, rgba(0,0,0,0.156) 79.5%, rgba(0,0,0,0.043) 89.8%, rgba(0,0,0,0.0) 100.0%); mask-image: linear-gradient(180deg, #000 0, rgba(0,0,0,1.0) 18.0%, rgba(0,0,0,0.957) 28.2%, rgba(0,0,0,0.844) 38.5%, rgba(0,0,0,0.684) 48.8%, rgba(0,0,0,0.5) 59.0%, rgba(0,0,0,0.316) 69.2%, rgba(0,0,0,0.156) 79.5%, rgba(0,0,0,0.043) 89.8%, rgba(0,0,0,0.0) 100.0%); }
+body.theme-light .fx .mdv2-bg { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1.0) 0.0%, rgba(0,0,0,0.957) 8.8%, rgba(0,0,0,0.844) 17.5%, rgba(0,0,0,0.684) 26.2%, rgba(0,0,0,0.5) 35.0%, rgba(0,0,0,0.316) 43.8%, rgba(0,0,0,0.156) 52.5%, rgba(0,0,0,0.043) 61.2%, rgba(0,0,0,0.0) 70.0%); mask-image: linear-gradient(180deg, rgba(0,0,0,1.0) 0.0%, rgba(0,0,0,0.957) 8.8%, rgba(0,0,0,0.844) 17.5%, rgba(0,0,0,0.684) 26.2%, rgba(0,0,0,0.5) 35.0%, rgba(0,0,0,0.316) 43.8%, rgba(0,0,0,0.156) 52.5%, rgba(0,0,0,0.043) 61.2%, rgba(0,0,0,0.0) 70.0%); }
 .fx .mdv2-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.22) 0, transparent 34%); }
 .fx .mdv2-hero { align-items: flex-start; gap: 16px; min-height: 0; padding: 112px 20px 0; }
 .fx-poster { flex: none; width: 106px; aspect-ratio: 2/3; object-fit: cover; border-radius: 13px; box-shadow: 0 10px 26px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.12); }
@@ -8224,7 +8226,7 @@ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#
 .fx .mdv2-ed { background: rgba(var(--fx-ink), .1); }
 /* iPad et ordinateur : panneau latéral, mêmes proportions en plus grand */
 @media (min-width: 768px) {
- .fx .mdv2-bg { height: 320px; }
+ .fx .mdv2-bg { height: 380px; }
  .fx .mdv2-hero { padding: 150px 28px 0; gap: 22px; }
  .fx-poster { width: 140px; border-radius: 16px; }
  .fx .mdv2-ht { padding-top: 14px; } .fx .mdv2-ht h2 { font-size: 32px; } .fx .mdv2-ht p { font-size: 15px; }
@@ -8236,7 +8238,7 @@ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#
  html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body #detailModal:has(.mdv2.fx) { padding: 0 !important; align-items: stretch !important; }
  html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body #detailModal:has(.mdv2.fx) > div { width: 100% !important; max-width: none !important; height: 100vh !important; height: 100dvh !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; }
  html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body #detailModal:has(.mdv2.fx) > div > .detail-modal-close { position: sticky !important; top: calc(12px + env(safe-area-inset-top, 0px)) !important; right: auto !important; margin: 0 16px -44px auto !important; }
- html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-bg { height: calc(240px + env(safe-area-inset-top, 0px)); }
+ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-bg { height: calc(280px + env(safe-area-inset-top, 0px)); }
  html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-hero { padding-top: calc(112px + env(safe-area-inset-top, 0px)); }
  html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-acts { top: calc(14px + env(safe-area-inset-top, 0px)); }
  html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-body { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
@@ -10237,8 +10239,8 @@ if (document.getElementById('statsPalette')?.children.length) renderStatsPalette
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => {
  if (localStorage.getItem('app_theme') !== 'auto') return;
  changeTheme('auto', true); renderAppBgGrid();
- const sheet = document.querySelector('#modalContent .mdv2.fx'), tint = sheet && filmBgAll()[filmFile(sheet.dataset.tint)]?.[0];
- if (tint) sheet.style.setProperty('--film', filmTintTone(tint));
+ const sheet = document.querySelector('#modalContent .mdv2.fx'), tint = sheet && filmTintVars(filmBgAll()[filmFile(sheet.dataset.tint)]);
+ if (tint) Object.entries(tint).forEach(([k, v]) => sheet.style.setProperty(k, v));
 });
 
 function saveDefaultViewPref(val) {
@@ -11250,19 +11252,41 @@ function filmBgLoad(url) {
   } catch (_) {}
   if (!raw && !mini) raw = await extractPosterAccentColor(src);
   if (!raw && !mini) return null;
-  all[key] = [raw || '', mini]; if (tmdb) filmBgSave();
+  all[key] = [raw || '', mini, mini ? await filmDominant(mini) : '']; if (tmdb) filmBgSave();
   return all[key];
  })().finally(() => filmBgWait.delete(key));
  filmBgWait.set(key, job); return job;
 }
-function filmTintTone(raw) {
- const light = document.body.classList.contains('theme-light');
- const c = raw.split(',').map(Number), avg = (c[0] + c[1] + c[2]) / 3;
- const vivid = c.map(v => Math.max(0, avg + (v - avg) * 1.45)), k = 118 / Math.max(...vivid, 1);
- const tone = vivid.map(v => v * k);
- return (light ? tone.map((v, i) => [246, 240, 227][i] * .62 + Math.min(255, v * 1.7) * .38) : tone).map(Math.round).join(', ');
+// Couleurs dominantes d'une miniature : pixels regroupés par teintes proches (k-moyennes), puis classés selon la
+// place occupée et la vivacité ; les noirs et les blancs ne l'emportent que s'il n'y a rien d'autre.
+function filmDominant(mini) {
+ return new Promise(ok => {
+  const img = new Image(); img.onerror = () => ok('');
+  img.onload = () => { try {
+   const cv = document.createElement('canvas'); cv.width = 32; cv.height = 18; const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0, 32, 18);
+   const d = cx.getImageData(0, 0, 32, 18).data, px = []; for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2]]);
+   const lum = c => c[0] * .3 + c[1] * .59 + c[2] * .11, dist = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2, chroma = c => Math.max(...c) - Math.min(...c);
+   const byLum = px.slice().sort((a, b) => lum(a) - lum(b)); let mid = [.08, .3, .5, .7, .92].map(q => byLum[Math.floor(q * (px.length - 1))]);
+   mid.push(px.reduce((a, b) => chroma(b) > chroma(a) ? b : a)); let groups = [];
+   for (let k = 0; k < 12; k++) { groups = mid.map(() => [0, 0, 0, 0]); px.forEach(c => { let b = 0, bd = 1e9; mid.forEach((m, i) => { const x = dist(c, m); if (x < bd) { bd = x; b = i; } }); const g = groups[b]; g[0] += c[0]; g[1] += c[1]; g[2] += c[2]; g[3]++; }); mid = groups.map((g, i) => g[3] ? [g[0] / g[3], g[1] / g[3], g[2] / g[3]] : mid[i]); }
+   const rank = mid.map((c, i) => { const l = lum(c), n = groups[i][3] / px.length, sat = chroma(c) / Math.max(40, ...c); return { c, s: Math.sqrt(n) * (.22 + sat) * (l < 22 ? .15 : l < 40 ? .6 : 1) * (l > 225 ? .3 : 1) * (n < .04 ? .4 : 1) }; }).sort((a, b) => b.s - a.s);
+   const one = rank[0], two = rank.slice(1).find(x => dist(x.c, one.c) > 2200 && x.s > one.s * .45) || one;
+   ok([one, two].map(x => x.c.map(Math.round).join(',')).join('|'));
+  } catch (_) { ok(''); } };
+  img.src = mini;
+ });
 }
-function filmTintAttr(url) { const c = filmBgAll()[filmFile(url)]; return ` data-tint="${escapeHtml(url || '')}"${c?.[0] ? ` style="--film:${filmTintTone(c[0])}"` : ''}`; }
+function filmTintTone(raw, second = false) {
+ const light = document.body.classList.contains('theme-light');
+ const c = raw.split(',').map(Number), avg = (c[0] + c[1] + c[2]) / 3, vivid = c.map(v => Math.max(0, avg + (v - avg) * 1.12));
+ // Assez sombre (ou assez claire) pour que les textes restent lisibles, sans délaver ni éclaircir une couleur profonde.
+ const lum = vivid[0] * .3 + vivid[1] * .59 + vivid[2] * .11, k = Math.min(1.7, (second ? 46 : 68) / Math.max(lum, 1), (second ? 100 : 120) / Math.max(...vivid, 1)), tone = vivid.map(v => v * k);
+ const boost = 235 / Math.max(...vivid, 1), mix = second ? .26 : .4;
+ return (light ? vivid.map((v, i) => [246, 240, 227][i] * (1 - mix) + Math.min(255, v * boost) * mix) : tone).map(Math.round).join(', ');
+}
+// --film (dominante) et --film2 (seconde dominante, plus discrète en bas de la fiche)
+function filmTintVars(entry) { const [a, b] = String(entry?.[2] || entry?.[0] || '').split('|'); return a ? { '--film': filmTintTone(a), '--film2': filmTintTone(b || a, true) } : null; }
+function filmTintAttr(url) { const v = filmTintVars(filmBgAll()[filmFile(url)]); return ` data-tint="${escapeHtml(url || '')}"${v ? ` style="${Object.entries(v).map(x => x.join(':')).join(';')}"` : ''}`; }
 // Image nette par-dessus une version légère, elle-même par-dessus la miniature : le fond n'est jamais vide.
 function filmBgCss(url) {
  const mini = filmBgAll()[filmFile(url)]?.[1] || '', list = [safeImageUrl(url)];
@@ -11271,11 +11295,14 @@ function filmBgCss(url) {
  return [...new Set(list)].map(u => `url('${u}')`).join(',');
 }
 async function applyFilmTint(root) {
- const url = root?.dataset.tint; if (!url || filmBgAll()[filmFile(url)]) return;
- const c = await filmBgLoad(url); if (!c || !root.isConnected) return;
- if (c[0]) root.style.setProperty('--film', filmTintTone(c[0]));
- const bg = root.querySelector('.mdv2-bg'); if (bg && c[1]) bg.style.backgroundImage = filmBgCss(url).replace(/&amp;/g, '&');
+ const url = root?.dataset.tint, key = filmFile(url); if (!url) return;
+ const known = filmBgAll()[key]; if (known && (known[2] || !known[1])) return;
+ const c = known ? await filmBgUpgrade(key) : await filmBgLoad(url); if (!c || !root.isConnected) return;
+ Object.entries(filmTintVars(c) || {}).forEach(([k, v]) => root.style.setProperty(k, v));
+ const bg = root.querySelector('.mdv2-bg'); if (bg && c[1] && !known) bg.style.backgroundImage = filmBgCss(url).replace(/&amp;/g, '&');
 }
+// Fiches préparées avant l'extraction des dominantes : recalculées sur place depuis leur miniature, sans réseau.
+async function filmBgUpgrade(key) { const c = filmBgAll()[key]; if (c?.[1] && !c[2]) { c[2] = await filmDominant(c[1]); if (c[2]) filmBgSave(); } return c; }
 (() => {
  const kept = new Map(); // images nettes déjà demandées, gardées décodées
  const sharp = (url, size) => { const u = size ? filmSized(url, size) : url; if (!/^https:/.test(u) || kept.has(u)) return; const img = new Image(); img.decoding = 'async'; img.src = u; kept.set(u, img); if (kept.size > 60) kept.delete(kept.keys().next().value); };
@@ -11300,8 +11327,9 @@ async function applyFilmTint(root) {
  // En arrière-plan : couleurs et miniatures de toute la collection, une seule fois par film.
  let running = false;
  const prepare = async () => {
-  if (running || !navigator.onLine) return; running = true;
-  try { const todo = films().map(backOf).filter(u => u && !filmBgAll()[filmFile(u)]); let fails = 0; const next = async () => { while (todo.length && fails < 8) { if (!await filmBgLoad(todo.shift())) fails++; } }; await Promise.all([next(), next(), next(), next()]);
+  if (running) return; running = true;
+  try { for (const key of Object.keys(filmBgAll())) if (filmBgAll()[key][1] && !filmBgAll()[key][2]) await filmBgUpgrade(key);
+   const todo = films().map(backOf).filter(u => u && !filmBgAll()[filmFile(u)]); let fails = 0; const next = async () => { while (todo.length && fails < 8) { if (!await filmBgLoad(todo.shift())) fails++; } }; await Promise.all([next(), next(), next(), next()]);
    const items = plex().slice(); fails = 0; const nextPlex = async () => { while (items.length && fails < 8) { const url = await digitalBackdropLoad(items.shift()); if (url === null) fails++; else if (url) await filmBgLoad(url); } }; await Promise.all([nextPlex(), nextPlex(), nextPlex()]); } finally { running = false; }
  };
  const start = () => { if (typeof brRevealed !== 'undefined' && !brRevealed) return setTimeout(start, 600); visible(); setTimeout(prepare, 1200); setTimeout(prepare, 15000); };
