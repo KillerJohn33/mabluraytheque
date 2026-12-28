@@ -8295,10 +8295,113 @@ html.is-ipad #ipadSpaceNav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
  html:is(.ui-v2,#tb1):is(.ui-v2,#tb2):is(.ui-v2,#tb3):is(.ui-v2,#tb4):is(.ui-v2,#tb5):is(.ui-v2,#tb6):is(.ui-v2,#tb7):is(.ui-v2,#tb8):is(.ui-v2,#tb9) body .tab-switcher:has(.refs-tab) > .choice-option { font-size: 14px !important; letter-spacing: -.01em; }
 }
 @media (max-width: 360px) { html:is(.ui-v2,#tb1):is(.ui-v2,#tb2):is(.ui-v2,#tb3):is(.ui-v2,#tb4):is(.ui-v2,#tb5):is(.ui-v2,#tb6):is(.ui-v2,#tb7):is(.ui-v2,#tb8):is(.ui-v2,#tb9) body .tab-switcher:has(.refs-tab) > .choice-option { font-size: 12.5px !important; } }
-/* Téléphone : image du haut de la fiche affichée en pleine largeur, sans zoom ni déformation */
-@media (max-width: 767px) {
- .mdv2-bg { height: calc(min(100vw, 767px) * .5625 + 60px) !important; background-size: cover !important; background-position: center 20% !important; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+/* ===== Fiche film : affiche à gauche, image du film en haut, fond à la couleur du film ===== */
+.mdv2.fx { --fx-ink: 255, 255, 255; min-height: 100vh; }
+body.theme-light .mdv2.fx :is(.g, .mdv2-refb.g.is-on, .mdv2-refb.g) { color: #8a6700; }
+body.theme-light .mdv2.fx { --fx-ink: 15, 23, 42; }
+.fx-tint { position: absolute; left: 0; right: 0; top: 0; height: 1080px; z-index: -2; opacity: 0; pointer-events: none; background: linear-gradient(180deg, rgb(var(--film, 0, 0, 0)) 0, rgb(var(--film, 0, 0, 0)) 46%, rgba(var(--film, 0, 0, 0), .55) 72%, rgba(var(--film, 0, 0, 0), 0) 100%); }
+.mdv2.fx[style*="--film"] .fx-tint { opacity: 1; }
+.mdv2.fx-fade .fx-tint { transition: opacity .35s ease; }
+.fx .mdv2-bg { height: 300px; background-position: center 25%; background-color: transparent; -webkit-mask-image: linear-gradient(180deg, #000 48%, transparent 100%); mask-image: linear-gradient(180deg, #000 48%, transparent 100%); }
+.fx .mdv2-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.22) 0, transparent 34%); }
+.fx .mdv2-hero { align-items: flex-start; gap: 16px; min-height: 0; padding: 200px 20px 0; }
+.fx-poster { flex: none; width: 106px; aspect-ratio: 2/3; object-fit: cover; border-radius: 13px; box-shadow: 0 10px 26px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.12); }
+.fx .mdv2-ht { padding-top: 6px; }
+.fx .mdv2-ht h2 { font-size: 25px; line-height: 1.12; overflow-wrap: anywhere; }
+.fx .mdv2-ht p { margin-top: 7px; font-size: 13.5px; font-weight: 600; color: rgba(var(--fx-ink), .78); }
+.fx .mdv2-ht p.fx-dir { color: rgba(var(--fx-ink), 1); }
+.fx .mdv2-refline { margin-top: 9px !important; }
+.fx-strip { display: flex; margin: 20px 20px 0; padding: 11px 4px; border-radius: 22px; background: rgba(var(--fx-ink), .1); box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .18); }
+.fx-strip > div { flex: 1 1 0; min-width: 0; text-align: center; padding: 0 4px; }
+.fx-strip > div + div { border-left: 1px solid rgba(var(--fx-ink), .16); }
+.fx-strip b { display: block; font-size: 18px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; font-variant-numeric: tabular-nums; color: rgb(var(--fx-ink)); }
+.fx-strip small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(var(--fx-ink), .66); }
+.fx-star { font-style: normal; font-size: .85em; margin-right: 4px; color: rgb(245, 199, 107); }
+body.theme-light .fx-star { color: #b38a00; }
+html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body .fx-acts { display: flex; align-items: center; gap: 10px; margin: 16px 20px 0; }
+html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body .fx-main { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; height: 48px; padding: 0 18px; border: 0 !important; border-radius: 999px !important; background: #fff !important; color: #0b0b0c !important; font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: none !important; transition: transform .15s ease; }
+html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body.theme-light .fx-main { background: #0f172a !important; color: #fff !important; }
+html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body .fx-main.is-seen { background: rgba(var(--fx-ink), .14) !important; color: rgb(var(--fx-ink)) !important; box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .24) !important; }
+html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body .fx-main.is-seen .icon-inline, html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body .fx-main.is-seen svg { color: var(--v2-green, #34c759); }
+html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body .fx-round { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0 !important; border-radius: 50% !important; color: rgb(var(--fx-ink)) !important; background: rgba(var(--fx-ink), .12) !important; box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .2) !important; cursor: pointer; transition: transform .15s ease; }
+html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body .fx-round.is-on { background: #fff !important; color: #0b0b0c !important; }
+html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body :is(.fx-main, .fx-round):active { transform: scale(.97); }
+.fx .mdv2-bar { margin-top: 14px; border-bottom-color: rgba(var(--fx-ink), .16); }
+.fx .mdv2-nav button { color: rgba(var(--fx-ink), .66); }
+.fx :is(.mdv2-kv > span, .mdv2-h, .mdv2-trk em, .mdv2-ed p, .mdv2-empty, .mdv2-kv b.mdv2-kv-muted) { color: rgba(var(--fx-ink), .66); }
+.fx :is(.mdv2-kv, .mdv2-trk) { border-top-color: rgba(var(--fx-ink), .12); }
+.fx .mdv2-ed { background: rgba(var(--fx-ink), .1); }
+/* iPad et ordinateur : panneau latéral, mêmes proportions en plus grand */
+@media (min-width: 768px) {
+ .fx .mdv2-bg { height: 400px; }
+ .fx .mdv2-hero { padding: 270px 28px 0; gap: 22px; }
+ .fx-poster { width: 140px; border-radius: 16px; }
+ .fx .mdv2-ht { padding-top: 14px; } .fx .mdv2-ht h2 { font-size: 32px; } .fx .mdv2-ht p { font-size: 15px; }
+ .fx-strip { margin: 24px 28px 0; padding: 13px 6px; } .fx-strip b { font-size: 20px; }
+ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10) body .fx-acts { margin: 18px 28px 0; }
 }
+/* Téléphone : la fiche occupe tout l'écran, la croix reste accessible pendant le défilement */
+@media (max-width: 767px) {
+ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body #detailModal:has(.mdv2.fx) { padding: 0 !important; align-items: stretch !important; }
+ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body #detailModal:has(.mdv2.fx) > div { width: 100% !important; max-width: none !important; height: 100vh !important; height: 100dvh !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; }
+ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body #detailModal:has(.mdv2.fx) > div > .detail-modal-close { position: sticky !important; top: calc(12px + env(safe-area-inset-top, 0px)) !important; right: auto !important; margin: 0 16px -44px auto !important; }
+ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-bg { height: calc(300px + env(safe-area-inset-top, 0px)); }
+ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-hero { padding-top: calc(200px + env(safe-area-inset-top, 0px)); }
+ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-acts { top: calc(14px + env(safe-area-inset-top, 0px)); }
+ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-body { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .mdv2.fx-fade .fx-tint { transition: none; } }
+/* ===== Accueil chaleureux : mot d'accueil, films à la une, mieux notés, idées d'achat ===== */
+html.has-amb body:has(#tabHome:not(.hidden)) #ambLayer .amb-img { background: linear-gradient(180deg, rgb(var(--amb-rgb)) 0, rgb(var(--amb-rgb)) 38%, rgba(var(--amb-rgb), .42) 100%); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-hello { margin: 4px 0 20px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-hello h1 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.025em; color: var(--v2-text); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-hello p { margin: 7px 0 0; font-size: 15.5px; line-height: 1.4; color: rgba(var(--rgb-neutral), .72); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-feat { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -18px; padding: 0 18px; scroll-padding: 0 18px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-feat::-webkit-scrollbar { display: none; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-slide { position: relative; isolation: isolate; flex: 0 0 90%; height: 330px; scroll-snap-align: start; overflow: hidden; border-radius: 28px; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; text-align: left; color: #fff; background: rgb(var(--amb-rgb, 48, 40, 34)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-slide::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(18,11,6,.82) 88%); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-slide small { font-size: 13.5px; font-weight: 700; color: rgb(255, 219, 158); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-slide strong { margin-top: 4px; font-size: 27px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-slide em { margin-top: 7px; font-style: normal; font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,.82); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-sec { margin-top: 36px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-sechead { align-items: flex-end; margin-bottom: 14px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-sechead h2 { font-size: 21px; letter-spacing: -.02em; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-sub { margin: 3px 0 0; font-size: 13.5px; line-height: 1.35; color: rgba(var(--rgb-neutral), .66); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-link { flex: none; color: rgba(var(--rgb-neutral), .72); padding: 4px 0; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome :is(.nh-prog, .nh-bento > *, .nh-kpis button) { background: rgba(var(--rgb-neutral), .075) !important; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #homeMobileHero { display: none !important; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-spin { padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #0b0b0c; background: #fff; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body.theme-light #deskHome .nh-spin { color: #fff; background: #0f172a; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10).is-ipad body:not(:has(#tabHome.hidden)) #deskHome > .nh-sec.is-full { grid-column: 1 / -1 !important; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-row { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 4px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-row::-webkit-scrollbar { display: none; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-top { position: relative; flex: none; width: 164px; padding: 0 0 0 40px; text-align: left; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-top > i { position: absolute; left: 0; bottom: 34px; font-style: normal; font-size: 92px; line-height: .8; font-weight: 900; letter-spacing: -.08em; color: rgb(245, 199, 107); font-variant-numeric: tabular-nums; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-top:nth-child(n+4) > i { color: rgba(var(--rgb-neutral), .3); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-top:nth-child(n+10) { width: 196px; padding-left: 72px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome :is(.hm-top, .hm-reco) img { position: relative; display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 16px; background: rgba(var(--rgb-neutral), .1); box-shadow: 0 8px 20px rgba(0,0,0,.28); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-top span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.25; font-weight: 700; color: var(--v2-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-gold { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: rgb(245, 199, 107); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body.theme-light #deskHome .hm-gold { color: #946f00; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-reco { position: relative; flex: none; width: 138px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-reco > button:first-child { display: block; width: 100%; text-align: left; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-reco b { display: block; margin-top: 9px; font-size: 14px; line-height: 1.25; font-weight: 700; color: var(--v2-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-reco small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 3px; min-height: 2.6em; font-size: 12.5px; line-height: 1.3; color: rgba(var(--rgb-neutral), .66); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-add { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: rgba(0,0,0,.58); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-add svg { width: 19px; height: 19px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-reco.is-wait img, html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-reco.is-wait div { aspect-ratio: 2/3; border-radius: 16px; background: rgba(var(--rgb-neutral), .08); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-note { margin: 0; padding: 18px; border-radius: 20px; font-size: 14.5px; line-height: 1.45; color: rgba(var(--rgb-neutral), .78); background: rgba(var(--rgb-neutral), .075); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-hello h1 { font-size: 38px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-feat { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-auto-rows: 198px; overflow: visible; margin: 0; padding: 0; gap: 14px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-slide { height: auto; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-slide:first-child { grid-row: span 2; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-slide:first-child:last-child { grid-column: 1 / -1; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-slide:first-child:nth-last-child(2) ~ .hm-slide { grid-row: span 2; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-slide:first-child strong { font-size: 38px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-slide:not(:first-child) strong { font-size: 21px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-row { margin: 0; padding: 0 0 4px; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-reco { width: 158px; }
 /* Pastille coulissante (règle commune à toutes les applications, comme Ma Collection) :
    la sélection glisse d'un bouton à l'autre, nette (position et taille réelles), avec un léger rebond. */
 .slide-pill { position: absolute; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; box-shadow: none !important; }
@@ -8633,6 +8736,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <option class="bg-gray-900" value="price_desc">Prix d'achat (Élevé)</option>
 <option class="bg-gray-900" value="estimated_desc">Estimation (Élevée)</option>
 <option class="bg-gray-900" value="year_desc">Année (Récentes)</option>
+<option class="bg-gray-900" value="myrating_desc">Ma note IMDb (Élevée)</option>
 <option class="bg-gray-900" value="rating_desc">Note TMDB (Élevée)</option>
 <option class="bg-gray-900" value="color">Couleur de l'affiche</option>
 </select>
@@ -11123,6 +11227,25 @@ function mdv2Badges(text) {
  else if (/\bdts\b/i.test(t)) out.push(B('DTS', ''));
  return out.join('');
 }
+// Couleur du film (tirée de son image) qui habille le haut de la fiche ; gardée en mémoire pour un affichage immédiat.
+const filmTintCache = new Map();
+function filmTintTone(raw) {
+ const light = document.body.classList.contains('theme-light');
+ const c = raw.split(',').map(Number), avg = (c[0] + c[1] + c[2]) / 3;
+ const vivid = c.map(v => Math.max(0, avg + (v - avg) * 1.45)), k = 118 / Math.max(...vivid, 1);
+ const tone = vivid.map(v => v * k);
+ return (light ? tone.map((v, i) => [238, 240, 243][i] * .62 + Math.min(255, v * 1.7) * .38) : tone).map(Math.round).join(', ');
+}
+function filmTintAttr(url) { const raw = filmTintCache.get(url); return ` data-tint="${escapeHtml(url || '')}"${raw ? ` style="--film:${filmTintTone(raw)}"` : ''}`; }
+async function applyFilmTint(root) {
+ const url = root?.dataset.tint; if (!url || filmTintCache.has(url)) return;
+ const src = safeImageUrl(url); if (!src) return;
+ let raw = /^https?:/.test(src) ? await extractPosterAccentColor(`https://images.weserv.nl/?url=${encodeURIComponent(src.replace(/^https?:\/\//, '').replace(/\/(w\d+|original)\//, '/w300/'))}&w=32&h=18&fit=cover`) : null;
+ if (!raw) raw = await extractPosterAccentColor(src);
+ if (!raw) return;
+ filmTintCache.set(url, raw);
+ if (root.isConnected) { root.style.setProperty('--film', filmTintTone(raw)); root.classList.add('fx-fade'); }
+}
 function mdv2Html(movie) {
  if (String(mdv2MovieId) !== String(movie.id)) { mdv2MovieId = movie.id; mdv2EditionIdx = 0; mdv2Tab = 'tech'; }
  const on = k => mdv2Tab === k ? 'is-active' : '';
@@ -11131,7 +11254,6 @@ function mdv2Html(movie) {
  const idArg = escapeHtml(JSON.stringify(String(movie.id)));
  const year = movie.releaseDate ? String(movie.releaseDate).slice(0, 4) : '';
  const series = isSeries(movie);
- const meta = [year, formatRuntime(movie.runtime), (movie.genres || [])[0], movie.director].filter(Boolean).map(escapeHtml).join(' · ');
  const kv = (k, v) => v ? `<div class="mdv2-kv"><span>${k}</span><b>${escapeHtml(String(v))}</b></div>` : '';
  const fmt = ed.format === '4K UHD' ? '4K Ultra HD · 2160p' : ed.format === 'DVD' ? 'DVD · 576p' : ed.format ? 'Blu-ray · 1080p' : '';
  const tracks = mdv2Tracks(ed, movie);
@@ -11174,14 +11296,30 @@ function mdv2Html(movie) {
   </div>
   ${movie.isWishlist ? '' : `<div class="mdv2-refresh"><button type="button" onclick="refreshSingleMovie(${idArg}, this)" aria-label="Actualiser toutes les infos de ce titre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span>Actualiser les infos</span></button></div>`}
  </div>`;
- return `<section class="mdv2${mdv2Editing ? ' is-editing' : ''}" aria-label="Fiche du film">
+ const refIco = '<svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>';
+ const myNote = movie.imdbUserRating != null && movie.imdbUserRating !== '' && !isNaN(movie.imdbUserRating) ? String(movie.imdbUserRating).replace('.', ',') : '';
+ const strip = [
+  myNote ? [`<i class="fx-star">★</i>${escapeHtml(myNote)}`, 'ma note'] : null,
+  movie.voteAverage > 0 ? [escapeHtml(movie.voteAverage.toFixed(1).replace('.', ',')), 'note TMDB'] : null,
+  eds.length ? [String(eds.length), eds.length > 1 ? 'éditions' : 'édition'] : null,
+  !movie.isWishlist && (totals.totalEstimated || totals.totalPurchase) ? [Math.round(totals.totalEstimated || totals.totalPurchase).toLocaleString('fr-FR') + ' €', totals.totalEstimated ? 'valeur' : 'payé'] : null
+ ].filter(Boolean);
+ const editBtn = `<button type="button" class="fx-round" onclick="toggleMovieDetailEdit(this)" title="Modifier la fiche" aria-label="Modifier la fiche">${ic('settings', 'w-5 h-5')}</button>`;
+ const actions = mdv2Editing ? '' : movie.isWishlist
+  ? `<div class="fx-acts"><button type="button" class="fx-main" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-5 h-5')}<span>Je l’ai acheté</span></button><button type="button" class="fx-round ${movie.preordered ? 'is-on' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="${movie.preordered ? 'Précommandé' : 'Précommander'}" aria-label="${movie.preordered ? 'Précommandé' : 'Précommander'}" aria-pressed="${!!movie.preordered}">${ic('package', 'w-5 h-5')}</button>${editBtn}</div>`
+  : `<div class="fx-acts"><button type="button" class="fx-main ${movie.seen ? 'is-seen' : ''}" onclick="mdv2KeepScroll(() => toggleMovieSeen(${idArg}))" aria-pressed="${!!movie.seen}" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-5 h-5')}<span>${movie.seen ? 'Vu' : 'Marquer comme vu'}</span></button>${editBtn}</div>`;
+ return `<section class="mdv2 fx${mdv2Editing ? ' is-editing' : ''}" aria-label="Fiche du film"${filmTintAttr(bg)}>
+ <div class="fx-tint" aria-hidden="true"></div>
  <div class="mdv2-bg" style="background-image:url('${safeImageUrl(bg)}')"></div>
- <header class="mdv2-hero">
-  <div class="mdv2-acts">${movie.isWishlist ? `<button type="button" class="mdv2-act ${movie.preordered ? 'is-seen' : ''}" onclick="updateWishlistPreorder(${idArg}, ${movie.preordered ? 'false' : 'true'})" title="Précommande">${ic('package', 'w-4 h-4')}<span class="mdv2-lbl">${movie.preordered ? 'Précommandé' : 'Précommander'}</span></button><button type="button" class="mdv2-act" onclick="moveWishlistToCollection(${idArg})" title="Je l’ai acheté : ajouter à ma collection">${ic('plus', 'w-4 h-4')}<span class="mdv2-lbl">Acheté</span></button>` : ''}<button type="button" class="mdv2-act${mdv2Editing ? ' is-done' : ''}" onclick="toggleMovieDetailEdit(this)" title="${mdv2Editing ? 'Terminer les modifications' : 'Modifier la fiche'}">${mdv2Editing ? '✓' : ic('settings', 'w-4 h-4')}<span class="mdv2-lbl">${mdv2Editing ? 'Terminer' : 'Modifier'}</span></button></div>
-  <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
-  ${movie.isWishlist ? '' : `<button type="button" class="mdv2-seen ${movie.seen ? 'is-on' : ''}" onclick="toggleMovieSeen(${idArg})" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${movie.seen ? '✓ Vu' : 'Non vu'}</button>`}${!movie.isWishlist && movie.imdbUserRating != null && movie.imdbUserRating !== '' && !isNaN(movie.imdbUserRating) ? `<span class="mdv2-imdb" title="Ma note IMDb"><b>IMDb</b>${escapeHtml(String(movie.imdbUserRating).replace('.', ','))}<small>/10</small></span>` : ''}
-  ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? '<span class="g"><svg class="ref-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg> Référence image</span>' : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
- </header>
+ ${mdv2Editing ? `<div class="mdv2-acts"><button type="button" class="mdv2-act is-done" onclick="toggleMovieDetailEdit(this)" title="Terminer les modifications">✓<span class="mdv2-lbl">Terminer</span></button></div>` : ''}
+ <div class="mdv2-hero">
+  ${movie.poster ? `<img class="fx-poster" src="${safeImageUrl(movie.poster)}" alt="" decoding="async" onerror="this.remove()">` : ''}
+  <div class="mdv2-ht"><h2>${escapeHtml(movie.title)}</h2>
+  ${year || movie.runtime ? `<p>${[year, formatRuntime(movie.runtime)].filter(Boolean).map(escapeHtml).join(' · ')}</p>` : ''}${movie.director ? `<p class="fx-dir">de ${escapeHtml(movie.director)}</p>` : ''}${(movie.genres || []).length ? `<p>${movie.genres.slice(0, 2).map(escapeHtml).join(' · ')}</p>` : ''}
+  ${movie.refImage || movie.refSound ? `<p class="mdv2-refline">${movie.refImage ? `<span class="g">${refIco} Référence image</span>` : ''}${movie.refSound ? '<span class="c">♪ Référence son</span>' : ''}</p>` : ''}</div>
+ </div>
+ ${strip.length ? `<div class="fx-strip">${strip.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>` : ''}
+ ${actions}
  <div class="mdv2-bar">
   <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="mdv2Go(this,'tech')">Édition</button><button type="button" class="${on('film')}" onclick="mdv2Go(this,'film')">Détails</button><button type="button" class="${on('prix')}" onclick="mdv2Go(this,'prix')">Données personnelles</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
  </div>
@@ -11247,7 +11385,7 @@ function mdv2Go(btn, key) {
  const sc = mdv2Scroller(root), bar = root.querySelector('.mdv2-bar');
  if (sc && bar) { const top = sc.scrollTop + bar.getBoundingClientRect().top - sc.getBoundingClientRect().top; if (sc.scrollTop > top) sc.scrollTo({ top, behavior: 'smooth' }); }
 }
-function mdv2Init() { const root = document.querySelector('#modalContent .mdv2'); if (root) { requestAnimationFrame(() => mdv2Ink(root)); mdv2LoadCast(root); } }
+function mdv2Init() { const root = document.querySelector('#modalContent .mdv2'); if (root) { applyFilmTint(root); requestAnimationFrame(() => mdv2Ink(root)); mdv2LoadCast(root); } }
 // Photos et rôles des acteurs (TMDB), gardés en mémoire pour ne pas les redemander.
 const mdv2CastCache = new Map();
 function mdv2LoadCast(root) {
@@ -11991,7 +12129,7 @@ async function updateAmbient() {
  if (!accent || blocked) { root.classList.remove('has-amb'); root.style.removeProperty('--amb-rgb'); return; }
  const light = document.body.classList.contains('theme-light');
  // Couleur ravivée (canal le plus fort ramené à 190) pour éviter une teinte terne, puis mêlée au fond.
- const raw = accent.split(',').map(Number), mx = Math.max(...raw, 1), boost = raw.map(v => Math.min(255, v * 190 / mx));
+ const raw = accent.split(',').map(Number), mean = (raw[0] + raw[1] + raw[2]) / 3, warm = raw.map(v => Math.max(0, mean + (v - mean) * 1.4)), wx = Math.max(...warm, 1), boost = warm.map(v => Math.min(255, v * 190 / wx));
  const base = light ? [238, 240, 243] : [5, 5, 5], k = light ? .26 : .4;
  const tone = boost.map((v, i) => Math.round(v * k + base[i] * (1 - k)));
  root.style.setProperty('--amb-rgb', tone.join(', '));
@@ -13340,6 +13478,112 @@ function nhSpin(shortOnly) {
   try { navigator.vibrate && navigator.vibrate(12); } catch (_) {}
  }, reduce ? 50 : 2500);
 }
+// ——— Accueil : mot d'accueil, films à la une, mieux notés, idées d'achat ———
+const hmDay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+const hmFr = v => (v % 1 ? v.toFixed(1) : String(v)).replace('.', ',');
+function hmHelloHTML(unseen) {
+ const h = new Date().getHours(), day = new Date().getDay();
+ const name = String(profileData?.profile?.displayName || '').trim().split(/\s+/)[0];
+ const hi = h >= 5 && h < 12 ? 'Bonjour' : h >= 12 && h < 18 ? 'Bon après-midi' : 'Bonsoir';
+ const n = unseen.length, wait = n ? `${n} film${n > 1 ? 's' : ''} encore à découvrir dans votre collection.` : 'Vous avez tout vu, bravo !';
+ const line = !collection.length ? 'Ajoutez votre premier film pour donner vie à cet accueil.' : (h >= 18 || h < 5) ? (day === 5 || day === 6 ? `C’est le week-end : ${n ? wait : 'une bonne occasion de revoir un favori.'}` : `Envie d’un film ce soir ? ${wait}`) : wait;
+ return `<div class="hm-hello"><h1>${hi}${name ? ' ' + escapeHtml(name) : ''}</h1><p>${escapeHtml(line)}</p></div>`;
+}
+function hmRated() { return collection.map(m => ({ m, r: homeMovieRating(m).value })).filter(x => x.r > 0).sort((a, b) => b.r - a.r || (b.m.voteAverage || 0) - (a.m.voteAverage || 0)); }
+function hmFeatHTML(sorted, unseen, rated) {
+ const used = new Set(), out = [], day = hmDay();
+ const add = (label, m) => { if (!m || used.has(m.id) || !(m.backdrop || m.poster)) return; used.add(m.id); out.push([label, m]); };
+ const pickDay = list => list.length ? list[day % list.length] : null;
+ const good = unseen.filter(m => m.backdrop && m.id !== sorted[0]?.id).sort((a, b) => (b.voteAverage || 0) - (a.voteAverage || 0));
+ add('Et si vous regardiez…', pickDay(good.slice(0, 20)) || unseen[0]);
+ add('Dernier arrivé', sorted[0]);
+ add('Un de vos favoris à revoir', pickDay(rated.filter(x => x.r >= 8 && x.m.seen !== false && !used.has(x.m.id)).slice(0, 15).map(x => x.m)));
+ if (!out.length) return '';
+ return `<div class="hm-feat" data-keep="feat">${out.map(([l, m]) => `<button type="button" class="hm-slide" onclick='openMovieDetail(${JSON.stringify(m.id)})'><img src="${safeImageUrl(m.backdrop || m.poster)}" alt="" decoding="async" onerror="this.remove()"><small>${l}</small><strong>${escapeHtml(m.title)}</strong><em>${[m.releaseDate ? String(m.releaseDate).slice(0, 4) : '', formatRuntime(m.runtime), (m.genres || [])[0]].filter(Boolean).map(escapeHtml).join(' · ')}</em></button>`).join('')}</div>`;
+}
+function hmTopHTML(rated) {
+ const own = rated.length >= 3;
+ const list = own ? rated.slice(0, 12) : collection.filter(m => m.voteAverage > 0).map(m => ({ m, r: m.voteAverage })).sort((a, b) => b.r - a.r).slice(0, 12);
+ if (!list.length) return null;
+ return { own, html: `<div class="hm-row" data-keep="top">${list.map(({ m, r }, i) => `<button type="button" class="hm-top" onclick='openMovieDetail(${JSON.stringify(m.id)})'><i aria-hidden="true">${i + 1}</i><img src="${safeImageUrl(m.poster)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span>${escapeHtml(m.title)}</span><small class="hm-gold">★ ${hmFr(r)}</small></button>`).join('')}</div>` };
+}
+function hmOpenRated(own) { const sel = document.getElementById('sortSelect'); if (sel) sel.value = own ? 'myrating_desc' : 'rating_desc'; setCollectionView('all'); }
+
+// Idées d'achat : recommandations TMDB des films que vous notez le mieux, pondérées par vos genres préférés.
+const HM_RECO_KEY = 'home_reco_v1', HM_RECO_SKIP = 'home_reco_skip';
+const HM_GENRES = { 28: 'Action', 12: 'Aventure', 16: 'Animation', 35: 'Comédie', 80: 'Crime', 99: 'Documentaire', 18: 'Drame', 10751: 'Familial', 14: 'Fantastique', 36: 'Histoire', 27: 'Horreur', 10402: 'Musique', 9648: 'Mystère', 10749: 'Romance', 878: 'Science-Fiction', 53: 'Thriller', 10752: 'Guerre', 37: 'Western' };
+let hmRecoBusy = false;
+function hmReadJSON(key, def) { try { return JSON.parse(localStorage.getItem(key) || 'null') || def; } catch (_) { return def; } }
+function hmTastes() {
+ const films = collection.filter(m => !isSeries(m)), rated = films.map(m => ({ m, r: homeMovieRating(m).value })).filter(x => x.r > 0);
+ const mean = rated.length ? rated.reduce((t, x) => t + x.r, 0) / rated.length : 0, g = {};
+ if (rated.length >= 5) rated.forEach(({ m, r }) => (m.genres || []).forEach(k => { const o = g[k] || (g[k] = { s: 0, n: 0 }); o.s += r - mean + .4; o.n++; }));
+ else films.forEach(m => (m.genres || []).forEach(k => { const o = g[k] || (g[k] = { s: 0, n: 0 }); o.s += .5; o.n++; }));
+ const score = {}; Object.entries(g).forEach(([k, o]) => { score[k] = o.s / (o.n + 3) * Math.log2(o.n + 1); });
+ const seeds = (rated.filter(x => x.r >= 7).length >= 3 ? rated.filter(x => x.r >= 7) : films.map(m => ({ m, r: (m.refImage || m.refSound ? 2 : 0) + (m.voteAverage || 5) }))).filter(x => x.m.tmdb_id || x.m.tmdbId).sort((a, b) => b.r - a.r);
+ return { score, seeds, top: Object.entries(score).sort((a, b) => b[1] - a[1]).filter(x => x[1] > 0).slice(0, 3).map(x => x[0]) };
+}
+function hmRecoList() {
+ const cache = hmReadJSON(HM_RECO_KEY, null); if (!cache?.list) return null;
+ const owned = sagaOwnedIds(), skip = new Set(hmReadJSON(HM_RECO_SKIP, []));
+ return cache.list.filter(x => !owned.has(x.id + 'c') && !owned.has(x.id + 'w') && !skip.has(x.id)).slice(0, 18);
+}
+function hmRecoBody() {
+ if (!collection.some(m => (m.tmdb_id || m.tmdbId) && !isSeries(m))) return '<p class="hm-note">Ajoutez et notez quelques films : vos idées d’achat apparaîtront ici.</p>';
+ const list = hmRecoList();
+ if (!list) return `<div class="hm-row" aria-hidden="true">${'<div class="hm-reco is-wait"><div></div><b>&nbsp;</b><small>&nbsp;</small></div>'.repeat(6)}</div>`;
+ if (!list.length) return '<p class="hm-note">Plus d’idées pour le moment. Touchez « Renouveler » pour en chercher d’autres.</p>';
+ return `<div class="hm-row" data-keep="reco">${list.map(x => `<div class="hm-reco"><button type="button" onclick="hmRecoOpen(${Number(x.id)})"><img src="https://image.tmdb.org/t/p/w342${escapeHtml(x.poster_path)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><b>${escapeHtml(x.title)}</b><small>Car vous aimez ${escapeHtml(x.why)}</small></button><button type="button" class="hm-add" onclick="hmRecoAdd(${Number(x.id)})" aria-label="Ajouter ${escapeHtml(x.title)} à ma wishlist" title="Ajouter à ma wishlist">${svgMarkup('star')}</button></div>`).join('')}</div>`;
+}
+function hmRecoPaint() { const el = document.getElementById('hmReco'); if (!el) return; const x = el.querySelector('.hm-row')?.scrollLeft || 0; el.innerHTML = hmRecoBody(); const r = el.querySelector('.hm-row'); if (r) r.scrollLeft = x; }
+async function hmRecoLoad(force) {
+ if (hmRecoBusy || !navigator.onLine) return;
+ const cache = hmReadJSON(HM_RECO_KEY, null), { score, seeds } = hmTastes();
+ if (!seeds.length) return;
+ if (!force && cache?.list?.length && Date.now() - cache.at < 3 * 86400000) return;
+ hmRecoBusy = true;
+ try {
+  // Chaque renouvellement part d'autres favoris, pour varier les idées.
+  const round = force ? (cache?.round || 0) + 1 : (cache?.round || 0), pool = seeds.slice(0, 40), n = Math.min(12, pool.length);
+  const chosen = Array.from({ length: n }, (_, i) => pool[(round * n + i) % pool.length]);
+  const owned = sagaOwnedIds(), skip = new Set(hmReadJSON(HM_RECO_SKIP, [])), cand = new Map();
+  const limit = new Date(Date.now() - 120 * 86400000).toISOString().slice(0, 10);
+  const res = await Promise.all(chosen.map(({ m }) => fetch(`https://api.themoviedb.org/3/movie/${m.tmdb_id || m.tmdbId}/recommendations?api_key=${API_KEY}&language=fr-FR&page=1`).then(r => r.ok ? r.json() : null).catch(() => null)));
+  res.forEach((d, i) => (d?.results || []).forEach((x, k) => {
+   if (!x.poster_path || !x.release_date || x.release_date > limit || (x.vote_count || 0) < 150 || (x.vote_average || 0) < 6 || owned.has(x.id + 'c') || owned.has(x.id + 'w') || skip.has(x.id)) return;
+   const pts = Math.pow(chosen[i].r / 10, 2) * (1 - k / 30);
+   const c = cand.get(x.id) || { x, s: 0, best: 0, why: '' };
+   c.s += pts; if (pts > c.best) { c.best = pts; c.why = chosen[i].m.title; } cand.set(x.id, c);
+  }));
+  const per = {}, list = [...cand.values()].map(c => { const g = (c.x.genre_ids || []).map(id => score[HM_GENRES[id]] || 0); return { ...c, s: c.s + (g.length ? g.reduce((a, b) => a + b, 0) / g.length : 0) * .5 + (c.x.vote_average - 6.5) * .3 }; })
+   .sort((a, b) => b.s - a.s).filter(c => (per[c.why] = (per[c.why] || 0) + 1) <= 4).slice(0, 30)
+   .map(({ x, why }) => ({ id: x.id, title: x.title, original_title: x.original_title, release_date: x.release_date, poster_path: x.poster_path, backdrop_path: x.backdrop_path, overview: String(x.overview || '').slice(0, 260), vote_average: x.vote_average, vote_count: x.vote_count, genre_ids: x.genre_ids, media_type: 'movie', why }));
+  if (!list.length) { if (force) showToast('Aucune nouvelle idée pour le moment.'); return; }
+  localStorage.setItem(HM_RECO_KEY, JSON.stringify({ at: Date.now(), round, list }));
+  // Les idées déjà affichées ne bougent pas : on ne redessine qu'au premier chargement ou à la demande.
+  if (force || !cache?.list) hmRecoPaint();
+ } catch (e) { console.warn('idées d’achat', e); if (force) showToast('Impossible de chercher des idées pour le moment.'); }
+ finally { hmRecoBusy = false; }
+}
+const hmRecoFind = id => (hmReadJSON(HM_RECO_KEY, null)?.list || []).find(x => x.id === id);
+async function hmRecoAdd(id) {
+ const x = hmRecoFind(id); if (!x) return;
+ try { if (await addMovieFromTMDB(x, true, { quiet: true }) === 'added') { showToast(`« ${x.title} » ajouté à la wishlist.`); hmRecoPaint(); } }
+ catch (e) { console.warn('idée → wishlist', e); showToast('⚠️ Ajout impossible pour le moment.'); }
+}
+async function hmRecoOpen(id) {
+ const x = hmRecoFind(id); if (!x) return;
+ const q = encodeURIComponent(`${x.title} blu-ray`), url = { amazon: `https://www.amazon.fr/s?k=${q}`, fnac: `https://www.fnac.com/SearchResult/ResultList.aspx?Search=${q}` };
+ const pick = await brChoiceSheet(`${x.title} (${x.release_date.slice(0, 4)})`, `★ ${hmFr(Math.round(x.vote_average * 10) / 10)} sur TMDB. ${x.overview}${x.overview.length >= 260 ? '…' : ''}`, [
+  { k: 'add', icon: 'star', label: 'Ajouter à ma wishlist' },
+  { k: 'amazon', icon: 'search', label: 'Chercher le Blu-ray sur Amazon' },
+  { k: 'fnac', icon: 'search', label: 'Chercher le Blu-ray à la Fnac' },
+  { k: 'skip', icon: 'x', label: 'Ne plus me le proposer' }]);
+ if (!pick) return;
+ if (pick.k === 'add') return hmRecoAdd(id);
+ if (pick.k === 'skip') { localStorage.setItem(HM_RECO_SKIP, JSON.stringify([...hmReadJSON(HM_RECO_SKIP, []), id].slice(-300))); return hmRecoPaint(); }
+ window.open(url[pick.k], '_blank', 'noopener');
+}
 function setDeskHomeTab(tab) { deskHomeTab = tab; renderDeskHome(); }
 function renderDeskHome() {
  try { updateAmbient(); } catch (_) {}
@@ -13351,8 +13595,7 @@ function renderDeskHome() {
  deskHomeTab = 'home';
  const tabs = [];
  const grid = list => `<div class="nh-grid">${list}</div>`;
- const SEC_ICONS = { 'Derniers ajouts': 'clapper', 'En chiffres': 'barchart', 'Progression': 'trend', 'À regarder ce soir': 'dice', 'Mes références image & son': 'star', 'Sur Plex': 'tv' };
- const sec = (title, link, body, cls = '', count = '') => `<section class="nh-sec ${cls}"><div class="nh-sechead"><h2>${SEC_ICONS[title] ? `<span class="nh-secic" aria-hidden="true">${svgMarkup(SEC_ICONS[title])}</span>` : ''}${title}${count !== '' ? `<em class="nh-seccount">${count}</em>` : ''}</h2>${link || ''}</div>${body}</section>`;
+ const sec = (title, link, body, sub = '', id = '') => `<section class="nh-sec"><div class="nh-sechead"><div><h2>${title}</h2>${sub ? `<p class="nh-sub">${escapeHtml(sub)}</p>` : ''}</div>${link || ''}</div>${id ? `<div id="${id}">${body}</div>` : body}</section>`;
  const lk = (label, js) => `<button type="button" class="nh-link" onclick="${js}">${label} ›</button>`;
  let row = '';
  if (deskHomeTab !== 'home') {
@@ -13370,15 +13613,23 @@ function renderDeskHome() {
   const refs = sorted.filter(m => m.refImage || m.refSound);
   const dig = Array.isArray(typeof digitalLibrary !== 'undefined' ? digitalLibrary : null) ? digitalLibrary : [];
   const digRow = dig.length ? sec('Sur Plex', lk(`${dig.length} titres`, "switchTab('digital')"), `<div class="dh-posters nh-row">${dig.slice(0, 14).map(d => `<button type="button" class="dh-poster pcard is-digital" onclick="openDigitalDetail('${escapeHtml(String(d.id))}')">${posterCardHTML({ poster: d.posterData || d.poster, title: d.title, top: '<i class="pc-fmt is-plex">Plex</i>', chips: [d.year ? pcChip(String(d.year)) : ''] })}</button>`).join('')}</div>`) : '';
-  body = ''
-   + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow, '', sorted.length)
-   + sec('En chiffres', lk('Statistiques', "switchTab('stats')"), (() => { const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, n]) => t + n, 0); const others = rows.filter(([k]) => !/4K/i.test(k)); return `<div class="nh-fpills nh-kpis"><button type="button" onclick="switchTab('stats')"><b>${editions}</b><small>éditions</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est || buy)}</b><small>valeur</small></button><button type="button" onclick="switchTab('stats')"><b>${steel}</b><small>Steelbook${steel > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b style="color:#5fb0ff">${k4}</b><small>4K UHD</small></button>${others.map(([k, n, c]) => `<button type="button" onclick="switchTab('stats')"><b style="color:${c}">${n}</b><small>${escapeHtml(k)}</small></button>`).join('')}</div>`; })())
-   + sec('Progression', '', nhProgressHTML(editions, steel, rows))
+  const rated = hmRated(), top = hmTopHTML(rated), tastes = hmTastes().top;
+  // iPad : une seule des deux sections (références, Plex) occupe toute la largeur, sans trou à côté.
+  const alone = !refs.length || !dig.length, full = h => alone ? h.replace('class="nh-sec"', 'class="nh-sec is-full"') : h;
+  body = hmHelloHTML(unseen) + hmFeatHTML(sorted, unseen, rated)
+   + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow)
+   + (top ? sec(top.own ? 'Vos films les mieux notés' : 'Les mieux notés de votre collection', lk('Tout voir', `hmOpenRated(${top.own})`), top.html, top.own ? '' : 'D’après TMDB, en attendant vos propres notes') : '')
+   + sec('Idées d’achat', lk('Renouveler', 'hmRecoLoad(true)'), hmRecoBody(), tastes.length ? `Selon vos goûts : ${tastes.join(', ').toLowerCase()}` : 'Selon les films que vous possédez', 'hmReco')
    + (unseen.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setCollectionView('unseen')"), nhTonightHTML(unseen)) : '')
-   + (refs.length ? sec('Mes références image & son', lk('Toutes', "setCollectionView('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`, '', refs.length) : '')
-   + digRow;
+   + full(refs.length ? sec('Mes références image & son', lk('Toutes', "setCollectionView('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`) : '')
+   + full(digRow)
+   + sec('En chiffres', lk('Statistiques', "switchTab('stats')"), (() => { const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, n]) => t + n, 0); const others = rows.filter(([k]) => !/4K/i.test(k)); return `<div class="nh-fpills nh-kpis"><button type="button" onclick="switchTab('stats')"><b>${editions}</b><small>éditions</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est || buy)}</b><small>valeur</small></button><button type="button" onclick="switchTab('stats')"><b>${steel}</b><small>Steelbook${steel > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b style="color:#5fb0ff">${k4}</b><small>4K UHD</small></button>${others.map(([k, n, c]) => `<button type="button" onclick="switchTab('stats')"><b style="color:${c}">${n}</b><small>${escapeHtml(k)}</small></button>`).join('')}</div>`; })())
+   + sec('Progression', '', nhProgressHTML(editions, steel, rows));
  }
+ const keep = {}; box.querySelectorAll('[data-keep]').forEach(el => { keep[el.dataset.keep] = el.scrollLeft; });
  box.innerHTML = `<nav class="nh-tabs" aria-label="Accueil"${tabs.length ? '' : ' hidden'}>${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav>${body}`;
+ box.querySelectorAll('[data-keep]').forEach(el => { if (keep[el.dataset.keep]) el.scrollLeft = keep[el.dataset.keep]; });
+ if (collection.length) hmRecoLoad();
  requestAnimationFrame(() => { const a = box.querySelector('.nh-tabs .is-active'), ink = box.querySelector('.nh-ink'); if (a && ink) { ink.style.width = a.offsetWidth + 'px'; ink.style.transform = `translateX(${a.offsetLeft}px)`; } });
 }
 function pickRandomMovie() {
@@ -13930,6 +14181,7 @@ if (sortVal === 'title_desc') return b.title.localeCompare(a.title);
 if (sortVal === 'price_desc') return calculateMovieTotals(b).totalPurchase - calculateMovieTotals(a).totalPurchase;
 if (sortVal === 'estimated_desc') return calculateMovieTotals(b).totalEstimated - calculateMovieTotals(a).totalEstimated;
 if (sortVal === 'year_desc') return new Date(b.releaseDate || 0) - new Date(a.releaseDate || 0);
+if (sortVal === 'myrating_desc') return homeMovieRating(b).value - homeMovieRating(a).value || (b.voteAverage || 0) - (a.voteAverage || 0);
 if (sortVal === 'rating_desc') return (b.voteAverage || 0) - (a.voteAverage || 0);
 return 0;
 });
@@ -14153,13 +14405,15 @@ function renderDigitalDetail(item, extra = {}) {
  const on = k => digitalDetailTab === k ? 'is-active' : '';
  content.dataset.renderedId = '';
  content.innerHTML = `<div class="movie-detail-shell movie-detail-view has-v2 digital-v2">
-<section class="mdv2" aria-label="Fiche Plex"${extra.tmdbId ? ` data-tmdb="${escapeHtml(String(extra.tmdbId))}" data-type="${isShow ? 'tv' : 'movie'}"` : ''}>
+<section class="mdv2 fx" aria-label="Fiche Plex"${filmTintAttr(poster)}${extra.tmdbId ? ` data-tmdb="${escapeHtml(String(extra.tmdbId))}" data-type="${isShow ? 'tv' : 'movie'}"` : ''}>
+ <div class="fx-tint" aria-hidden="true"></div>
  <div class="mdv2-bg" style="background-image:url('${safeImageUrl(poster)}')"></div>
- <header class="mdv2-hero">
-  ${plexLink ? `<div class="mdv2-acts"><a class="mdv2-act" href="${escapeHtml(plexLink)}" target="_blank" rel="noopener noreferrer" title="Ouvrir dans Plex">${ic('tv', 'w-4 h-4')}<span class="mdv2-lbl">Ouvrir dans Plex</span></a></div>` : ''}
+ <div class="mdv2-hero">
+  ${poster ? `<img class="fx-poster" src="${safeImageUrl(poster)}" alt="" decoding="async" onerror="this.remove()">` : ''}
   <div class="mdv2-ht"><h2>${escapeHtml(item.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
   <p class="mdv2-refline"><span class="c">${isShow ? 'Série' : 'Film'} · Plex${item.sectionTitle ? ' · ' + escapeHtml(item.sectionTitle) : ''}</span></p></div>
- </header>
+ </div>
+ ${plexLink ? `<div class="fx-acts"><a class="fx-main" href="${escapeHtml(plexLink)}" target="_blank" rel="noopener noreferrer">${ic('tv', 'w-5 h-5')}<span>Ouvrir dans Plex</span></a></div>` : ''}
  <div class="mdv2-bar">
   <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="digitalDetailTab='tech';mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="digitalDetailTab='film';mdv2Go(this,'film')">Détails</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
  </div>
