@@ -8272,7 +8272,6 @@ body.theme-light .mdv2.fx :is(.g, .mdv2-refb.g.is-on, .mdv2-refb.g) { color: #8a
 body.theme-light .mdv2.fx { --fx-ink: 15, 23, 42; }
 .fx-tint { position: absolute; left: 0; right: 0; top: 0; height: 1080px; z-index: -2; opacity: 0; pointer-events: none; background: linear-gradient(180deg, rgb(var(--film, 0, 0, 0)) 0, rgb(var(--film, 0, 0, 0)) 46%, rgba(var(--film, 0, 0, 0), .55) 72%, rgba(var(--film, 0, 0, 0), 0) 100%); }
 .mdv2.fx[style*="--film"] .fx-tint { opacity: 1; }
-.mdv2.fx-fade .fx-tint { transition: opacity .35s ease; }
 .fx .mdv2-bg { height: 240px; background-position: center 25%; background-color: transparent; -webkit-mask-image: linear-gradient(180deg, #000 26%, rgba(0,0,0,.45) 56%, transparent 100%); mask-image: linear-gradient(180deg, #000 26%, rgba(0,0,0,.45) 56%, transparent 100%); }
 body.theme-light .fx .mdv2-bg { -webkit-mask-image: linear-gradient(180deg, #000 14%, rgba(0,0,0,.16) 50%, transparent 90%); mask-image: linear-gradient(180deg, #000 14%, rgba(0,0,0,.16) 50%, transparent 90%); }
 .fx .mdv2-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.22) 0, transparent 34%); }
@@ -8383,7 +8382,6 @@ html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,
 /* Thème clair : panneaux blancs translucides sur le fond crème */
 html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12):is(.ui-v2,#st13) body.theme-light :is(.ov-fx .fx-strip, .st > .fx-strip, .st .ck-sups, .st .ck-plex4, .st .ck-shoptop, .st .ck-chips span) { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .14); }
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12):is(.is-ipad,.desk-v2,#st13) body.theme-light #statsVisual .st .ck > .ck-c { background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .12); }
-@media (prefers-reduced-motion: reduce) { .mdv2.fx-fade .fx-tint { transition: none; } }
 /* ===== Accueil chaleureux : mot d'accueil, films à la une, mieux notés, idées d'achat ===== */
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-hello { margin: 4px 0 20px; }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-hello h1 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.025em; color: var(--v2-text); }
@@ -11254,8 +11252,35 @@ function mdv2Badges(text) {
  else if (/\bdts\b/i.test(t)) out.push(B('DTS', ''));
  return out.join('');
 }
-// Couleur du film (tirée de son image) qui habille le haut de la fiche ; gardée en mémoire pour un affichage immédiat.
-const filmTintCache = new Map();
+// Fond des fiches, affiché sans attente : couleur du film et miniature de son image (≈ 0,5 Ko), préparées
+// à l'avance pour toute la collection et gardées sur l'appareil ; l'image nette est chargée dès qu'une jaquette est à l'écran.
+const FILM_BG_KEY = 'film_bg_v1', filmBgWait = new Map();
+let filmBgStore = null, filmBgSaveTimer = 0;
+const filmBgAll = () => { if (!filmBgStore) { try { filmBgStore = JSON.parse(localStorage.getItem(FILM_BG_KEY) || '{}') || {}; } catch (_) { filmBgStore = {}; } } return filmBgStore; };
+const filmFile = url => (String(url || '').match(/image\.tmdb\.org\/t\/p\/(?:w\d+|original)(\/[\w-]+\.\w+)/) || [])[1] || String(url || '');
+const filmSized = (url, size) => String(url || '').replace(/(image\.tmdb\.org\/t\/p\/)(?:w\d+|original)\//, `$1${size}/`);
+function filmBgSave() {
+ clearTimeout(filmBgSaveTimer);
+ filmBgSaveTimer = setTimeout(() => { const all = filmBgAll(); try { localStorage.setItem(FILM_BG_KEY, JSON.stringify(all)); } catch (_) { try { localStorage.removeItem(FILM_BG_KEY); } catch (_) {} } }, 1500);
+}
+function filmBgLoad(url) {
+ const key = filmFile(url), all = filmBgAll(); if (!url || all[key]) return Promise.resolve(all[key] || null);
+ if (filmBgWait.has(key)) return filmBgWait.get(key);
+ const src = safeImageUrl(url), tmdb = key !== url;
+ const job = (async () => {
+  let raw = null, mini = '';
+  if (tmdb) try {
+   const res = await fetch(`https://images.weserv.nl/?url=${encodeURIComponent(filmSized(url, 'w300').replace(/^https?:\/\//, ''))}&w=32&h=18&fit=cover`);
+   const blob = res.ok ? await res.blob() : null;
+   if (blob && /^image\//.test(blob.type) && blob.size < 6000) { mini = await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(String(f.result)); f.onerror = () => ok(''); f.readAsDataURL(blob); }); raw = await extractPosterAccentColor(mini); posterAccentCache.delete(mini); }
+  } catch (_) {}
+  if (!raw && !mini) raw = await extractPosterAccentColor(src);
+  if (!raw && !mini) return null;
+  all[key] = [raw || '', mini]; if (tmdb) filmBgSave();
+  return all[key];
+ })().finally(() => filmBgWait.delete(key));
+ filmBgWait.set(key, job); return job;
+}
 function filmTintTone(raw) {
  const light = document.body.classList.contains('theme-light');
  const c = raw.split(',').map(Number), avg = (c[0] + c[1] + c[2]) / 3;
@@ -11263,16 +11288,51 @@ function filmTintTone(raw) {
  const tone = vivid.map(v => v * k);
  return (light ? tone.map((v, i) => [246, 240, 227][i] * .62 + Math.min(255, v * 1.7) * .38) : tone).map(Math.round).join(', ');
 }
-function filmTintAttr(url) { const raw = filmTintCache.get(url); return ` data-tint="${escapeHtml(url || '')}"${raw ? ` style="--film:${filmTintTone(raw)}"` : ''}`; }
-async function applyFilmTint(root) {
- const url = root?.dataset.tint; if (!url || filmTintCache.has(url)) return;
- const src = safeImageUrl(url); if (!src) return;
- let raw = /^https?:/.test(src) ? await extractPosterAccentColor(`https://images.weserv.nl/?url=${encodeURIComponent(src.replace(/^https?:\/\//, '').replace(/\/(w\d+|original)\//, '/w300/'))}&w=32&h=18&fit=cover`) : null;
- if (!raw) raw = await extractPosterAccentColor(src);
- if (!raw) return;
- filmTintCache.set(url, raw);
- if (root.isConnected) { root.style.setProperty('--film', filmTintTone(raw)); root.classList.add('fx-fade'); }
+function filmTintAttr(url) { const c = filmBgAll()[filmFile(url)]; return ` data-tint="${escapeHtml(url || '')}"${c?.[0] ? ` style="--film:${filmTintTone(c[0])}"` : ''}`; }
+// Image nette par-dessus une version légère, elle-même par-dessus la miniature : le fond n'est jamais vide.
+function filmBgCss(url) {
+ const mini = filmBgAll()[filmFile(url)]?.[1] || '', list = [safeImageUrl(url)];
+ if (filmFile(url) !== url) list.push(safeImageUrl(filmSized(url, 'w780')));
+ if (/^data:image\/[a-z]+;base64,[a-z0-9+/=]+$/i.test(mini)) list.push(mini);
+ return [...new Set(list)].map(u => `url('${u}')`).join(',');
 }
+async function applyFilmTint(root) {
+ const url = root?.dataset.tint; if (!url || filmBgAll()[filmFile(url)]) return;
+ const c = await filmBgLoad(url); if (!c || !root.isConnected) return;
+ if (c[0]) root.style.setProperty('--film', filmTintTone(c[0]));
+ const bg = root.querySelector('.mdv2-bg'); if (bg && c[1]) bg.style.backgroundImage = filmBgCss(url).replace(/&amp;/g, '&');
+}
+(() => {
+ const kept = new Map(); // images nettes déjà demandées, gardées décodées
+ const sharp = (url, size) => { const u = size ? filmSized(url, size) : url; if (!/^https:/.test(u) || kept.has(u)) return; const img = new Image(); img.decoding = 'async'; img.src = u; kept.set(u, img); if (kept.size > 60) kept.delete(kept.keys().next().value); };
+ const films = () => [...collection, ...wishlist];
+ const plex = () => Array.isArray(digitalLibrary) ? digitalLibrary : [];
+ const index = () => { const map = new Map(plex().map(d => [filmFile(d.posterData || d.poster), { plex: d, poster: d.posterData || d.poster }])); films().forEach(m => map.set(filmFile(m.poster), m)); return src => map.get(filmFile(src)); };
+ const backOf = m => m && (m.plex ? digitalBackdrop(m.plex) || m.poster : m.backdrop || m.poster);
+ const ready = (m, full) => { const go = url => { if (!url) return; filmBgLoad(url); sharp(url, 'w780'); if (full) sharp(url); }; if (m?.plex && !digitalBackdrop(m.plex)) digitalBackdropLoad(m.plex).then(url => go(url || m.poster)); else go(backOf(m)); };
+ // Au toucher : tout part avant même l'ouverture de la fiche.
+ document.addEventListener('pointerdown', e => {
+  const box = e.target.closest?.('button, .pcard, [onclick], a'), img = box?.querySelector('img') || (e.target.tagName === 'IMG' ? e.target : null), m = img && index()(img.getAttribute('src')); if (m) ready(m, true);
+ }, { passive: true, capture: true });
+ // À l'arrêt du défilement : images des films visibles.
+ const visible = () => {
+  if (document.hidden || !navigator.onLine || navigator.connection?.saveData) return;
+  const vh = innerHeight, seen = new Set(), byPoster = index();
+  for (const img of document.querySelectorAll('body > main img')) { if (seen.size >= 24) break; if (!img.offsetParent) continue; const b = img.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh || b.right < 0 || b.left > innerWidth) continue; const m = byPoster(img.getAttribute('src')); if (m && !seen.has(m)) { seen.add(m); ready(m); } }
+ };
+ let t = 0; const later = () => { clearTimeout(t); t = setTimeout(visible, 350); };
+ document.addEventListener('scroll', later, { passive: true, capture: true });
+ document.addEventListener('click', later, { passive: true });
+ // En arrière-plan : couleurs et miniatures de toute la collection, une seule fois par film.
+ let running = false;
+ const prepare = async () => {
+  if (running || !navigator.onLine) return; running = true;
+  try { const todo = films().map(backOf).filter(u => u && !filmBgAll()[filmFile(u)]); let fails = 0; const next = async () => { while (todo.length && fails < 8) { if (!await filmBgLoad(todo.shift())) fails++; } }; await Promise.all([next(), next(), next(), next()]);
+   const items = plex().slice(); fails = 0; const nextPlex = async () => { while (items.length && fails < 8) { const url = await digitalBackdropLoad(items.shift()); if (url === null) fails++; else if (url) await filmBgLoad(url); } }; await Promise.all([nextPlex(), nextPlex(), nextPlex()]); } finally { running = false; }
+ };
+ const start = () => { if (typeof brRevealed !== 'undefined' && !brRevealed) return setTimeout(start, 600); visible(); setTimeout(prepare, 1200); setTimeout(prepare, 15000); };
+ setTimeout(start, 600);
+})();
 function mdv2Html(movie) {
  if (String(mdv2MovieId) !== String(movie.id)) { mdv2MovieId = movie.id; mdv2EditionIdx = 0; mdv2Tab = 'tech'; }
  const on = k => mdv2Tab === k ? 'is-active' : '';
@@ -11337,7 +11397,7 @@ function mdv2Html(movie) {
   : `<div class="fx-acts"><button type="button" class="fx-main ${movie.seen ? 'is-seen' : ''}" onclick="mdv2KeepScroll(() => toggleMovieSeen(${idArg}))" aria-pressed="${!!movie.seen}" title="${movie.seen ? 'Marquer comme non vu' : 'Marquer comme vu'}">${ic('check', 'w-5 h-5')}<span>${movie.seen ? 'Vu' : 'Marquer comme vu'}</span></button>${editBtn}</div>`;
  return `<section class="mdv2 fx${mdv2Editing ? ' is-editing' : ''}" aria-label="Fiche du film"${filmTintAttr(bg)}>
  <div class="fx-tint" aria-hidden="true"></div>
- <div class="mdv2-bg" style="background-image:url('${safeImageUrl(bg)}')"></div>
+ <div class="mdv2-bg" style="background-image:${filmBgCss(bg)}"></div>
  ${mdv2Editing ? `<div class="mdv2-acts"><button type="button" class="mdv2-act is-done" onclick="toggleMovieDetailEdit(this)" title="Terminer les modifications">✓<span class="mdv2-lbl">Terminer</span></button></div>` : ''}
  <div class="mdv2-hero">
   ${movie.poster ? `<img class="fx-poster" src="${safeImageUrl(movie.poster)}" alt="" decoding="async" onerror="this.remove()">` : ''}
@@ -14431,11 +14491,41 @@ function formatDigitalSize(bytes) {
  return `${gb.toFixed(gb >= 10 ? 0 : 1)} Go`;
 }
 
+// Fiches Plex : image large du film (TMDB), comme dans la collection, à la place de l'affiche agrandie.
+// Gardée à part sur l'appareil pour survivre aux synchronisations Plex ; '' = aucune image connue.
+const PLEX_BACK_KEY = 'plex_backdrops_v1', plexBackWait = new Map();
+let plexBackStore = null;
+const plexBackAll = () => { if (!plexBackStore) { try { plexBackStore = JSON.parse(localStorage.getItem(PLEX_BACK_KEY) || '{}') || {}; } catch (_) { plexBackStore = {}; } } return plexBackStore; };
+const plexBackKey = item => (item.type === 'show' ? 'tv' : 'movie') + ':' + (item.tmdbId || `${item.title}|${item.year || ''}`);
+function digitalBackdrop(item) {
+ const path = plexBackAll()[plexBackKey(item)];
+ if (path) return `https://image.tmdb.org/t/p/w1280${path}`;
+ const own = item.tmdbId ? [...collection, ...wishlist].find(m => String(m.tmdb_id || m.tmdbId || '') === String(item.tmdbId) && isSeries(m) === (item.type === 'show')) : null;
+ return own?.backdrop || '';
+}
+function digitalBackdropSave(item, path) { const all = plexBackAll(); all[plexBackKey(item)] = path || ''; try { localStorage.setItem(PLEX_BACK_KEY, JSON.stringify(all)); } catch (_) {} }
+function digitalBackdropLoad(item) {
+ const key = plexBackKey(item), known = digitalBackdrop(item);
+ if (known || key in plexBackAll()) return Promise.resolve(known);
+ if (plexBackWait.has(key)) return plexBackWait.get(key);
+ const kind = item.type === 'show' ? 'tv' : 'movie', norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+ const job = (async () => {
+  try {
+   const q = item.tmdbId ? `${kind}/${encodeURIComponent(item.tmdbId)}?` : `search/${kind}?query=${encodeURIComponent(item.title)}${item.year ? `&${kind === 'tv' ? 'first_air_date_year' : 'year'}=${encodeURIComponent(item.year)}` : ''}&`;
+   const res = await fetch(`https://api.themoviedb.org/3/${q}api_key=${API_KEY}&language=fr-FR`); if (!res.ok && res.status !== 404) return null;
+   const d = res.ok ? await res.json() : {};
+   // Sans identifiant, seul un titre identique est accepté : mieux vaut l'affiche que l'image d'un autre film.
+   const hit = item.tmdbId ? d : (d.results || []).find(x => [x.title, x.original_title, x.name, x.original_name].some(t => norm(t) === norm(item.title)));
+   digitalBackdropSave(item, hit?.backdrop_path); return digitalBackdrop(item);
+  } catch (_) { return null; }
+ })().finally(() => plexBackWait.delete(key));
+ plexBackWait.set(key, job); return job;
+}
 function renderDigitalDetail(item, extra = {}) {
  const content = document.getElementById('modalContent');
  if (!content || content.dataset.digitalId !== item.id) return;
  // Même charte que la fiche d'un film de la collection (fiche v2), avec la version Plex en partie technique.
- const poster = item.posterData || item.poster || extra.poster || '';
+ const poster = item.posterData || item.poster || extra.poster || '', bg = digitalBackdrop(item) || poster;
  const isShow = item.type === 'show';
  const runtime = extra.runtime || item.duration || 0;
  const meta = [item.year, runtime ? formatRuntime(runtime) : '', (extra.genres || [])[0], extra.director].filter(Boolean).map(v => escapeHtml(String(v))).join(' · ');
@@ -14449,9 +14539,9 @@ function renderDigitalDetail(item, extra = {}) {
  const on = k => digitalDetailTab === k ? 'is-active' : '';
  content.dataset.renderedId = '';
  content.innerHTML = `<div class="movie-detail-shell movie-detail-view has-v2 digital-v2">
-<section class="mdv2 fx" aria-label="Fiche Plex"${filmTintAttr(poster)}${extra.tmdbId ? ` data-tmdb="${escapeHtml(String(extra.tmdbId))}" data-type="${isShow ? 'tv' : 'movie'}"` : ''}>
+<section class="mdv2 fx" aria-label="Fiche Plex"${filmTintAttr(bg)}${extra.tmdbId ? ` data-tmdb="${escapeHtml(String(extra.tmdbId))}" data-type="${isShow ? 'tv' : 'movie'}"` : ''}>
  <div class="fx-tint" aria-hidden="true"></div>
- <div class="mdv2-bg" style="background-image:url('${safeImageUrl(poster)}')"></div>
+ <div class="mdv2-bg" style="background-image:${filmBgCss(bg)}"></div>
  <div class="mdv2-hero">
   ${poster ? `<img class="fx-poster" src="${safeImageUrl(poster)}" alt="" decoding="async" onerror="this.remove()">` : ''}
   <div class="mdv2-ht"><h2>${escapeHtml(item.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
@@ -14499,11 +14589,12 @@ async function openDigitalDetail(digitalId) {
  modal.classList.remove('hidden');
  if (wasHidden) modal.querySelector(':scope > div').scrollTop = 0;
  lockDetailBackgroundScroll();
- if (!item.tmdbId) return;
+ if (!item.tmdbId) { const had = digitalBackdrop(item), got = await digitalBackdropLoad(item); if (got && got !== had && content.dataset.digitalId === item.id) renderDigitalDetail(item, {}); return; }
  try {
   const kind = item.type === 'show' ? 'tv' : 'movie';
   const res = await fetch(`https://api.themoviedb.org/3/${kind}/${item.tmdbId}?api_key=${API_KEY}&language=fr-FR&append_to_response=credits`);
   const detail = await res.json();
+  if (res.ok) digitalBackdropSave(item, detail.backdrop_path);
   const crew = detail.credits?.crew || [];
   const extra = {
    genres: (detail.genres || []).map(g => g.name),
