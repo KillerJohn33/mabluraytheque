@@ -7546,11 +7546,11 @@ html:is(.ui-v2,#vb1):is(.ui-v2,#vb2):is(.ui-v2,#vb3):is(.ui-v2,#vb4):is(.ui-v2,#
 .mdv2-edprices span { min-width: 0; } .mdv2-edprices strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mdv2-edprices small { display: block; font-size: 11.5px; font-weight: 500; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
 .mdv2-edprices b { flex: none; text-align: right; font-size: 16px; }
-#deskHome .nh-fpills button { border: 0; background: none; padding: 0; font: inherit; color: var(--v2-text); text-align: left; cursor: pointer; }
-#deskHome .nh-fpills small { display: block; font-size: 11.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
-#deskHome .nh-fpills { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
-#deskHome .nh-fpills button { text-align: center; padding: 10px 8px; border-radius: 16px; background: rgba(var(--rgb-neutral), .07); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
-#deskHome .nh-fpills b { display: block; font-size: 19px; font-weight: 800; }
+
+
+
+
+
 /* Wishlist harmonisée avec le reste de l'app */
 #wishlistTotalCount.wish-count { color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); }
 #tabWishlist :is(.wishlist-filter-toggle, .wishlist-calendar-toggle) { color: var(--v2-text) !important; }
@@ -7652,9 +7652,8 @@ html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection > .installation-heading > div:first-child { display: flex !important; }
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection .installation-empty { padding: 14px !important; min-height: 0 !important; }
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #equipmentList:empty, html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #equipmentFormHome:empty { display: none !important; }
-/* Accueil : bloc « En chiffres » */
-#deskHome .nh-kpis { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)) !important; }
-#deskHome .nh-kpis b { font-size: 20px !important; color: var(--v2-text); }
+
+
 /* iPad : vue étagère sur toute la largeur, 10 par rangée */
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6):is(.ui-v2,#ip7):is(.ui-v2,#ip8) body :is(#collectionGrid, #wishlistGrid, #digitalGrid).collection-shelf, html.is-ipad .collection-shelf { display: grid !important; grid-template-columns: repeat(10, minmax(0, 1fr)) !important; gap: .6rem !important; }
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6):is(.ui-v2,#ip7):is(.ui-v2,#ip8) body .collection-shelf .shelf-item, html.is-ipad .collection-shelf .shelf-item { width: 100% !important; height: auto !important; aspect-ratio: 2 / 3; }
@@ -7684,18 +7683,17 @@ html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(
 #sagasBox .saga-it i { position: absolute; left: 4px; right: 4px; top: 38%; font-style: normal; text-align: center; font-size: 10px; font-weight: 800; padding: 4px 2px; border-radius: 7px; color: rgb(var(--rgb-accent)); background: rgba(0,0,0,.6); }
 html:is(.desk-v2, .is-ipad) #sagasBox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 html:is(.desk-v2, .is-ipad) #sagasBox .saga-sum { grid-column: 1 / -1; }
-/* Accueil : progression et paliers */
-#deskHome .nh-prog { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 22px; background: rgba(var(--rgb-neutral), .07); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
-#deskHome .nh-pring { flex: none; width: 100px; height: 100px; border-radius: 50%; display: grid; place-items: center; }
-#deskHome .nh-pring span { width: 80px; height: 80px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: rgb(var(--rgb-bg)); }
-#deskHome .nh-pring b { font-size: 22px; font-weight: 800; color: var(--v2-text); }
-#deskHome .nh-pring small { font-size: 11px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
-#deskHome .nh-badges { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-#deskHome .nh-badge { padding: 8px 10px; border-radius: 14px; background: rgba(var(--rgb-neutral), .07); font-size: 11.5px; color: var(--v2-muted, rgba(var(--rgb-neutral), .65)); }
-#deskHome .nh-badge b { display: block; font-size: 13px; color: var(--v2-text); }
-#deskHome .nh-badge em { display: block; height: 3px; margin-top: 5px; border-radius: 3px; background: rgba(var(--rgb-neutral), .14); overflow: hidden; }
-#deskHome .nh-badge em i { display: block; height: 100%; background: rgb(var(--rgb-accent)); }
-html:is(.desk-v2, .is-ipad) #deskHome .nh-badges { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+
+
+
+
+
+
+
+
+
+
 /* Accueil : bento « À regarder ce soir » avec la roue */
 #deskHome .nh-bento { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
 #deskHome .nh-bento > * { padding: 14px 16px !important; border-radius: 22px !important; border: 0 !important; background: rgba(var(--rgb-neutral), .07) !important; box-shadow: none !important; min-height: 0 !important; font: inherit; text-align: left; color: var(--v2-text); padding: 14px; border-radius: 22px; background: rgba(var(--rgb-neutral), .07); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
@@ -7781,10 +7779,10 @@ html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-secic { flex: none; width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-accent), .35); }
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-secic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-seccount { font-style: normal; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 10px; background: rgba(var(--rgb-neutral), .09); color: var(--v2-muted); letter-spacing: 0; }
-html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9):not(.desk-v2) body #deskHome .nh-kpis { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
-html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-kpis button { border-radius: 18px !important; padding: 14px !important; text-align: left; background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
+
+
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body main .glass-card:not(.pcard):not(.pc-card) { background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
-html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome :is(.nh-prog, .nh-bento > *) { background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
+html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome :is(.nh-bento > *) { background: rgba(var(--rgb-neutral), .055) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-neutral), .14) !important; border-color: transparent !important; }
 /* ===== Stats « Cockpit » ===== */
 html:is(.ui-v2,#ck1):is(.ui-v2,#ck2):is(.ui-v2,#ck3):is(.ui-v2,#ck4):is(.ui-v2,#ck5):is(.ui-v2,#ck6):is(.ui-v2,#ck7):is(.ui-v2,#ck8):is(.ui-v2,#ck9) body #statsVisual { display: block !important; }
 .ck { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; color: var(--v2-text); }
@@ -8000,14 +7998,14 @@ html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,
 /* iPad : accueil en grille sans vide (sections appariées) */
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 22px !important; align-items: stretch; }
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome > * { grid-column: 1 / -1; min-width: 0; }
-html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome > .nh-sec:is(:has(.nh-kpis), :has(.nh-prog)) { grid-column: span 1; display: flex; flex-direction: column; }
+
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome > .nh-sec:has(.dh-posters):not(:first-of-type) { grid-column: span 1; }
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome > .nh-sec:has(.dh-posters):first-of-type { grid-column: 1 / -1; }
-html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome .nh-kpis { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; flex: 1; align-content: stretch; }
-html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome .nh-kpis > button { width: auto !important; margin: 0 !important; }
-html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome .nh-prog { flex: 1; flex-direction: column !important; align-items: stretch !important; gap: 14px !important; }
-html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome .nh-prog .nh-pring { align-self: center; }
-html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome .nh-badges { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+
+
+
+
+
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome .nh-bento { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-auto-rows: 1fr; gap: 12px !important; }
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome .nh-bento > .nh-wheel { grid-row: span 2; }
 html:is(.is-ipad,#hp1):is(.is-ipad,#hp2):is(.is-ipad,#hp3):is(.is-ipad,#hp4):is(.is-ipad,#hp5):is(.is-ipad,#hp6):is(.is-ipad,#hp7):is(.is-ipad,#hp8):is(.is-ipad,#hp9) body:not(:has(#tabHome.hidden)) #deskHome .nh-bento > .nh-mini { height: auto !important; }
@@ -8301,6 +8299,13 @@ html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herorow { flex: 1; flex-direction: column; justify-content: center; gap: 22px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-gauge { width: min(100%, 250px); height: auto; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herostats { flex: none; width: 100%; text-align: center; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herostats button { text-align: center; }
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-works .ck-worksrow { flex: 1; align-items: center; margin-top: 0; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-works svg { max-height: 96px; }
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen { align-items: stretch; text-align: left; justify-content: center; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen .ck-ringrow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen .ck-ring { width: 84px; height: 84px; flex: none; }
+/* Accueil : chiffres clés et paliers, dans la charte de la page Stats */
+html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs.ov-fx { margin: 0 0 22px; cursor: pointer; } html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs .fx-strip { margin: 0; }
+html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs .ov-legend i { width: 7px; height: 7px; border-radius: 50%; } html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs .ov-legend > span:first-child { gap: 3px 12px; } html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs .nh-link { flex: none; }
+html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs-goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; padding: 0 4px; }
+html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs-goals p { display: flex; align-items: baseline; gap: 5px; margin: 0; white-space: nowrap; } html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs-goals b { font-size: 21px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: rgb(var(--fx-ink)); } html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs-goals span { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; letter-spacing: -.01em; font-weight: 600; color: rgba(var(--fx-ink), .7); }
+html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs-goals s { display: block; height: 5px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: rgba(var(--fx-ink), .14); } html:is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs-goals s i { display: block; height: 100%; border-radius: 3px; }
+html:is(.desk-v2, .is-ipad):is(.ui-v2,#hs1):is(.ui-v2,#hs2):is(.ui-v2,#hs3):is(.ui-v2,#hs4):is(.ui-v2,#hs5):is(.ui-v2,#hs6):is(.ui-v2,#hs7):is(.ui-v2,#hs8):is(.ui-v2,#hs9):is(.ui-v2,#hs10):is(.ui-v2,#hs11):is(.ui-v2,#hs12) body #deskHome .hs-goals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* ===== Mon espace, dans le style des fiches film ===== */
 #tabSettings { --fx-ink: 255, 255, 255; } body.theme-light #tabSettings { --fx-ink: 15, 23, 42; }
 .es-photo { flex: none; width: 92px; height: 92px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; display: grid; place-items: center; cursor: pointer; color: rgba(var(--fx-ink), .7); background: rgba(var(--fx-ink), .1); box-shadow: 0 8px 20px rgba(0,0,0,.35), inset 0 0 0 1px rgba(var(--fx-ink), .2); }
@@ -8393,7 +8398,7 @@ html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-sechead h2 { font-size: 21px; letter-spacing: -.02em; }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-sub { margin: 3px 0 0; font-size: 13.5px; line-height: 1.35; color: rgba(var(--rgb-neutral), .66); }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-link { flex: none; color: rgba(var(--rgb-neutral), .72); padding: 4px 0; }
-html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome :is(.nh-prog, .nh-bento > *, .nh-kpis button) { background: rgba(var(--rgb-neutral), .075) !important; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome :is(.nh-bento > *) { background: rgba(var(--rgb-neutral), .075) !important; }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #homeMobileHero { display: none !important; }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .nh-spin { padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #0b0b0c; background: #fff; }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body.theme-light #deskHome .nh-spin { color: #fff; background: #0f172a; }
@@ -13420,20 +13425,24 @@ function nhPosterHTML(m, extraChip = '') {
  const y = m.releaseDate ? String(m.releaseDate).slice(0, 4) : '';
  return `<button type="button" class="dh-poster pcard" data-quick-movie="${escapeHtml(String(m.id))}" onclick='openMovieDetail(${JSON.stringify(m.id)})'>${posterCardHTML({ poster: m.poster, title: m.title, top: pcFormatTag(m), chips: [extraChip || (y ? pcChip(escapeHtml(y)) : ''), m.seen ? pcChip('Vu', 'is-seen') : ''] })}</button>`;
 }
-// Accueil : anneau « films vus » et paliers débloqués
-function nhProgressHTML(editions, steel, rows) {
- const n = collection.length, seen = collection.filter(m => m.seen).length, pct = n ? Math.round(seen / n * 100) : 0;
- const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, c]) => t + c, 0);
- const tier = (val, steps) => { const done = steps.filter(x => val >= x).pop(); const next = steps.find(x => val < x); return { done, next }; };
- const badge = (ico, val, steps, unit) => { const { done, next } = tier(val, steps);
-  const lab = x => `${x} ${x > 1 ? unit : unit.replace(/s\b/g, '')}`;
-  return `<div class="nh-badge">${ico}<b>${lab(done || next)}</b>${next ? `${val} / ${next}<em><i style="width:${Math.round(val / next * 100)}%"></i></em>` : 'Tous les paliers ✓'}</div>`; };
- return `<div class="nh-prog"><div class="nh-pring" style="background:conic-gradient(var(--v2-green,#34c759) 0 ${pct}%, rgba(var(--rgb-neutral),.12) 0)"><span><b>${pct} %</b><small>vus</small></span></div><div class="nh-badges">`
-  + badge('🏆', n, [10, 25, 50, 100, 250, 500, 1000], 'films')
-  + badge('💎', k4, [5, 10, 25, 50, 100, 250], 'en 4K')
-  + badge('✨', steel, [1, 5, 10, 25, 50, 100], 'Steelbooks')
-  + badge('🎬', seen, [10, 25, 50, 100, 250, 500], 'films vus')
-  + `</div></div>`;
+// Accueil : chiffres clés, dans la présentation et les couleurs de la page Stats
+const HS_COLORS = { '4K UHD': 'var(--sc1, #5fb0ff)', 'Blu-ray': 'var(--sc2, #a79bff)', DVD: 'var(--sc3, #f6c18a)' };
+function hsStatsHTML(rows, editions, steel) {
+ if (!editions) return '';
+ let est = 0, buy = 0; collection.forEach(m => (m.editions || []).forEach(e => { const b = parseFloat(e.purchasePrice) || 0; buy += b; est += parseFloat(e.estimatedPrice) || b; }));
+ const eur = v => Math.round(v).toLocaleString('fr-FR') + ' €', gain = est - buy, films = collection.filter(m => !isSeries(m)), seen = films.filter(m => m.seen).length;
+ const cells = [[films.length.toLocaleString('fr-FR'), 'film' + (films.length > 1 ? 's' : '')], [eur(est), 'valeur'], [`<span class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${eur(Math.abs(gain))}</span>`, 'plus-value'], [(films.length ? Math.round(seen / films.length * 100) : 0) + ' %', 'vus']];
+ const col = k => HS_COLORS[k] || 'rgba(var(--fx-ink), .4)';
+ return `<div class="hs st ov-fx" onclick="switchTab('stats')"><div class="fx-strip">${cells.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+ <div class="ov-fxtrack" aria-hidden="true">${rows.map(([k, n]) => `<i style="flex:${n};background:${col(k)}"></i>`).join('')}</div>
+ <div class="ov-legend"><span>${rows.map(([k, n]) => `<span><i style="background:${col(k)}"></i>${escapeHtml(k === '4K UHD' ? '4K' : k)} <b>${n}</b></span>`).join('')}</span><button type="button" class="nh-link">Statistiques ›</button></div></div>`;
+}
+// Accueil : prochains paliers de la collection
+function hsGoalsHTML(steel, rows) {
+ const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, c]) => t + c, 0), seen = collection.filter(m => m.seen).length;
+ const goal = (val, steps, one, many, color) => { const next = steps.find(x => val < x); return `<div><p><b>${val}</b><span>${next ? `sur ${next} ${next > 1 ? many : one}` : `${val > 1 ? many : one} · tous les paliers atteints`}</span></p><s><i style="width:${next ? Math.round(val / next * 100) : 100}%;background:${color}"></i></s></div>`; };
+ return `<div class="hs st hs-goals">` + goal(collection.length, [10, 25, 50, 100, 250, 500, 1000, 2000], 'titre', 'titres', 'var(--sc1, #5fb0ff)') + goal(k4, [5, 10, 25, 50, 100, 250, 500, 1000], 'en 4K', 'en 4K', 'var(--sc1, #5fb0ff)')
+  + goal(steel, [1, 5, 10, 25, 50, 100, 250, 500], 'steelbook', 'steelbooks', 'var(--sc2, #a79bff)') + goal(seen, [10, 25, 50, 100, 250, 500, 1000], 'film vu', 'films vus', '#34d399') + '</div>';
 }
 // Accueil : bento « À regarder ce soir » avec la roue de tirage au sort
 function nhTonightHTML(unseen) {
@@ -13667,15 +13676,14 @@ function renderDeskHome() {
   const rated = hmRated(), top = hmTopHTML(rated), tastes = hmTastes().top.slice(0, 3);
   // iPad : une seule des deux sections (références, Plex) occupe toute la largeur, sans trou à côté.
   const alone = !refs.length || !dig.length, full = h => alone ? h.replace('class="nh-sec"', 'class="nh-sec is-full"') : h;
-  body = hmHelloHTML(unseen) + hmFeatHTML(sorted, unseen, rated)
-   + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow)
+  body = hmHelloHTML(unseen) + hsStatsHTML(rows, editions, steel) + hmFeatHTML(sorted, unseen, rated)
+   + (editions ? sec('Prochains paliers', '', hsGoalsHTML(steel, rows)) : '')
+   + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow).replace('class="nh-sec"', 'class="nh-sec is-full"')
    + (top ? sec(top.own ? 'Vos films les mieux notés' : 'Les mieux notés de votre collection', lk('Tout voir', `hmOpenRated(${top.own})`), top.html, top.own ? '' : 'D’après TMDB, en attendant vos propres notes') : '')
    + sec('Idées d’achat', lk('Renouveler', 'hmRecoLoad(true)'), hmRecoBody(), tastes.length ? `D’après vos films et vos notes : ${tastes.join(', ').toLowerCase()}` : 'Selon les films que vous possédez', 'hmReco')
    + (unseen.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setCollectionView('unseen')"), nhTonightHTML(unseen)) : '')
    + full(refs.length ? sec('Mes références image & son', lk('Toutes', "setCollectionView('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`) : '')
-   + full(digRow)
-   + sec('En chiffres', lk('Statistiques', "switchTab('stats')"), (() => { const k4 = rows.filter(([k]) => /4K/i.test(k)).reduce((t, [, n]) => t + n, 0); const others = rows.filter(([k]) => !/4K/i.test(k)); return `<div class="nh-fpills nh-kpis"><button type="button" onclick="switchTab('stats')"><b>${editions}</b><small>éditions</small></button><button type="button" onclick="switchTab('stats')"><b>${eur(est || buy)}</b><small>valeur</small></button><button type="button" onclick="switchTab('stats')"><b>${steel}</b><small>Steelbook${steel > 1 ? 's' : ''}</small></button><button type="button" onclick="switchTab('stats')"><b style="color:#5fb0ff">${k4}</b><small>4K UHD</small></button>${others.map(([k, n, c]) => `<button type="button" onclick="switchTab('stats')"><b style="color:${c}">${n}</b><small>${escapeHtml(k)}</small></button>`).join('')}</div>`; })())
-   + sec('Progression', '', nhProgressHTML(editions, steel, rows));
+   + full(digRow);
  }
  const keep = {}; box.querySelectorAll('[data-keep]').forEach(el => { keep[el.dataset.keep] = el.scrollLeft; });
  box.innerHTML = `<nav class="nh-tabs" aria-label="Accueil"${tabs.length ? '' : ' hidden'}>${tabs.map(([k, l]) => `<button type="button" class="${deskHomeTab === k ? 'is-active' : ''}" onclick="setDeskHomeTab('${k}')">${l}</button>`).join('')}<i class="nh-ink" aria-hidden="true"></i></nav>${body}`;
