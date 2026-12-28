@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Blu-rayth&egrave;que">
@@ -29,8 +29,9 @@
  let a3=true; try{ a3=localStorage.getItem('ui_a3')!=='0'; }catch(_){}
  if(a3) root.classList.add('a3');
  let light=false; try{ light=localStorage.getItem('app_theme')==='theme-light'; }catch(_){}
- let bgc=''; try{ bgc=localStorage.getItem('app_bg')||''; }catch(_){}
- root.style.backgroundColor=bgc||(light?'#f3f6f8':'#050505');
+ // Fond : noir en thème sombre, crème en thème clair (les anciens fonds par défaut enregistrés sont remplacés).
+ let bgc=''; try{ bgc=localStorage.getItem('app_bg')||''; if(/^#(050505|eef0f3)$/i.test(bgc)){ localStorage.removeItem('app_bg'); bgc=''; } }catch(_){}
+ root.style.backgroundColor=bgc||(light?'#f6f0e3':'#000000');
  // Écran de chargement : posé hors du <body> (masqué pendant le démarrage), retiré par brReveal.
  const sp=document.createElement('div'); sp.id='brSplash'; sp.setAttribute('aria-hidden','true');
  sp.innerHTML='<div class="brs-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div><p class="brs-name">Blu-raythèque</p><div class="brs-bar"><i></i></div>';
@@ -41,8 +42,8 @@
 </script>
 <style>
 html.booting body { visibility: hidden; }
-#brSplash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #050505; color: #f5f7fa; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; transition: opacity .28s ease; }
-#brSplash.is-light { background: #f3f6f8; color: #0f172a; }
+#brSplash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #000000; color: #f5f7fa; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; transition: opacity .28s ease; }
+#brSplash.is-light { background: #f6f0e3; color: #0f172a; }
 #brSplash .brs-logo { width: 68px; height: 68px; border-radius: 20px; display: grid; place-items: center; color: rgb(34,211,238); background: rgba(34,211,238,.1); box-shadow: inset 0 0 0 1px rgba(34,211,238,.22); animation: brsPulse 1.6s ease-in-out infinite; }
 #brSplash.is-light .brs-logo { color: rgb(8,145,178); background: rgba(8,145,178,.1); box-shadow: inset 0 0 0 1px rgba(8,145,178,.22); }
 #brSplash .brs-logo svg { width: 34px; height: 34px; animation: brsSpin 2.4s linear infinite; }
@@ -6975,12 +6976,12 @@ html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3
   --rgb-blue2: 125, 211, 224; --on-blue2: #06262c;
   --rgb-azure: 125, 211, 224; --on-azure: #06262c;
   --rgb-neutral: 199, 199, 204;
-  --v2-bg: #050506; --v2-text: #f2f2f7; --v2-muted: #98989f;
+  --v2-bg: #000000; --v2-text: #f2f2f7; --v2-muted: #98989f;
   --v2-card: rgba(30, 30, 34, .56); --v2-card-2: rgba(255, 255, 255, .06);
   --v2-panel: rgba(30, 30, 34, .52);
   --v2-hair: inset 0 1px 0 rgba(200, 240, 248, .12), inset 0 0 0 .5px rgba(255, 255, 255, .10);
   --v2-lift: 0 12px 30px -18px rgba(0, 0, 0, .7);
-  --v2-header-bg: rgba(8, 8, 10, .5);
+  --v2-header-bg: rgba(0, 0, 0, .5);
   --v2-modal-bg: rgba(20, 20, 24, .78);
   --v2-overlay: rgba(0, 0, 0, .45);
   --v2-seg-bg: rgba(255, 255, 255, .07);
@@ -6996,13 +6997,13 @@ html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3
   --rgb-blue2: 44, 132, 150; --on-blue2: #ffffff;
   --rgb-azure: 44, 132, 150; --on-azure: #ffffff;
   --rgb-neutral: 72, 72, 74;
-  --v2-bg: #eef0f3; --v2-text: #1c1c1e; --v2-muted: #6e6e73;
+  --v2-bg: #f6f0e3; --v2-text: #1c1c1e; --v2-muted: #69655c;
   --v2-card: rgba(255, 255, 255, .62); --v2-card-2: rgba(255, 255, 255, .55);
   --v2-panel: rgba(255, 255, 255, .6);
   --v2-hair: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 .5px rgba(0, 0, 0, .07);
   --v2-lift: 0 12px 28px -18px rgba(0, 0, 0, .25);
-  --v2-header-bg: rgba(238, 240, 243, .6);
-  --v2-modal-bg: rgba(246, 247, 249, .84);
+  --v2-header-bg: rgba(246, 240, 227, .6);
+  --v2-modal-bg: rgba(250, 246, 237, .88);
   --v2-overlay: rgba(28, 28, 30, .28);
   --v2-seg-bg: rgba(0, 0, 0, .05);
   --a3-on-bg: rgba(255, 255, 255, .85);
@@ -7095,8 +7096,8 @@ html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3
 /* Téléphone et iPad : fond neutre uni (pas de reflets colorés), pour une barre d'état propre en thème clair comme sombre */
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) body::before { content: none !important; display: none !important; }
 /* Fond : la couleur de base passe sur la racine pour que le fond flou (body::before) reste visible partout */
-html.a3 { background: #050506 !important; }
-html.a3:has(> body.theme-light) { background: #eef0f3 !important; }
+html.a3 { background: #000000 !important; }
+html.a3:has(> body.theme-light) { background: #f6f0e3 !important; }
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) body { background: transparent !important; }
 /* « Choisis un film pour moi » : le bouton Lancer ne sort plus du panneau */
 html body #homeWidgetRandom #randomFilter { min-width: 0 !important; width: auto !important; }
@@ -7459,7 +7460,7 @@ html.tab-entering html:is(.ui-v2,#fl1):is(.ui-v2,#fl2):is(.ui-v2,#fl3):is(.ui-v2
 #detailModal > div:is(:has(.movie-detail-view.has-v2), :has(.mdv2.is-editing)) > .detail-modal-close { color: #fff !important; background: rgba(0,0,0,.38) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important; }
 
 .movie-detail-shell.movie-detail-editing > .mdv2 { display: none !important; }
-:root { --rgb-bg: 5, 5, 5; } body.theme-light { --rgb-bg: 238, 240, 243; }
+:root { --rgb-bg: 0, 0, 0; } body.theme-light { --rgb-bg: 246, 240, 227; }
 body.theme-light .mdv2-ht h2, body.theme-light .mdv2-ht p { color: var(--v2-text, #0f172a); text-shadow: 0 1px 10px rgba(255,255,255,.6); }
 .mdv2 { position: relative; isolation: isolate; color: var(--v2-text, #f4f6f8); background: rgb(var(--rgb-bg)); min-height: 100%; }
 .mdv2-bg { position: absolute; left: 0; right: 0; top: 0; height: 560px; z-index: -1; background: #111 center top / cover no-repeat; }
@@ -7851,12 +7852,7 @@ body:not(.theme-light) #editDoneBar { color: #04161c; }
 html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero :is(h3, p, a, button, span:not(.icon-inline)) { color: #fff !important; }
 html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero .movie-seen-toggle:not(.app-action-green) :is(*), html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero .movie-seen-toggle:not(.app-action-green) { color: #fff !important; opacity: 1 !important; }
 html:is(.ui-v2,#lh1):is(.ui-v2,#lh2):is(.ui-v2,#lh3):is(.ui-v2,#lh4) body.theme-light #modalContent .movie-detail-editing.has-v2 .movie-detail-hero button { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.22) !important; }
-/* ===== Ambiance cinéma : fond teinté par la jaquette du dernier ajout, grain, verre dépoli ===== */
-#ambLayer { position: fixed; left: 0; right: 0; top: 0; height: 100vh; z-index: 0; pointer-events: none; overflow: hidden; display: none; }
-html.ui-v2 #ambLayer { display: block; }
-#ambLayer .amb-img { position: absolute; inset: 0; display: none; background: linear-gradient(180deg, rgb(var(--amb-rgb)) 0, rgb(var(--amb-rgb)) 140px, rgba(var(--amb-rgb), 0) 640px); }
-html.has-amb #ambLayer .amb-img { display: block; }
-html.has-amb.ui-v2 body::after, html:is(.has-amb,#ab1):is(.has-amb,#ab2):is(.has-amb,#ab3).ui-v2 body::after { background: rgb(var(--amb-rgb)) !important; }
+/* ===== Accueil : verre dépoli ===== */
 html.ui-v2 body > main { position: relative; z-index: 1; }
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-sechead h2 { display: flex; align-items: center; gap: 9px; }
 html:is(.ui-v2,#am1):is(.ui-v2,#am2):is(.ui-v2,#am3):is(.ui-v2,#am4):is(.ui-v2,#am5):is(.ui-v2,#am6):is(.ui-v2,#am7):is(.ui-v2,#am8):is(.ui-v2,#am9) body #deskHome .nh-secic { flex: none; width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .14); box-shadow: inset 0 0 0 .5px rgba(var(--rgb-accent), .35); }
@@ -8384,9 +8380,11 @@ html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herorow { flex: 1; flex-direction: column; justify-content: center; gap: 22px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-gauge { width: min(100%, 250px); height: auto; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herostats { flex: none; width: 100%; text-align: center; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herostats button { text-align: center; }
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-works .ck-worksrow { flex: 1; align-items: center; margin-top: 0; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-works svg { max-height: 96px; }
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen { align-items: stretch; text-align: left; justify-content: center; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen .ck-ringrow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen .ck-ring { width: 84px; height: 84px; flex: none; }
+/* Thème clair : panneaux blancs translucides sur le fond crème */
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12):is(.ui-v2,#st13) body.theme-light :is(.ov-fx .fx-strip, .st > .fx-strip, .st .ck-sups, .st .ck-plex4, .st .ck-shoptop, .st .ck-chips span) { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .14); }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12):is(.is-ipad,.desk-v2,#st13) body.theme-light #statsVisual .st .ck > .ck-c { background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .12); }
 @media (prefers-reduced-motion: reduce) { .mdv2.fx-fade .fx-tint { transition: none; } }
 /* ===== Accueil chaleureux : mot d'accueil, films à la une, mieux notés, idées d'achat ===== */
-html.has-amb body:has(#tabHome:not(.hidden)) #ambLayer .amb-img { background: linear-gradient(180deg, rgb(var(--amb-rgb)) 0, rgb(var(--amb-rgb)) 38%, rgba(var(--amb-rgb), .42) 100%); }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-hello { margin: 4px 0 20px; }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-hello h1 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.025em; color: var(--v2-text); }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-hello p { margin: 7px 0 0; font-size: 15.5px; line-height: 1.4; color: rgba(var(--rgb-neutral), .72); }
@@ -8501,7 +8499,6 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 </style>
 </head>
 <body class="theme-noir text-gray-100 min-h-screen pb-10 selection:bg-cyan-500 selection:text-white">
-<div id="ambLayer" aria-hidden="true"><div class="amb-img"></div></div>
 
 <header class="relative sticky top-0 z-40 p-4 glass-card border-b-0 border-b-[0.5px] border-white/10 text-center font-extrabold text-xl tracking-wide flex items-center justify-center gap-2.5">
 <span class="icon-chip chip-lg" data-icon="disc"></span>
@@ -10221,9 +10218,9 @@ function animateActiveTabPanel(tab) {
 
 // ——— Interface : couleur du fond (textes clairs ou foncés selon la luminosité) ———
 const APP_BGS = [
- ['Noir', '#050505'], ['Graphite', '#1c1d21'], ['Nuit', '#0b1a2e'], ['Océan', '#0e3a52'], ['Bleu roi', '#1e3a8a'],
+ ['Noir', '#000000'], ['Graphite', '#1c1d21'], ['Nuit', '#0b1a2e'], ['Océan', '#0e3a52'], ['Bleu roi', '#1e3a8a'],
  ['Forêt', '#0f2e22'], ['Émeraude', '#065f46'], ['Prune', '#2a1238'], ['Violet', '#4c1d95'], ['Bordeaux', '#4a0e1c'],
- ['Rouge', '#9f1d2c'], ['Chocolat', '#2e1c12'], ['Blanc', '#ffffff'], ['Perle', '#eef0f3'], ['Crème', '#faf3e0'],
+ ['Rouge', '#9f1d2c'], ['Chocolat', '#2e1c12'], ['Blanc', '#ffffff'], ['Perle', '#eef1f4'], ['Crème', '#f6f0e3'],
  ['Jaune', '#fde68a'], ['Pêche', '#fed7aa'], ['Rose', '#fbcfe8'], ['Lavande', '#ddd6fe'], ['Ciel', '#bae6fd'],
  ['Menthe', '#bbf7d0'], ['Sable', '#e7dcc8']
 ];
@@ -10241,14 +10238,13 @@ function applyAppBg(hex, save) {
  } else {
   root.style.removeProperty('background'); root.style.removeProperty('--app-bg'); document.body.style.removeProperty('--rgb-bg'); document.body.style.removeProperty('--v2-bg'); root.classList.remove('has-app-bg');
  }
- document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', hex || (document.body.classList.contains('theme-light') ? '#eef0f3' : '#050505')));
+ document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', hex || (document.body.classList.contains('theme-light') ? '#f6f0e3' : '#000000')));
  renderAppBgGrid();
- if (typeof updateAmbient === 'function') updateAmbient();
 }
 function renderAppBgGrid() {
  const grid = document.getElementById('appBgGrid'); if (!grid) return;
  let cur = ''; try { cur = localStorage.getItem('app_bg') || ''; } catch (_) {}
- if (!cur) cur = document.body.classList.contains('theme-light') ? '#eef0f3' : '#050505';
+ if (!cur) cur = document.body.classList.contains('theme-light') ? '#f6f0e3' : '#000000';
  if (!grid.children.length) {
   if (window.ResizeObserver) new ResizeObserver(() => renderAppBgGrid()).observe(grid);
   grid.innerHTML = '<i class="app-bg-ring" aria-hidden="true"></i>' + APP_BGS.map(([name, hex]) => `<button type="button" data-bg="${hex}" title="${name}" aria-label="${name}" style="background:${hex}" onclick="applyAppBg('${hex}', true)"><span style="color:${appBgIsLight(hex) ? '#111' : '#fff'}">Aa</span></button>`).join('');
@@ -10259,7 +10255,7 @@ function renderAppBgGrid() {
  else if (ring) ring.style.opacity = '0';
 }
 function changeTheme(themeClass, keepBg) {
- setTimeout(() => { try { updateAmbient(); } catch (_) {} }, 0);
+ setTimeout(syncBarColor, 0);
 const selectedTheme = themeClass === 'theme-light' ? 'theme-light' : 'theme-noir';
 if (!keepBg && typeof applyAppBg === 'function' && document.body.style.getPropertyValue('--rgb-bg')) { try { localStorage.removeItem('app_bg'); } catch (_) {} setTimeout(() => applyAppBg('', false)); }
 document.body.className = `${selectedTheme} text-gray-100 min-h-screen pb-10 selection:bg-cyan-500 selection:text-white`;
@@ -11265,7 +11261,7 @@ function filmTintTone(raw) {
  const c = raw.split(',').map(Number), avg = (c[0] + c[1] + c[2]) / 3;
  const vivid = c.map(v => Math.max(0, avg + (v - avg) * 1.45)), k = 118 / Math.max(...vivid, 1);
  const tone = vivid.map(v => v * k);
- return (light ? tone.map((v, i) => [238, 240, 243][i] * .62 + Math.min(255, v * 1.7) * .38) : tone).map(Math.round).join(', ');
+ return (light ? tone.map((v, i) => [246, 240, 227][i] * .62 + Math.min(255, v * 1.7) * .38) : tone).map(Math.round).join(', ');
 }
 function filmTintAttr(url) { const raw = filmTintCache.get(url); return ` data-tint="${escapeHtml(url || '')}"${raw ? ` style="--film:${filmTintTone(raw)}"` : ''}`; }
 async function applyFilmTint(root) {
@@ -12143,31 +12139,11 @@ function openSpaceSection(section) {
 }
 
 let currentTab = 'home';
-// Fond d'ambiance : une seule couleur unie, tirée de la jaquette du dernier film ajouté, qui se fond vers le bas.
-// La barre de statut prend cette même couleur. Désactivé si une couleur de fond personnalisée est choisie.
-async function updateAmbient() {
- const root = document.documentElement;
- const list = (typeof collection !== 'undefined' && collection.length ? collection : (typeof wishlist !== 'undefined' ? wishlist : [])).filter(m => m.poster);
- const m = list.slice().sort((a, b) => String(b.addedAt || '').localeCompare(String(a.addedAt || '')))[0];
- const url = m ? safeImageUrl(m.poster) : '';
- // Une couleur de fond personnalisée (autre que Noir ou Perle, les fonds par défaut) reste prioritaire.
- let custom = ''; try { custom = (localStorage.getItem('app_bg') || '').toLowerCase(); } catch (_) {}
- const blocked = custom && !['#050505', '#eef0f3'].includes(custom);
- // Analyse de la couleur via un proxy d'images qui autorise la lecture des pixels (la jaquette TMDB directe peut la bloquer).
- const small = url ? `https://images.weserv.nl/?url=${encodeURIComponent(url.replace(/^https?:\/\//, '').replace(/\/w\d+\//, '/w92/'))}&w=24&h=36&fit=cover` : '';
- let accent = !url || blocked ? null : await extractPosterAccentColor(small);
- if (!accent && url && !blocked) accent = await extractPosterAccentColor(url);
- if (!accent || blocked) { root.classList.remove('has-amb'); root.style.removeProperty('--amb-rgb'); return; }
- const light = document.body.classList.contains('theme-light');
- // Couleur ravivée (canal le plus fort ramené à 190) pour éviter une teinte terne, puis mêlée au fond.
- const raw = accent.split(',').map(Number), mean = (raw[0] + raw[1] + raw[2]) / 3, warm = raw.map(v => Math.max(0, mean + (v - mean) * 1.4)), wx = Math.max(...warm, 1), boost = warm.map(v => Math.min(255, v * 190 / wx));
- const base = light ? [238, 240, 243] : [5, 5, 5], k = light ? .26 : .4;
- const tone = boost.map((v, i) => Math.round(v * k + base[i] * (1 - k)));
- root.style.setProperty('--amb-rgb', tone.join(', '));
- root.classList.add('has-amb');
- const hex = '#' + tone.map(v => v.toString(16).padStart(2, '0')).join('');
- const modal = document.getElementById('detailModal');
- if (!modal || modal.classList.contains('hidden')) document.querySelectorAll('meta[name="theme-color"]').forEach(el => el.setAttribute('content', hex));
+// Barre de statut : même couleur que le fond (noir, crème ou couleur choisie dans les options).
+function syncBarColor() {
+ const modal = document.getElementById('detailModal'); if (modal && !modal.classList.contains('hidden')) return;
+ let bg = ''; try { bg = localStorage.getItem('app_bg') || ''; } catch (_) {}
+ document.querySelectorAll('meta[name="theme-color"]').forEach(el => el.setAttribute('content', bg || (document.body.classList.contains('theme-light') ? '#f6f0e3' : '#000000')));
 }
 function switchTab(tab) {
 currentTab = tab;
@@ -13677,7 +13653,6 @@ async function hmRecoOpen(id) {
 }
 function setDeskHomeTab(tab) { deskHomeTab = tab; renderDeskHome(); }
 function renderDeskHome() {
- try { updateAmbient(); } catch (_) {}
  const tab = document.getElementById('tabHome'); if (!tab) return;
  let box = document.getElementById('deskHome');
  if (!box) { box = document.createElement('section'); box.id = 'deskHome'; box.setAttribute('aria-label', 'Accueil'); tab.before(box); }
