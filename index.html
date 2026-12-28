@@ -8391,6 +8391,9 @@ html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-add { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: rgba(0,0,0,.58); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-add svg { width: 19px; height: 19px; }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-reco.is-wait img, html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-reco.is-wait div { aspect-ratio: 2/3; border-radius: 16px; background: rgba(var(--rgb-neutral), .08); }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-chips { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 0 14px; max-width: 100%; width: fit-content; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-chips::-webkit-scrollbar { display: none; }
+html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-chips .choice-option { flex: none; width: auto; min-height: 40px; padding: 0 15px; font-size: 13.5px; white-space: nowrap; text-align: center; }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10) body #deskHome .hm-note { margin: 0; padding: 18px; border-radius: 20px; font-size: 14.5px; line-height: 1.45; color: rgba(var(--rgb-neutral), .78); background: rgba(var(--rgb-neutral), .075); }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-hello h1 { font-size: 38px; }
 html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#hm5):is(.ui-v2,#hm6):is(.ui-v2,#hm7):is(.ui-v2,#hm8):is(.ui-v2,#hm9):is(.ui-v2,#hm10):is(.desk-v2, .is-ipad) body #deskHome .hm-feat { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-auto-rows: 198px; overflow: visible; margin: 0; padding: 0; gap: 14px; }
@@ -13509,57 +13512,117 @@ function hmTopHTML(rated) {
 }
 function hmOpenRated(own) { const sel = document.getElementById('sortSelect'); if (sel) sel.value = own ? 'myrating_desc' : 'rating_desc'; setCollectionView('all'); }
 
-// Idées d'achat : recommandations TMDB des films que vous notez le mieux, pondérées par vos genres préférés.
-const HM_RECO_KEY = 'home_reco_v1', HM_RECO_SKIP = 'home_reco_skip';
+// Idées d'achat : profil établi sur ce que vous possédez ET notez, puis quatre sources
+// (sagas à compléter, réalisateurs favoris, films voisins de vos favoris, incontournables de vos mélanges de genres).
+const HM_RECO_KEY = 'home_reco_v2', HM_RECO_SKIP = 'home_reco_skip', HM_RECO_NO = 'home_reco_no';
 const HM_GENRES = { 28: 'Action', 12: 'Aventure', 16: 'Animation', 35: 'Comédie', 80: 'Crime', 99: 'Documentaire', 18: 'Drame', 10751: 'Familial', 14: 'Fantastique', 36: 'Histoire', 27: 'Horreur', 10402: 'Musique', 9648: 'Mystère', 10749: 'Romance', 878: 'Science-Fiction', 53: 'Thriller', 10752: 'Guerre', 37: 'Western' };
-let hmRecoBusy = false;
+const HM_GENRE_ID = Object.fromEntries(Object.entries(HM_GENRES).map(([id, n]) => [n, Number(id)]));
+let hmRecoBusy = false, hmRecoFilter = '';
 function hmReadJSON(key, def) { try { return JSON.parse(localStorage.getItem(key) || 'null') || def; } catch (_) { return def; } }
+const hmPairs = list => { const g = [...new Set(list)].sort(), out = []; g.forEach((a, i) => g.slice(i + 1).forEach(b => out.push(a + '+' + b))); return out; };
 function hmTastes() {
- const films = collection.filter(m => !isSeries(m)), rated = films.map(m => ({ m, r: homeMovieRating(m).value })).filter(x => x.r > 0);
- const mean = rated.length ? rated.reduce((t, x) => t + x.r, 0) / rated.length : 0, g = {};
- if (rated.length >= 5) rated.forEach(({ m, r }) => (m.genres || []).forEach(k => { const o = g[k] || (g[k] = { s: 0, n: 0 }); o.s += r - mean + .4; o.n++; }));
- else films.forEach(m => (m.genres || []).forEach(k => { const o = g[k] || (g[k] = { s: 0, n: 0 }); o.s += .5; o.n++; }));
- const score = {}; Object.entries(g).forEach(([k, o]) => { score[k] = o.s / (o.n + 3) * Math.log2(o.n + 1); });
- const seeds = (rated.filter(x => x.r >= 7).length >= 3 ? rated.filter(x => x.r >= 7) : films.map(m => ({ m, r: (m.refImage || m.refSound ? 2 : 0) + (m.voteAverage || 5) }))).filter(x => x.m.tmdb_id || x.m.tmdbId).sort((a, b) => b.r - a.r);
- return { score, seeds, top: Object.entries(score).sort((a, b) => b[1] - a[1]).filter(x => x[1] > 0).slice(0, 3).map(x => x[0]) };
+ const films = collection.filter(m => !isSeries(m)).map(m => ({ m, r: homeMovieRating(m).value, g: (m.genres || []).filter(x => HM_GENRE_ID[x]) })), n = Math.max(1, films.length);
+ const rated = films.filter(x => x.r > 0), mean = rated.length ? rated.reduce((t, x) => t + x.r, 0) / rated.length : 0;
+ const count = {}, sum = {}, cnt = {}, pair = {}, dirs = {};
+ films.forEach(({ m, r, g }) => {
+  // Un film bien noté pèse plus lourd, un film mal noté pèse peu : la quantité possédée reste le signal principal.
+  const w = r ? Math.min(1.5, Math.max(.25, 1 + (r - mean) * .25)) : .8;
+  g.forEach(k => { count[k] = (count[k] || 0) + w; if (r) { sum[k] = (sum[k] || 0) + r; cnt[k] = (cnt[k] || 0) + 1; } });
+  hmPairs(g).forEach(k => { pair[k] = (pair[k] || 0) + w; });
+  String(m.director || '').split(',').map(x => x.trim()).filter(Boolean).forEach(d => { const o = dirs[d] || (dirs[d] = { n: 0, s: 0, k: 0, best: null }); o.n++; if (r) { o.s += r; o.k++; } if (!o.best || r > o.best.r) o.best = { t: m.title, r }; });
+ });
+ const no = hmReadJSON(HM_RECO_NO, {}), gMax = Math.max(1, ...Object.values(count)), pMax = Math.max(1, ...Object.values(pair));
+ const genre = Object.fromEntries(Object.entries(count).map(([k, v]) => [k, { w: v / gMax, share: v / n }]));
+ const fit = list => {
+  const g = list.filter(k => HM_GENRE_ID[k]); if (!g.length) return -1;
+  const vals = g.map(k => genre[k]?.w || 0).sort((a, b) => b - a), top = vals.length > 1 ? vals.slice(0, 2) : [vals[0], vals[0] / 2];
+  const rare = g.filter(k => (genre[k]?.share || 0) < .08).length;
+  const ps = hmPairs(g).map(k => pair[k] || 0), p = ps.length ? Math.max(...ps) / pMax : (genre[g[0]]?.w || 0) * .4;
+  const bad = hmPairs(g).reduce((t, k) => t + (no[k] || 0), 0);
+  return top.reduce((a, b) => a + b, 0) / top.length * 2.2 + Math.sqrt(p) * 1.4 - rare * .55 - Math.min(1.5, bad * .2);
+ };
+ const favDirs = Object.entries(dirs).filter(([, o]) => o.n >= 2 && o.k && o.s / o.k >= 7.4).map(([d, o]) => ({ d, n: o.n, avg: o.s / o.k, best: o.best.t })).sort((a, b) => (b.avg - 6.5) * Math.log2(b.n + 1) - (a.avg - 6.5) * Math.log2(a.n + 1));
+ const strong = rated.filter(x => x.r >= 8);
+ const seeds = (strong.length >= 6 ? strong : films).filter(x => x.m.tmdb_id || x.m.tmdbId).map(x => ({ ...x, f: fit(x.g) + (x.r || 6) * .35 })).sort((a, b) => b.f - a.f);
+ return { films, genre, fit, favDirs, seeds, dirAvg: dirs, pairs: Object.entries(pair).sort((a, b) => b[1] - a[1]).map(x => x[0]), top: Object.entries(count).sort((a, b) => b[1] - a[1]).map(x => x[0]) };
 }
 function hmRecoList() {
  const cache = hmReadJSON(HM_RECO_KEY, null); if (!cache?.list) return null;
  const owned = sagaOwnedIds(), skip = new Set(hmReadJSON(HM_RECO_SKIP, []));
- return cache.list.filter(x => !owned.has(x.id + 'c') && !owned.has(x.id + 'w') && !skip.has(x.id)).slice(0, 18);
+ return cache.list.filter(x => !owned.has(x.id + 'c') && !owned.has(x.id + 'w') && !skip.has(x.id) && (!hmRecoFilter || (hmRecoFilter === 'saga' ? x.src === 'saga' : (x.genre_ids || []).includes(HM_GENRE_ID[hmRecoFilter])))).slice(0, 20);
+}
+function hmRecoRowHTML() {
+ const list = hmRecoList();
+ if (!list) return `<div class="hm-row" aria-hidden="true">${'<div class="hm-reco is-wait"><div></div><b>&nbsp;</b><small>&nbsp;</small></div>'.repeat(6)}</div>`;
+ if (!list.length) return '<p class="hm-note">Rien dans cette sélection pour le moment. Touchez « Renouveler » pour chercher d’autres idées.</p>';
+ return `<div class="hm-row" data-keep="reco">${list.map(x => `<div class="hm-reco"><button type="button" onclick="hmRecoOpen(${Number(x.id)})"><img src="https://image.tmdb.org/t/p/w342${escapeHtml(x.poster_path)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><b>${escapeHtml(x.title)}</b><small>${escapeHtml(x.why)}</small></button><button type="button" class="hm-add" onclick="hmRecoAdd(${Number(x.id)})" aria-label="Ajouter ${escapeHtml(x.title)} à ma wishlist" title="Ajouter à ma wishlist">${svgMarkup('star')}</button></div>`).join('')}</div>`;
 }
 function hmRecoBody() {
  if (!collection.some(m => (m.tmdb_id || m.tmdbId) && !isSeries(m))) return '<p class="hm-note">Ajoutez et notez quelques films : vos idées d’achat apparaîtront ici.</p>';
- const list = hmRecoList();
- if (!list) return `<div class="hm-row" aria-hidden="true">${'<div class="hm-reco is-wait"><div></div><b>&nbsp;</b><small>&nbsp;</small></div>'.repeat(6)}</div>`;
- if (!list.length) return '<p class="hm-note">Plus d’idées pour le moment. Touchez « Renouveler » pour en chercher d’autres.</p>';
- return `<div class="hm-row" data-keep="reco">${list.map(x => `<div class="hm-reco"><button type="button" onclick="hmRecoOpen(${Number(x.id)})"><img src="https://image.tmdb.org/t/p/w342${escapeHtml(x.poster_path)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><b>${escapeHtml(x.title)}</b><small>Car vous aimez ${escapeHtml(x.why)}</small></button><button type="button" class="hm-add" onclick="hmRecoAdd(${Number(x.id)})" aria-label="Ajouter ${escapeHtml(x.title)} à ma wishlist" title="Ajouter à ma wishlist">${svgMarkup('star')}</button></div>`).join('')}</div>`;
+ const opts = [['', 'Pour vous'], ['saga', 'Sagas à compléter'], ...hmTastes().top.slice(0, 5).map(g => [g, g])];
+ return `<div class="hm-chips choice-bar" role="group" aria-label="Type d’idées" data-keep="chips">${opts.map(([k, l]) => `<button type="button" class="choice-option ${hmRecoFilter === k ? 'is-active' : ''}" aria-pressed="${hmRecoFilter === k}" onclick="hmRecoPick(this, '${escapeHtml(k)}')">${escapeHtml(l)}</button>`).join('')}</div><div id="hmRecoRow">${hmRecoRowHTML()}</div>`;
 }
-function hmRecoPaint() { const el = document.getElementById('hmReco'); if (!el) return; const x = el.querySelector('.hm-row')?.scrollLeft || 0; el.innerHTML = hmRecoBody(); const r = el.querySelector('.hm-row'); if (r) r.scrollLeft = x; }
+function hmRecoPick(btn, key) {
+ hmRecoFilter = key;
+ btn.parentElement.querySelectorAll('.choice-option').forEach(b => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
+ btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+ const el = document.getElementById('hmRecoRow'); if (el) el.innerHTML = hmRecoRowHTML();
+}
+function hmRecoPaint() { const el = document.getElementById('hmRecoRow'); if (!el) return; const x = el.querySelector('.hm-row')?.scrollLeft || 0; el.innerHTML = hmRecoRowHTML(); const r = el.querySelector('.hm-row'); if (r) r.scrollLeft = x; }
+// Classement : ressemblance avec la collection d'abord, puis recoupements, réalisateur, notoriété et note.
+function hmRank(cands, T) {
+ return cands.map(c => {
+  const names = (c.x.genre_ids || []).map(id => HM_GENRES[id]).filter(Boolean), y = Number(String(c.x.release_date).slice(0, 4));
+  const f = T.fit(names);
+  const s = f + Math.min(1.6, c.pts * .45) + ({ saga: 1.3, dir: .9 }[c.src] || 0) + Math.min(1.2, Math.max(0, Math.log10((c.x.vote_count || 1) / 1000))) * .8
+   + (c.x.vote_average - 6.8) * .4 - (/^(en|fr)$/.test(c.x.original_language || 'en') ? 0 : 1.2) - (y < 1980 ? 1 : 0);
+  return { ...c, f, s };
+ }).filter(c => c.f > (c.src === 'saga' ? .8 : 1.5)).sort((a, b) => b.s - a.s);
+}
 async function hmRecoLoad(force) {
  if (hmRecoBusy || !navigator.onLine) return;
- const cache = hmReadJSON(HM_RECO_KEY, null), { score, seeds } = hmTastes();
- if (!seeds.length) return;
+ const cache = hmReadJSON(HM_RECO_KEY, null);
  if (!force && cache?.list?.length && Date.now() - cache.at < 3 * 86400000) return;
+ const T = hmTastes(); if (!T.seeds.length) return;
  hmRecoBusy = true;
  try {
-  // Chaque renouvellement part d'autres favoris, pour varier les idées.
-  const round = force ? (cache?.round || 0) + 1 : (cache?.round || 0), pool = seeds.slice(0, 40), n = Math.min(12, pool.length);
-  const chosen = Array.from({ length: n }, (_, i) => pool[(round * n + i) % pool.length]);
+  const round = force ? (cache?.round || 0) + 1 : (cache?.round || 0);
+  const api = (path, q = '', again = true) => fetch(`https://api.themoviedb.org/3/${path}?api_key=${API_KEY}&language=fr-FR${q}`).then(r => r.ok ? r.json() : r.status === 429 && again ? new Promise(ok => setTimeout(ok, 1500)).then(() => api(path, q, false)) : null).catch(() => null);
+  const turn = (list, n) => list.length <= n ? list : Array.from({ length: n }, (_, i) => list[(round * n + i) % list.length]);
   const owned = sagaOwnedIds(), skip = new Set(hmReadJSON(HM_RECO_SKIP, [])), cand = new Map();
   const limit = new Date(Date.now() - 120 * 86400000).toISOString().slice(0, 10);
-  const res = await Promise.all(chosen.map(({ m }) => fetch(`https://api.themoviedb.org/3/movie/${m.tmdb_id || m.tmdbId}/recommendations?api_key=${API_KEY}&language=fr-FR&page=1`).then(r => r.ok ? r.json() : null).catch(() => null)));
-  res.forEach((d, i) => (d?.results || []).forEach((x, k) => {
-   if (!x.poster_path || !x.release_date || x.release_date > limit || (x.vote_count || 0) < 150 || (x.vote_average || 0) < 6 || owned.has(x.id + 'c') || owned.has(x.id + 'w') || skip.has(x.id)) return;
-   const pts = Math.pow(chosen[i].r / 10, 2) * (1 - k / 30);
-   const c = cand.get(x.id) || { x, s: 0, best: 0, why: '' };
-   c.s += pts; if (pts > c.best) { c.best = pts; c.why = chosen[i].m.title; } cand.set(x.id, c);
-  }));
-  const per = {}, list = [...cand.values()].map(c => { const g = (c.x.genre_ids || []).map(id => score[HM_GENRES[id]] || 0); return { ...c, s: c.s + (g.length ? g.reduce((a, b) => a + b, 0) / g.length : 0) * .5 + (c.x.vote_average - 6.5) * .3 }; })
-   .sort((a, b) => b.s - a.s).filter(c => (per[c.why] = (per[c.why] || 0) + 1) <= 4).slice(0, 30)
-   .map(({ x, why }) => ({ id: x.id, title: x.title, original_title: x.original_title, release_date: x.release_date, poster_path: x.poster_path, backdrop_path: x.backdrop_path, overview: String(x.overview || '').slice(0, 260), vote_average: x.vote_average, vote_count: x.vote_count, genre_ids: x.genre_ids, media_type: 'movie', why }));
-  if (!list.length) { if (force) showToast('Aucune nouvelle idée pour le moment.'); return; }
-  localStorage.setItem(HM_RECO_KEY, JSON.stringify({ at: Date.now(), round, list }));
+  const add = (x, src, pts, why) => {
+   if (!x?.poster_path || !x.release_date || x.release_date > limit || owned.has(x.id + 'c') || owned.has(x.id + 'w') || skip.has(x.id)) return;
+   if (src !== 'saga' && ((x.vote_count || 0) < 1000 || (x.vote_average || 0) < 6.2)) return;
+   const rank = { saga: 3, dir: 2, near: 1, mix: 0 }, c = cand.get(x.id);
+   if (!c) cand.set(x.id, { x, src, pts, why }); else { c.pts += pts; if (rank[src] > rank[c.src]) { c.src = src; c.why = why; } if ((x.genre_ids || []).length > (c.x.genre_ids || []).length) c.x = x; }
+  };
+  // 1. Sagas entamées et appréciées : le premier film qui manque.
+  const sagas = new Map();
+  T.films.forEach(({ m, r, g }) => { const sg = sagaOf(m); if (!sg) return; const o = sagas.get(String(sg[0])) || { id: sg[0], name: sg[1], n: 0, s: 0, k: 0, g }; o.n++; if (r) { o.s += r; o.k++; } sagas.set(String(sg[0]), o); });
+  const good = [...sagas.values()].filter(o => o.k && o.s / o.k >= 6.8).sort((a, b) => b.s / b.k + b.n * .3 - a.s / a.k - a.n * .3).slice(0, 24);
+  // 2. Réalisateurs favoris. 3. Films voisins de vos favoris. 4. Incontournables de vos mélanges de genres.
+  const dirs = turn(T.favDirs.slice(0, 24), 8), seeds = turn(T.seeds.slice(0, 72), 18), mixes = T.pairs.slice(0, 6);
+  await Promise.all([
+   ...good.map(async o => {
+    const part = (await getSagaParts(o.id)).filter(p => !owned.has(p.id + 'c') && !owned.has(p.id + 'w') && !skip.has(p.id) && p.release_date && p.release_date <= limit)[0]; if (!part) return;
+    const d = await api('movie/' + part.id); if (!d || (d.vote_average || 0) < 5.8 || (d.vote_count || 0) < 200) return;
+    add({ ...d, genre_ids: (d.genres || []).map(g => g.id) }, 'saga', 1, `Complète la saga ${String(o.name).replace(/\s*[-–:]\s*Saga$|\s*\(Collection\)$|^Saga\s+/i, '')}`);
+   }),
+   ...dirs.map(async o => {
+    const p = (await api('search/person', '&query=' + encodeURIComponent(o.d)))?.results?.find(x => x.known_for_department === 'Directing') ; if (!p) return;
+    ((await api(`person/${p.id}/movie_credits`))?.crew || []).filter(x => x.job === 'Director').sort((a, b) => (b.vote_count || 0) - (a.vote_count || 0)).slice(0, 14).forEach(x => add(x, 'dir', .8, `De ${o.d}, comme ${o.best}`));
+   }),
+   ...seeds.map(async o => ((await api(`movie/${o.m.tmdb_id || o.m.tmdbId}/recommendations`))?.results || []).forEach((x, k) => add(x, 'near', 1.1 - k / 25, `Dans l’esprit de ${o.m.title}`))),
+   ...mixes.map(async mix => ((await api('discover/movie', `&with_genres=${mix.split('+').map(g => HM_GENRE_ID[g]).join(',')}&sort_by=vote_count.desc&vote_count.gte=2500&vote_average.gte=6.4&primary_release_date.gte=1985-01-01&with_original_language=en&page=${1 + (round % 6)}`))?.results || []).forEach(x => add(x, 'mix', .3, `Incontournable : ${mix.split('+').join(' et ').toLowerCase()}`)))
+  ]);
+  const seen = {}, src = {}, list = hmRank([...cand.values()], T).filter(c => { seen[c.why] = (seen[c.why] || 0) + 1; src[c.src] = (src[c.src] || 0) + 1; return seen[c.why] <= (c.src === 'mix' ? 4 : 2) && src[c.src] <= (c.src === 'saga' ? 14 : 40); }).slice(0, 80)
+   .map(({ x, why, src }) => ({ id: x.id, title: x.title, original_title: x.original_title, release_date: x.release_date, poster_path: x.poster_path, backdrop_path: x.backdrop_path, overview: String(x.overview || '').slice(0, 260), vote_average: x.vote_average, vote_count: x.vote_count, genre_ids: x.genre_ids || [], media_type: 'movie', why, src }));
+  // Les sagas à compléter sont réparties dans la liste plutôt que groupées en tête.
+  const sg = list.filter(x => x.src === 'saga'), other = list.filter(x => x.src !== 'saga'), mixed = [];
+  while (sg.length || other.length) { if (sg.length) mixed.push(sg.shift()); mixed.push(...other.splice(0, 2)); }
+  if (!mixed.length) { if (force) showToast('Aucune nouvelle idée pour le moment.'); return; }
+  localStorage.setItem(HM_RECO_KEY, JSON.stringify({ at: Date.now(), round, list: mixed })); try { localStorage.removeItem('home_reco_v1'); } catch (_) {}
   // Les idées déjà affichées ne bougent pas : on ne redessine qu'au premier chargement ou à la demande.
   if (force || !cache?.list) hmRecoPaint();
  } catch (e) { console.warn('idées d’achat', e); if (force) showToast('Impossible de chercher des idées pour le moment.'); }
@@ -13578,10 +13641,10 @@ async function hmRecoOpen(id) {
   { k: 'add', icon: 'star', label: 'Ajouter à ma wishlist' },
   { k: 'amazon', icon: 'search', label: 'Chercher le Blu-ray sur Amazon' },
   { k: 'fnac', icon: 'search', label: 'Chercher le Blu-ray à la Fnac' },
-  { k: 'skip', icon: 'x', label: 'Ne plus me le proposer' }]);
+  { k: 'skip', icon: 'x', label: 'Pas mon genre', hint: 'Retiré, et moins de films de ce type ensuite' }]);
  if (!pick) return;
  if (pick.k === 'add') return hmRecoAdd(id);
- if (pick.k === 'skip') { localStorage.setItem(HM_RECO_SKIP, JSON.stringify([...hmReadJSON(HM_RECO_SKIP, []), id].slice(-300))); return hmRecoPaint(); }
+ if (pick.k === 'skip') { const no = hmReadJSON(HM_RECO_NO, {}); hmPairs((x.genre_ids || []).map(g => HM_GENRES[g]).filter(Boolean)).forEach(k => { no[k] = (no[k] || 0) + 1; }); localStorage.setItem(HM_RECO_NO, JSON.stringify(no)); localStorage.setItem(HM_RECO_SKIP, JSON.stringify([...hmReadJSON(HM_RECO_SKIP, []), id].slice(-300))); return hmRecoPaint(); }
  window.open(url[pick.k], '_blank', 'noopener');
 }
 function setDeskHomeTab(tab) { deskHomeTab = tab; renderDeskHome(); }
@@ -13613,13 +13676,13 @@ function renderDeskHome() {
   const refs = sorted.filter(m => m.refImage || m.refSound);
   const dig = Array.isArray(typeof digitalLibrary !== 'undefined' ? digitalLibrary : null) ? digitalLibrary : [];
   const digRow = dig.length ? sec('Sur Plex', lk(`${dig.length} titres`, "switchTab('digital')"), `<div class="dh-posters nh-row">${dig.slice(0, 14).map(d => `<button type="button" class="dh-poster pcard is-digital" onclick="openDigitalDetail('${escapeHtml(String(d.id))}')">${posterCardHTML({ poster: d.posterData || d.poster, title: d.title, top: '<i class="pc-fmt is-plex">Plex</i>', chips: [d.year ? pcChip(String(d.year)) : ''] })}</button>`).join('')}</div>`) : '';
-  const rated = hmRated(), top = hmTopHTML(rated), tastes = hmTastes().top;
+  const rated = hmRated(), top = hmTopHTML(rated), tastes = hmTastes().top.slice(0, 3);
   // iPad : une seule des deux sections (références, Plex) occupe toute la largeur, sans trou à côté.
   const alone = !refs.length || !dig.length, full = h => alone ? h.replace('class="nh-sec"', 'class="nh-sec is-full"') : h;
   body = hmHelloHTML(unseen) + hmFeatHTML(sorted, unseen, rated)
    + sec('Derniers ajouts', lk('Tout voir', "switchTab('collection')"), recentRow)
    + (top ? sec(top.own ? 'Vos films les mieux notés' : 'Les mieux notés de votre collection', lk('Tout voir', `hmOpenRated(${top.own})`), top.html, top.own ? '' : 'D’après TMDB, en attendant vos propres notes') : '')
-   + sec('Idées d’achat', lk('Renouveler', 'hmRecoLoad(true)'), hmRecoBody(), tastes.length ? `Selon vos goûts : ${tastes.join(', ').toLowerCase()}` : 'Selon les films que vous possédez', 'hmReco')
+   + sec('Idées d’achat', lk('Renouveler', 'hmRecoLoad(true)'), hmRecoBody(), tastes.length ? `D’après vos films et vos notes : ${tastes.join(', ').toLowerCase()}` : 'Selon les films que vous possédez', 'hmReco')
    + (unseen.length ? sec('À regarder ce soir', lk(`${unseen.length} à voir`, "setCollectionView('unseen')"), nhTonightHTML(unseen)) : '')
    + full(refs.length ? sec('Mes références image & son', lk('Toutes', "setCollectionView('refs')"), `<div class="dh-posters nh-row">${refs.slice(0, 14).map(m => nhPosterHTML(m)).join('')}</div>`) : '')
    + full(digRow)
