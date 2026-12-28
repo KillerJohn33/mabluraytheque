@@ -8354,6 +8354,25 @@ html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#
 html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body.theme-light #tabSettings #dangerZonePanel p[class*="red"] { color: #b91c1c !important; }
 html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #spaceProfileSection { width: 100% !important; max-width: none !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #spaceProfileSection > .es-grid, html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #spaceProfileSection .modern-panel { width: 100%; max-width: none !important; }
 html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings .es-row select { padding-right: 34px !important; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%) !important; background-size: 6px 6px !important; background-position: right 19px center, right 13px center !important; background-repeat: no-repeat !important; -webkit-appearance: none; appearance: none; }
+/* ===== Palettes des statistiques (réglage « Couleurs des stats », ardoise par défaut ; « vif » = dégradés) ===== */
+html[data-stats="argent"] body :is(.st:not(.es), .yr) { --sc1: #f2f2f4; --sc2: #9c9ca2; --sc3: #7b7b83; --sc4: #c9c9ce; --sc5: #7c7c83; --sc6: #46464c; --sc7: #b0b0b6; --rgb-accent: 235, 235, 238; }
+html[data-stats="argent"] body.theme-light :is(.st:not(.es), .yr) { --sc1: #1f2024; --sc2: #6d6e73; --sc3: #a9aaae; --sc4: #3f4046; --sc5: #8b8c91; --sc6: #c4c5c8; --sc7: #55565b; --rgb-accent: 31, 32, 36; }
+html[data-stats="sable"] body :is(.st:not(.es), .yr) { --sc1: #f0e2c8; --sc2: #c39a68; --sc3: #957657; --sc4: #dcc39a; --sc5: #a89a78; --sc6: #5c4a3a; --sc7: #b5a48e; --rgb-accent: 224, 200, 160; }
+html[data-stats="sable"] body.theme-light :is(.st:not(.es), .yr) { --sc1: #4a3524; --sc2: #a47a4c; --sc3: #cfae7f; --sc4: #6f543a; --sc5: #8a8060; --sc6: #dcc7a4; --sc7: #b59b80; --rgb-accent: 122, 86, 50; }
+html[data-stats="ardoise"] body :is(.st:not(.es), .yr) { --sc1: #7dd3e0; --sc2: #8fa3b0; --sc3: #6e8290; --sc4: #b9c6ce; --sc5: #5f97a3; --sc6: #3f4d57; --sc7: #a4b4be; --rgb-accent: 125, 211, 224; }
+html[data-stats="ardoise"] body.theme-light :is(.st:not(.es), .yr) { --sc1: #2c8496; --sc2: #5d6f7d; --sc3: #a3b0b9; --sc4: #3d5261; --sc5: #7fa7b0; --sc6: #c1cbd1; --sc7: #8494a0; --rgb-accent: 44, 132, 150; }
+html[data-stats="cuivre"] body :is(.st:not(.es), .yr) { --sc1: #6f9bd1; --sc2: #d98f5c; --sc3: #ad7552; --sc4: #a9c1de; --sc5: #e8bd98; --sc6: #47658c; --sc7: #b8aca0; --rgb-accent: 111, 155, 209; }
+html[data-stats="cuivre"] body.theme-light :is(.st:not(.es), .yr) { --sc1: #23426b; --sc2: #b8703d; --sc3: #d9b08c; --sc4: #4f7299; --sc5: #8c5530; --sc6: #9fb4c9; --sc7: #c9c0b4; --rgb-accent: 35, 66, 107; }
+html[data-stats="pastel"] body :is(.st:not(.es), .yr) { --sc1: #93bbdc; --sc2: #b7abd9; --sc3: #ebc0a0; --sc4: #a3cfc2; --sc5: #a9cca0; --sc6: #e3aebb; --sc7: #c9c9c4; --rgb-accent: 147, 187, 220; }
+html[data-stats="pastel"] body.theme-light :is(.st:not(.es), .yr) { --sc1: #6c9cc4; --sc2: #9a8cc2; --sc3: #d8a37c; --sc4: #7fb0a2; --sc5: #86ab7c; --sc6: #cc8ea0; --sc7: #a8a8a4; --rgb-accent: 92, 140, 180; }
+html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .ck-bars i { background: rgba(var(--rgb-accent), .32); } html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .ck-bars i.on { background: rgb(var(--rgb-accent)); } html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .ck-bars2 i { background: var(--sc2); }
+html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .ck-g { background: rgba(var(--rgb-accent), calc(var(--a) * .62)); }
+html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .ck-fmtb { color: #111; } html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body.theme-light .ck-fmtb { color: #fff; }
+html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .yr-f-k4 { background: var(--sc1); } html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .yr-f-bd { background: var(--sc2); } html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .yr-f-dvd { background: var(--sc3); }
+html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .yr-hero { background: rgba(var(--rgb-accent), .16) !important; } html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body .yr-big b { background: none; color: rgb(var(--rgb-accent)); } html:not([data-stats="vif"]):is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body :is(.yr-mo.is-top i, .yr-bar.is-top div i) { background: rgb(var(--rgb-accent)); }
+html[data-stats]:is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body #tabSettings #statsPalette { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px !important; margin-top: 10px; border: 0 !important; border-radius: 22px !important; background: rgba(var(--fx-ink), .08) !important; }
+html[data-stats]:is(.ui-v2,#sc1):is(.ui-v2,#sc2):is(.ui-v2,#sc3):is(.ui-v2,#sc4):is(.ui-v2,#sc5):is(.ui-v2,#sc6):is(.ui-v2,#sc7):is(.ui-v2,#sc8):is(.ui-v2,#sc9):is(.ui-v2,#sc10):is(.ui-v2,#sc11):is(.ui-v2,#sc12):is(.ui-v2,#sc13) body #tabSettings #statsPalette button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 62px; padding: 8px 4px; border-radius: 17px !important; font-size: 13.5px; font-weight: 600; }
+#statsPalette span { display: flex; gap: 4px; } #statsPalette span i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .16); }
 /* Thème clair : panneaux blancs translucides sur le fond crème */
 html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12):is(.ui-v2,#st13) body.theme-light :is(.ov-fx .fx-strip, .st > .fx-strip, .st .ck-sups, .st .ck-plex4, .st .ck-shoptop, .st .ck-chips span) { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .14); }
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12):is(.is-ipad,.desk-v2,#st13) body.theme-light #statsVisual .st .ck > .ck-c { background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .12); }
@@ -9155,6 +9174,11 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <label class="block text-xs font-semibold text-gray-300">Couleur du fond</label>
 <p class="text-[10px] text-gray-500">Les textes passent en noir sur un fond clair et en blanc sur un fond foncé.</p>
 <div id="appBgGrid" class="app-bg-grid" role="group" aria-label="Couleur du fond"></div>
+</div>
+
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-300" id="statsPaletteLabel">Couleurs des stats</label>
+<div id="statsPalette" class="choice-bar" role="group" aria-labelledby="statsPaletteLabel"></div>
 </div>
 
 <div class="es-row">
@@ -10202,6 +10226,7 @@ document.body.className = `${selectedTheme} text-gray-100 min-h-screen pb-10 sel
 localStorage.setItem('app_theme', choice);
 const themeSelect = document.getElementById('themeSelect');
 if (themeSelect) themeSelect.value = choice;
+if (document.getElementById('statsPalette')?.children.length) renderStatsPalette();
 }
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => {
  if (localStorage.getItem('app_theme') !== 'auto') return;
@@ -12070,7 +12095,7 @@ function applySpaceSection(section = 'installation') {
   button.classList.toggle('is-active', selected);
   button.setAttribute('aria-current', selected ? 'page' : 'false');
  });
- renderSpaceHead();
+ renderSpaceHead(); renderStatsPalette();
 }
 // En-tête de Mon espace : film le mieux noté en image, chiffres clés.
 function renderSpaceHead() {
@@ -15996,6 +16021,30 @@ function renderYearReview() {
  </div></div>`;
  window.slidingPillRefresh?.();
 }
+// Palette des statistiques : couleurs portées par --sc1…--sc7, donc suivies par le thème clair / sombre.
+const STATS_PALETTES = [['ardoise', 'Ardoise', ['#7dd3e0','#8fa3b0','#6e8290'], ['#2c8496','#5d6f7d','#a3b0b9']],
+ ['argent', 'Argent', ['#f2f2f4','#9c9ca2','#7b7b83'], ['#1f2024','#6d6e73','#a9aaae']],
+ ['sable', 'Sable', ['#f0e2c8','#c39a68','#957657'], ['#4a3524','#a47a4c','#cfae7f']],
+ ['cuivre', 'Cuivre', ['#6f9bd1','#d98f5c','#ad7552'], ['#23426b','#b8703d','#d9b08c']],
+ ['pastel', 'Pastel', ['#93bbdc','#b7abd9','#ebc0a0'], ['#6c9cc4','#9a8cc2','#d8a37c']],
+ ['vif', 'Vif', ['#22d3ee', '#a78bfa', '#fbbf24'], ['#22d3ee', '#a78bfa', '#fbbf24']]];
+let statsPalette = (() => { let v = ''; try { v = localStorage.getItem('stats_palette') || ''; } catch (_) {} return STATS_PALETTES.some(x => x[0] === v) ? v : 'ardoise'; })();
+document.documentElement.dataset.stats = statsPalette;
+function statsRecolor(box) {
+ const map = { '#5fb0ff': 1, '#a79bff': 2, '#f6c18a': 3, '#7dd3c0': 4, '#c9c9cf': 7, '#3b82f6': 1 }, re = new RegExp(Object.keys(map).join('|'), 'gi');
+ box.querySelectorAll('.ck *').forEach(el => ['fill', 'stroke', 'style', 'stop-color'].forEach(n => { const v = el.getAttribute(n); if (v && v.includes('#')) { const w = v.replace(re, c => `var(--sc${map[c.toLowerCase()]})`); if (w !== v) el.setAttribute(n, w); } }));
+ box.querySelectorAll('.ck-sups > div').forEach(tile => { const c = tile.querySelector('.ck-fmtb, .ck-disc')?.style.getPropertyValue('--c').trim(); if (c?.startsWith('var')) tile.style.setProperty('--g', `linear-gradient(${c}, ${c})`); });
+}
+function setStatsPalette(key) {
+ statsPalette = key; try { localStorage.setItem('stats_palette', key); } catch (_) {}
+ document.documentElement.dataset.stats = key; renderStatsPalette(); renderStatsVisual();
+}
+function renderStatsPalette() {
+ const el = document.getElementById('statsPalette'); if (!el) return;
+ const light = document.body.classList.contains('theme-light');
+ if (!el.children.length) el.innerHTML = STATS_PALETTES.map(([k, l]) => `<button type="button" class="choice-option" data-pal="${k}" onclick="setStatsPalette('${k}')"><span aria-hidden="true"><i></i><i></i><i></i></span>${l}</button>`).join('');
+ el.querySelectorAll('button').forEach(b => { const on = b.dataset.pal === statsPalette, c = STATS_PALETTES.find(x => x[0] === b.dataset.pal)[light ? 3 : 2]; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); b.querySelectorAll('i').forEach((i, n) => { i.style.background = c[n]; }); });
+}
 let ckTab = 'coll';
 function ckShowTab(k) {
  ckTab = k; const box = document.getElementById('statsVisual'), ck = box?.querySelector('.ck'); if (!ck) return;
@@ -16042,7 +16091,8 @@ function renderStatsVisual() {
  const dtRows = Object.entries(dt).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
  const cases = {}; eds.forEach(({ e, k, b, v }) => { const t = e.editionType || 'Amaray'; const c = (cases[t] ||= { n: 0, f: {}, b: 0, nb: 0, v: 0 }); c.n++; c.f[k] = (c.f[k] || 0) + 1; if (b > 0) { c.b += b; c.nb++; } c.v += v || 0; });
  const caseRows = Object.entries(cases).sort((a, b) => b[1].n - a[1].n);
- const casePal = ['rgb(var(--rgb-accent))', '#a79bff', '#f6c18a', '#5fb0ff', '#34d399', '#ff7aa8', '#c9c9cf'];
+ const solid = statsPalette !== 'vif', scPal = [1, 2, 3, 4, 5, 6, 7].map(i => `var(--sc${i})`);
+ const casePal = solid ? scPal : ['rgb(var(--rgb-accent))', '#a79bff', '#f6c18a', '#5fb0ff', '#34d399', '#ff7aa8', '#c9c9cf'];
  let acc = 0; const donut = caseRows.map(([, v], i) => { const len = v.n / eds.length * 100, seg = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${casePal[Math.min(i, 6)]}" stroke-width="5.5" stroke-dasharray="${Math.max(0, len - .8).toFixed(2)} ${(100 - Math.max(0, len - .8)).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}"/>`; acc += len; return seg; }).join('');
  const steel4k = (cases.Steelbook?.f['4K UHD']) || 0;
  // Genres : nombre de films, part vue
@@ -16064,7 +16114,7 @@ function renderStatsVisual() {
  const shops = {}; eds.forEach(({ e, b, k }) => { const n = (e.purchaseLocation || '').trim() || 'Non précisé'; const o = (shops[n] ||= { n: 0, b: 0, f: {} }); o.n++; o.b += b; o.f[k] = (o.f[k] || 0) + 1; });
  const shopRows = Object.entries(shops).sort((a, b) => (a[0] === 'Non précisé') - (b[0] === 'Non précisé') || b[1].n - a[1].n);
  const shopMax = Math.max(1, ...shopRows.map(r => r[1].n));
- const shopPal = ['rgb(var(--rgb-accent))', '#7dd3fc', '#a79bff', '#5fb0ff', '#34d399', '#f6c18a', '#c9c9cf'];
+ const shopPal = solid ? scPal : ['rgb(var(--rgb-accent))', '#7dd3fc', '#a79bff', '#5fb0ff', '#34d399', '#f6c18a', '#c9c9cf'];
  // Réalisateurs et acteurs : films possédés, part vue, jaquettes
  const people = field => { const map = {}; collection.forEach(m => { const list = field === 'director' ? String(m.director || '').split(',') : (m.cast || []).slice(0, 5); list.map(x => String(x || '').trim()).filter(Boolean).forEach(n => (map[n] ||= []).push(m)); }); return Object.entries(map).filter(([, l]) => l.length > 1 || field === 'director').sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 6); };
  const initials = n => escapeHtml(n.split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase());
@@ -16196,8 +16246,9 @@ function renderStatsVisual() {
    ${sc.map(p => `<circle cx="${SX(p.x).toFixed(1)}" cy="${SY(p.y).toFixed(1)}" r="4.5" fill="${colorOf(p.k)}" fill-opacity=".8" data-id='${escapeHtml(JSON.stringify(p.id))}' data-t="${escapeHtml(p.t)} · ${String(p.y.toFixed(1)).replace('.', ',')} · ${Math.round(p.x)} €"/>`).join('')}
   </svg><p class="ck-s ck-scinfo">En haut à gauche : tes meilleures affaires (bien notés, peu chers).</p></div>` : ''}
  </div></div>`;
+ if (statsPalette !== 'vif') statsRecolor(box);
  ckWire(box); requestAnimationFrame(() => mdv2Ink(box));
- try { ckGradients(box); } catch (e) { console.warn('dégradés stats', e); }
+ if (statsPalette === 'vif') try { ckGradients(box); } catch (e) { console.warn('dégradés stats', e); }
 }
 // Style « dégradés lumineux » : chaque couleur unie des stats devient un dégradé de sa teinte.
 const CK_GRAD = { '#5fb0ff': ['rgb(34, 211, 238)', 'rgb(59, 130, 246)'], '#a79bff': ['rgb(167, 139, 250)', 'rgb(232, 121, 249)'], '#f6c18a': ['rgb(251, 191, 36)', 'rgb(251, 113, 133)'], '#7dd3c0': ['rgb(94, 234, 212)', 'rgb(34, 211, 238)'], '#34d399': ['rgb(52, 211, 153)', 'rgb(34, 211, 238)'], '#7dd3fc': ['rgb(125, 211, 252)', 'rgb(129, 140, 248)'], '#ff7aa8': ['rgb(251, 113, 133)', 'rgb(244, 114, 182)'], '#c9c9cf': ['rgb(212, 212, 216)', 'rgb(113, 113, 122)'], 'rgb(var(--rgb-accent))': ['rgb(var(--rgb-accent))', 'rgb(59, 130, 246)'] };
