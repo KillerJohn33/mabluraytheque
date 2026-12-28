@@ -9158,7 +9158,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <span class="icon-chip" data-icon="palette"></span>
 <div>
 <h3 class="text-sm font-bold text-white">Apparence & Préférences</h3>
-<p class="text-[11px] text-gray-400">Personnaliser le thème et l'affichage.</p>
+<p class="text-[11px] text-gray-400">Thème, fond et couleurs des stats sont les mêmes sur tous vos appareils.</p>
 </div>
 </div>
 
@@ -9178,13 +9178,13 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 
 <div class="space-y-2">
 <label class="block text-xs font-semibold text-gray-300" id="statsPaletteLabel">Couleurs des stats</label>
-<p class="text-[10px] text-gray-500">Le même choix sur tous vos appareils.</p>
+
 <div id="statsPalette" class="choice-bar" role="group" aria-labelledby="statsPaletteLabel"></div>
 </div>
 
 <div class="es-row">
 <label for="themeSelect">Thème</label>
-<select id="themeSelect" onchange="changeTheme(this.value)" class="w-full glass-input text-white text-xs p-2 rounded-xl focus:outline-none">
+<select id="themeSelect" onchange="chooseLook(() => changeTheme(this.value))" class="w-full glass-input text-white text-xs p-2 rounded-xl focus:outline-none">
 <option class="bg-gray-900" value="auto">Automatique</option>
 <option class="bg-gray-900" value="theme-noir">Sombre</option>
 <option class="bg-gray-900" value="theme-light">Clair</option>
@@ -10210,7 +10210,7 @@ function renderAppBgGrid() {
  if (!cur) cur = document.body.classList.contains('theme-light') ? '#f6f0e3' : '#000000';
  if (!grid.children.length) {
   if (window.ResizeObserver) new ResizeObserver(() => renderAppBgGrid()).observe(grid);
-  grid.innerHTML = '<i class="app-bg-ring" aria-hidden="true"></i>' + APP_BGS.map(([name, hex]) => `<button type="button" data-bg="${hex}" title="${name}" aria-label="${name}" style="background:${hex}" onclick="applyAppBg('${hex}', true)"><span style="color:${appBgIsLight(hex) ? '#111' : '#fff'}">Aa</span></button>`).join('');
+  grid.innerHTML = '<i class="app-bg-ring" aria-hidden="true"></i>' + APP_BGS.map(([name, hex]) => `<button type="button" data-bg="${hex}" title="${name}" aria-label="${name}" style="background:${hex}" onclick="chooseLook(() => applyAppBg('${hex}', true))"><span style="color:${appBgIsLight(hex) ? '#111' : '#fff'}">Aa</span></button>`).join('');
  }
  const btn = grid.querySelector(`[data-bg="${cur}"]`), ring = grid.querySelector('.app-bg-ring');
  grid.querySelectorAll('button').forEach(b => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
@@ -10338,7 +10338,7 @@ function normalizeProfileData(value) {
  const homeLayout = JSON.parse(JSON.stringify(homeLayoutRaw || {}));
  if (Array.isArray(homeLayout.order)) homeLayout.order = homeLayout.order.map(String);
  if (Array.isArray(homeLayout.hidden)) homeLayout.hidden = homeLayout.hidden.map(String);
- const prefs = { statsPalette: String(value?.prefs?.statsPalette || ''), statsPaletteAt: Number(value?.prefs?.statsPaletteAt) || 0 };
+ const prefs = { statsPalette: String(value?.prefs?.statsPalette || ''), statsPaletteAt: Number(value?.prefs?.statsPaletteAt) || 0, look: String(value?.prefs?.look || ''), lookAt: Number(value?.prefs?.lookAt) || 0 };
  return { equipment, projects, subscriptions, plex, profile, homeLayout, prefs, updatedAt: value?.updatedAt || '' };
 }
 
@@ -10392,7 +10392,7 @@ async function loadProfileFromCloud({ deferRender = false } = {}) {
  const cloudPrefs = cloudProfile.prefs;
  profileData = localDate > cloudDate ? localProfile : cloudProfile;
  profileData.prefs = localProfile.prefs; // réglages : le plus récent l'emporte, indépendamment du reste du profil
- syncStatsPalette(cloudPrefs);
+ syncPrefs(cloudPrefs);
  profileData.plex = {
   ...(profileData.plex || {}),
   clientId: devicePlex.clientId || cloudProfile.plex.clientId || '',
@@ -16045,39 +16045,51 @@ function applyStatsPalette(key) {
  document.documentElement.dataset.stats = key; renderStatsPalette();
  if (document.getElementById('statsVisual')?.children.length) renderStatsVisual();
 }
-function setStatsPalette(key) {
- applyStatsPalette(key);
- profileData.prefs = { statsPalette: key, statsPaletteAt: Date.now() }; saveProfileLocal();
- clearTimeout(statsPaletteTimer); statsPaletteTimer = setTimeout(pushStatsPalette, 600);
-}
-// Palette partagée entre les appareils : enregistrée dans le profil en ligne, le choix le plus récent l'emporte.
-let statsPaletteTimer = 0, statsPaletteCheck = Date.now();
+function setStatsPalette(key) { applyStatsPalette(key); savePref('statsPalette', key); }
+// Réglages partagés entre les appareils (palette des stats, thème et couleur du fond) : enregistrés dans le
+// profil en ligne, chacun avec sa date ; pour chaque réglage, le choix le plus récent l'emporte.
+const SHARED_PREFS = {
+ statsPalette: { valid: v => STATS_PALETTES.some(x => x[0] === v), now: () => statsPalette, apply: applyStatsPalette },
+ look: { // « thème|couleur du fond »
+  valid: v => /^(theme-noir|theme-light|auto)\|(#[0-9a-f]{6})?$/i.test(v),
+  now: () => { try { return `${localStorage.getItem('app_theme') || 'theme-noir'}|${localStorage.getItem('app_bg') || ''}`; } catch (_) { return ''; } },
+  apply: v => { const [theme, bg] = v.split('|'); try { bg ? localStorage.setItem('app_bg', bg) : localStorage.removeItem('app_bg'); } catch (_) {} changeTheme(theme, true); applyAppBg(bg, false); }
+ }
+};
+let prefsTimer = 0, prefsCheck = Date.now();
+function savePref(key, value) { profileData.prefs = { ...profileData.prefs, [key]: value, [key + 'At']: Date.now() }; saveProfileLocal(); pushPrefsSoon(); }
+// Choix fait par la personne (menu Thème ou pastilles de fond), à la différence des changements automatiques.
+function chooseLook(change) { change(); savePref('look', SHARED_PREFS.look.now()); }
+const pushPrefsSoon = () => { clearTimeout(prefsTimer); prefsTimer = setTimeout(pushPrefs, 600); };
 const cloudProfileRow = async () => { const { data, error } = await db.from('bluray').select('data').eq('id', profileBundleCloudId).single(); if (error) throw error; return data?.data || {}; };
-async function pushStatsPalette() {
- if (!db || !navigator.onLine) return; // renvoyée à la synchronisation qui suit le retour du réseau
+async function pushPrefs() {
+ if (!db || !navigator.onLine) return; // envoyé à la synchronisation qui suit le retour du réseau
  if (!profileBundleCloudId) { await saveProfileBundleCloud(); return; }
  beginCloudWrite();
  try {
-  const row = await cloudProfileRow(); // relu avant d'écrire : seul ce réglage est modifié
-  if ((Number(row.prefs?.statsPaletteAt) || 0) > profileData.prefs.statsPaletteAt) { finishCloudWrite(true); syncStatsPalette(row.prefs); return; }
+  const row = await cloudProfileRow(); // relu avant d'écrire : seuls ces réglages sont modifiés
+  takeCloudPrefs(row.prefs);
   const data = { ...row, recordType: 'profile_bundle', prefs: profileData.prefs };
   const { error } = await db.from('bluray').update({ data }).eq('id', profileBundleCloudId); if (error) throw error;
   profileBundleFromCloud = data; finishCloudWrite(true);
- } catch (e) { console.warn('Palette des stats non synchronisée :', e); finishCloudWrite(false); }
+ } catch (e) { console.warn('Réglages non synchronisés :', e); finishCloudWrite(false); }
 }
-function syncStatsPalette(cloud) {
- const mine = profileData.prefs || {}, at = Number(cloud?.statsPaletteAt) || 0, known = STATS_PALETTES.some(x => x[0] === cloud?.statsPalette);
- let local = Number(mine.statsPaletteAt) || 0;
- // Choix fait avant la synchronisation : pris en compte seulement si rien n'est encore enregistré en ligne.
- if (!local && !at) { let old = ''; try { old = localStorage.getItem('stats_palette') || ''; } catch (_) {} if (old) { profileData.prefs = { statsPalette: old, statsPaletteAt: 1 }; local = 1; } }
- if (known && at > local) { profileData.prefs = { statsPalette: cloud.statsPalette, statsPaletteAt: at }; saveProfileLocal(); if (cloud.statsPalette !== statsPalette) applyStatsPalette(cloud.statsPalette); }
- else if (local > at) { clearTimeout(statsPaletteTimer); statsPaletteTimer = setTimeout(pushStatsPalette, 600); }
+// Reprend les réglages en ligne plus récents ; renvoie vrai si cet appareil en a de plus récents à envoyer.
+function takeCloudPrefs(cloud) {
+ let newer = false;
+ Object.entries(SHARED_PREFS).forEach(([key, pref]) => {
+  const at = Number(cloud?.[key + 'At']) || 0, mine = Number(profileData.prefs?.[key + 'At']) || 0, value = cloud?.[key];
+  if (at > mine && pref.valid(value || '')) { profileData.prefs = { ...profileData.prefs, [key]: value, [key + 'At']: at }; saveProfileLocal(); if (pref.now() !== value) pref.apply(value); }
+  else if (mine > at) newer = true;
+ });
+ return newer;
 }
-async function checkStatsPalette() {
- if (document.hidden || !db || !navigator.onLine || !profileBundleCloudId || Date.now() - statsPaletteCheck < 20000) return;
- statsPaletteCheck = Date.now(); try { syncStatsPalette((await cloudProfileRow()).prefs); } catch (_) {}
+function syncPrefs(cloud) { if (takeCloudPrefs(cloud)) pushPrefsSoon(); }
+async function checkPrefs() {
+ if (document.hidden || !db || !navigator.onLine || !profileBundleCloudId || Date.now() - prefsCheck < 20000) return;
+ prefsCheck = Date.now(); try { syncPrefs((await cloudProfileRow()).prefs); } catch (_) {}
 }
-document.addEventListener('visibilitychange', checkStatsPalette);
+document.addEventListener('visibilitychange', checkPrefs);
 function renderStatsPalette() {
  const el = document.getElementById('statsPalette'); if (!el) return;
  const light = document.body.classList.contains('theme-light');
