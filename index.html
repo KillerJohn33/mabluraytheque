@@ -14503,7 +14503,7 @@ function digitalBackdrop(item) {
  const own = item.tmdbId ? [...collection, ...wishlist].find(m => String(m.tmdb_id || m.tmdbId || '') === String(item.tmdbId) && isSeries(m) === (item.type === 'show')) : null;
  return own?.backdrop || '';
 }
-function digitalBackdropSave(item, path) { const all = plexBackAll(); all[plexBackKey(item)] = path || ''; try { localStorage.setItem(PLEX_BACK_KEY, JSON.stringify(all)); } catch (_) {} }
+function digitalBackdropSave(item, path, vote) { const all = plexBackAll(); all[plexBackKey(item)] = path || ''; if (vote > 0) all['note:' + plexBackKey(item)] = Math.round(vote * 10) / 10; try { localStorage.setItem(PLEX_BACK_KEY, JSON.stringify(all)); } catch (_) {} }
 function digitalBackdropLoad(item) {
  const key = plexBackKey(item), known = digitalBackdrop(item);
  if (known || key in plexBackAll()) return Promise.resolve(known);
@@ -14516,7 +14516,7 @@ function digitalBackdropLoad(item) {
    const d = res.ok ? await res.json() : {};
    // Sans identifiant, seul un titre identique est accepté : mieux vaut l'affiche que l'image d'un autre film.
    const hit = item.tmdbId ? d : (d.results || []).find(x => [x.title, x.original_title, x.name, x.original_name].some(t => norm(t) === norm(item.title)));
-   digitalBackdropSave(item, hit?.backdrop_path); return digitalBackdrop(item);
+   digitalBackdropSave(item, hit?.backdrop_path, hit?.vote_average); return digitalBackdrop(item);
   } catch (_) { return null; }
  })().finally(() => plexBackWait.delete(key));
  plexBackWait.set(key, job); return job;
@@ -14535,6 +14535,11 @@ function renderDigitalDetail(item, extra = {}) {
  const fmt = /4k|2160/.test(res) ? '4K Ultra HD · 2160p' : /1080/.test(res) ? 'Full HD · 1080p' : res ? String(item.resolution).toUpperCase() : '';
  const audio = [item.audioCodec ? String(item.audioCodec).toUpperCase() : '', item.audioChannels ? `${item.audioChannels}.0` : ''].filter(Boolean).join(' · ');
  const facts = [extra.voteAverage > 0 ? ['TMDB', extra.voteAverage.toFixed(1).replace('.', ',')] : null, runtime ? ['Durée', formatRuntime(runtime)] : null, item.year ? ['Sortie', String(item.year)] : null].filter(Boolean);
+ // Bandeau de chiffres, comme sur les fiches de la collection (la note TMDB est gardée : pas de case qui apparaît après coup).
+ const own = item.tmdbId ? collection.find(m => String(m.tmdb_id || m.tmdbId || '') === String(item.tmdbId) && isSeries(m) === isShow) : null, mine = Number(own?.imdbUserRating) || 0;
+ const vote = extra.voteAverage || plexBackAll()['note:' + plexBackKey(item)] || own?.voteAverage || 0, fr = v => String(v).replace('.', ',');
+ const quality = /4k|2160/.test(res) ? '4K' : /^\d+$/.test(res) ? res + 'p' : res.toUpperCase();
+ const strip = [mine ? [`<i class="fx-star">★</i>${fr(mine)}`, 'ma note'] : null, vote > 0 || item.tmdbId ? [vote > 0 ? fr(Number(vote).toFixed(1)) : '—', 'note TMDB'] : null, quality ? [escapeHtml(quality), 'qualité'] : null, item.fileSize ? [formatDigitalSize(item.fileSize).replace('.', ','), 'taille'] : null, runtime ? [escapeHtml(formatRuntime(runtime)), 'durée'] : null].filter(Boolean).slice(0, 4);
  const cast = (extra.cast || []).slice(0, 10);
  const on = k => digitalDetailTab === k ? 'is-active' : '';
  content.dataset.renderedId = '';
@@ -14547,6 +14552,7 @@ function renderDigitalDetail(item, extra = {}) {
   <div class="mdv2-ht"><h2>${escapeHtml(item.title)}</h2>${meta ? `<p>${meta}</p>` : ''}
   <p class="mdv2-refline"><span class="c">${isShow ? 'Série' : 'Film'} · Plex${item.sectionTitle ? ' · ' + escapeHtml(item.sectionTitle) : ''}</span></p></div>
  </div>
+ ${strip.length > 1 ? `<div class="fx-strip">${strip.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>` : ''}
  ${plexLink ? `<div class="fx-acts"><a class="fx-main" href="${escapeHtml(plexLink)}" target="_blank" rel="noopener noreferrer">${ic('tv', 'w-5 h-5')}<span>Ouvrir dans Plex</span></a></div>` : ''}
  <div class="mdv2-bar">
   <nav class="mdv2-nav" aria-label="Sections"><button type="button" class="${on('tech')}" onclick="digitalDetailTab='tech';mdv2Go(this,'tech')">Technique</button><button type="button" class="${on('film')}" onclick="digitalDetailTab='film';mdv2Go(this,'film')">Détails</button><i class="mdv2-ink" aria-hidden="true"></i></nav>
@@ -14594,7 +14600,7 @@ async function openDigitalDetail(digitalId) {
   const kind = item.type === 'show' ? 'tv' : 'movie';
   const res = await fetch(`https://api.themoviedb.org/3/${kind}/${item.tmdbId}?api_key=${API_KEY}&language=fr-FR&append_to_response=credits`);
   const detail = await res.json();
-  if (res.ok) digitalBackdropSave(item, detail.backdrop_path);
+  if (res.ok) digitalBackdropSave(item, detail.backdrop_path, detail.vote_average);
   const crew = detail.credits?.crew || [];
   const extra = {
    genres: (detail.genres || []).map(g => g.name),
