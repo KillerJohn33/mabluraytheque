@@ -9178,6 +9178,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 
 <div class="space-y-2">
 <label class="block text-xs font-semibold text-gray-300" id="statsPaletteLabel">Couleurs des stats</label>
+<p class="text-[10px] text-gray-500">Le même choix sur tous vos appareils.</p>
 <div id="statsPalette" class="choice-bar" role="group" aria-labelledby="statsPaletteLabel"></div>
 </div>
 
@@ -10337,7 +10338,8 @@ function normalizeProfileData(value) {
  const homeLayout = JSON.parse(JSON.stringify(homeLayoutRaw || {}));
  if (Array.isArray(homeLayout.order)) homeLayout.order = homeLayout.order.map(String);
  if (Array.isArray(homeLayout.hidden)) homeLayout.hidden = homeLayout.hidden.map(String);
- return { equipment, projects, subscriptions, plex, profile, homeLayout, updatedAt: value?.updatedAt || '' };
+ const prefs = { statsPalette: String(value?.prefs?.statsPalette || ''), statsPaletteAt: Number(value?.prefs?.statsPaletteAt) || 0 };
+ return { equipment, projects, subscriptions, plex, profile, homeLayout, prefs, updatedAt: value?.updatedAt || '' };
 }
 
 function formatInstallationPrice(value) {
@@ -10355,7 +10357,7 @@ function saveProfileLocal() {
 async function saveProfileBundleCloud() {
  if (!db) return false;
  beginCloudWrite();
- const payload = { recordType: 'profile_bundle', equipment: profileData.equipment, projects: profileData.projects, subscriptions: profileData.subscriptions, plex: cloudSafePlex(profileData.plex), profile: profileData.profile, homeLayout: profileData.homeLayout || {}, updatedAt: profileData.updatedAt || new Date().toISOString() };
+ const payload = { recordType: 'profile_bundle', equipment: profileData.equipment, projects: profileData.projects, subscriptions: profileData.subscriptions, plex: cloudSafePlex(profileData.plex), profile: profileData.profile, homeLayout: profileData.homeLayout || {}, prefs: profileData.prefs || {}, updatedAt: profileData.updatedAt || new Date().toISOString() };
  try {
   if (profileBundleCloudId) {
    const { error } = await db.from('bluray').update({ data: payload }).eq('id', profileBundleCloudId);
@@ -10387,7 +10389,10 @@ async function loadProfileFromCloud({ deferRender = false } = {}) {
  const cloudDate = Date.parse(cloudProfile.updatedAt || '') || 0;
  const deviceToken = getDevicePlexToken() || String(localRaw?.plex?.token || cloudRaw?.plex?.token || '').trim();
  const devicePlex = localProfile.plex || {};
+ const cloudPrefs = cloudProfile.prefs;
  profileData = localDate > cloudDate ? localProfile : cloudProfile;
+ profileData.prefs = localProfile.prefs; // réglages : le plus récent l'emporte, indépendamment du reste du profil
+ syncStatsPalette(cloudPrefs);
  profileData.plex = {
   ...(profileData.plex || {}),
   clientId: devicePlex.clientId || cloudProfile.plex.clientId || '',
@@ -16035,10 +16040,44 @@ function statsRecolor(box) {
  box.querySelectorAll('.ck *').forEach(el => ['fill', 'stroke', 'style', 'stop-color'].forEach(n => { const v = el.getAttribute(n); if (v && v.includes('#')) { const w = v.replace(re, c => `var(--sc${map[c.toLowerCase()]})`); if (w !== v) el.setAttribute(n, w); } }));
  box.querySelectorAll('.ck-sups > div').forEach(tile => { const c = tile.querySelector('.ck-fmtb, .ck-disc')?.style.getPropertyValue('--c').trim(); if (c?.startsWith('var')) tile.style.setProperty('--g', `linear-gradient(${c}, ${c})`); });
 }
-function setStatsPalette(key) {
+function applyStatsPalette(key) {
  statsPalette = key; try { localStorage.setItem('stats_palette', key); } catch (_) {}
- document.documentElement.dataset.stats = key; renderStatsPalette(); renderStatsVisual();
+ document.documentElement.dataset.stats = key; renderStatsPalette();
+ if (document.getElementById('statsVisual')?.children.length) renderStatsVisual();
 }
+function setStatsPalette(key) {
+ applyStatsPalette(key);
+ profileData.prefs = { statsPalette: key, statsPaletteAt: Date.now() }; saveProfileLocal();
+ clearTimeout(statsPaletteTimer); statsPaletteTimer = setTimeout(pushStatsPalette, 600);
+}
+// Palette partagée entre les appareils : enregistrée dans le profil en ligne, le choix le plus récent l'emporte.
+let statsPaletteTimer = 0, statsPaletteCheck = Date.now();
+const cloudProfileRow = async () => { const { data, error } = await db.from('bluray').select('data').eq('id', profileBundleCloudId).single(); if (error) throw error; return data?.data || {}; };
+async function pushStatsPalette() {
+ if (!db || !navigator.onLine) return; // renvoyée à la synchronisation qui suit le retour du réseau
+ if (!profileBundleCloudId) { await saveProfileBundleCloud(); return; }
+ beginCloudWrite();
+ try {
+  const row = await cloudProfileRow(); // relu avant d'écrire : seul ce réglage est modifié
+  if ((Number(row.prefs?.statsPaletteAt) || 0) > profileData.prefs.statsPaletteAt) { finishCloudWrite(true); syncStatsPalette(row.prefs); return; }
+  const data = { ...row, recordType: 'profile_bundle', prefs: profileData.prefs };
+  const { error } = await db.from('bluray').update({ data }).eq('id', profileBundleCloudId); if (error) throw error;
+  profileBundleFromCloud = data; finishCloudWrite(true);
+ } catch (e) { console.warn('Palette des stats non synchronisée :', e); finishCloudWrite(false); }
+}
+function syncStatsPalette(cloud) {
+ const mine = profileData.prefs || {}, at = Number(cloud?.statsPaletteAt) || 0, known = STATS_PALETTES.some(x => x[0] === cloud?.statsPalette);
+ let local = Number(mine.statsPaletteAt) || 0;
+ // Choix fait avant la synchronisation : pris en compte seulement si rien n'est encore enregistré en ligne.
+ if (!local && !at) { let old = ''; try { old = localStorage.getItem('stats_palette') || ''; } catch (_) {} if (old) { profileData.prefs = { statsPalette: old, statsPaletteAt: 1 }; local = 1; } }
+ if (known && at > local) { profileData.prefs = { statsPalette: cloud.statsPalette, statsPaletteAt: at }; saveProfileLocal(); if (cloud.statsPalette !== statsPalette) applyStatsPalette(cloud.statsPalette); }
+ else if (local > at) { clearTimeout(statsPaletteTimer); statsPaletteTimer = setTimeout(pushStatsPalette, 600); }
+}
+async function checkStatsPalette() {
+ if (document.hidden || !db || !navigator.onLine || !profileBundleCloudId || Date.now() - statsPaletteCheck < 20000) return;
+ statsPaletteCheck = Date.now(); try { syncStatsPalette((await cloudProfileRow()).prefs); } catch (_) {}
+}
+document.addEventListener('visibilitychange', checkStatsPalette);
 function renderStatsPalette() {
  const el = document.getElementById('statsPalette'); if (!el) return;
  const light = document.body.classList.contains('theme-light');
