@@ -28,7 +28,7 @@
  // Thème A3 (verre prononcé, cyan fondu). localStorage.ui_a3 = '0' revient à l'habillage précédent.
  let a3=true; try{ a3=localStorage.getItem('ui_a3')!=='0'; }catch(_){}
  if(a3) root.classList.add('a3');
- let light=false; try{ light=localStorage.getItem('app_theme')==='theme-light'; }catch(_){}
+ let light=false; try{ const t=localStorage.getItem('app_theme'); light=t==='theme-light'||(t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches); }catch(_){}
  // Fond : noir en thème sombre, crème en thème clair (les anciens fonds par défaut enregistrés sont remplacés).
  let bgc=''; try{ bgc=localStorage.getItem('app_bg')||''; if(/^#(050505|eef0f3)$/i.test(bgc)){ localStorage.removeItem('app_bg'); bgc=''; } }catch(_){}
  root.style.backgroundColor=bgc||(light?'#f6f0e3':'#000000');
@@ -1627,23 +1627,11 @@ body.theme-light .projects-section { border-color: rgba(15,23,42,.1); }
 body.theme-light .project-empty { border-color: rgba(15,23,42,.12); }
 body.theme-light .project-type { color: #4338ca; background: rgba(99,102,241,.1); }
 
-/* Mon installation repliable sur telephone et iPad (tactile) */
-.mobile-installation-toggle { display: none; }
 @media (max-width: 767px), (hover: none) and (pointer: coarse) {
-  #tabSettings .mobile-installation-toggle {
-    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
-    width: 100%; min-height: 3.15rem; padding: .7rem .85rem;
-    border: 1px solid rgba(255,255,255,.09); border-radius: 1rem;
-    color: #e2e8f0; background: rgba(255,255,255,.035);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
-    font-size: .72rem; text-align: left;
-  }
-  #tabSettings .mobile-installation-toggle[aria-expanded="true"] {
-    color: #cffafe; border-color: rgba(34,211,238,.18);
-    background: rgba(34,211,238,.055);
-  }
-  .mobile-installation-chevron { color: #64748b; transition: transform .2s ease, color .2s ease; }
-  .mobile-installation-toggle[aria-expanded="true"] .mobile-installation-chevron { transform: rotate(90deg); color: #67e8f9; }
+
+
+
+
   #spaceInstallationSection:not(.mobile-expanded),
   #spaceSubscriptionsSection:not(.mobile-expanded) { display: none !important; }
   #spaceInstallationSection.mobile-expanded,
@@ -1665,19 +1653,14 @@ body.theme-light .project-type { color: #4338ca; background: rgba(99,102,241,.1)
   #spaceSubscriptionsSection .equipment-form { padding: .7rem; }
   #spaceInstallationSection .installation-total,
   #spaceSubscriptionsSection .installation-total { margin-top: .25rem; }
-  body.theme-light #tabSettings .mobile-installation-toggle {
-    color: #334155; background: rgba(255,255,255,.72); border-color: rgba(15,23,42,.1);
-    box-shadow: inset 0 1px 0 #fff;
-  }
-  body.theme-light #tabSettings .mobile-installation-toggle[aria-expanded="true"] {
-    color: #0e7490; background: rgba(6,182,212,.08); border-color: rgba(8,145,178,.18);
-  }
+
+
 }
 
 /* Options repliables et correction de largeur sur telephone et iPad (tactile) */
 @media (max-width: 767px), (hover: none) and (pointer: coarse) {
-  #spaceOptionsHeading { display: none !important; }
-  #tabSettings:not(.mobile-options-expanded) .space-options-panel:not(#spaceOptionsHeading) { display: none !important; }
+
+
   #tabSettings { min-width: 0; max-width: 100%; overflow-x: hidden; }
   #spaceInstallationSection,
   #spaceInstallationSection > *,
@@ -4632,11 +4615,11 @@ body.theme-light #modalContent .movie-detail-actions{
  }
  #tabStats .mobile-section-hero,
  #tabSettings .mobile-section-hero{margin-bottom:0!important}
- #tabSettings .mobile-installation-toggle{margin:0!important}
+
  #tabSettings #spaceProfileSection.mobile-expanded,
  #tabSettings #spaceInstallationSection.mobile-expanded,
  #tabSettings #spaceSubscriptionsSection.mobile-expanded{margin-top:0!important}
- #tabSettings.mobile-options-expanded .space-options-panel{margin-top:0!important;margin-bottom:0!important}
+
  #tabStats>.modern-panel,
  #tabSettings>.modern-panel,
  #tabSettings>.space-options-panel{width:100%!important;min-width:0!important}
@@ -4820,8 +4803,6 @@ body.theme-light #modalContent .movie-detail-actions{
  background:rgba(220,38,38,.82)!important;
 }
 
-/* ===== INTERFACE iPAD DÉDIÉE ===== */
-.ipad-space-nav{display:none}
 html.is-ipad{--ipad-rail:5.75rem;--ipad-gap:1.25rem;--ipad-head:4.15rem;--ipad-radius:1.15rem}
 html.is-ipad,html.is-ipad body{min-height:100%;overscroll-behavior-y:none}
 html.is-ipad body{padding-bottom:1.25rem!important}
@@ -4943,19 +4924,9 @@ html.is-ipad #tabStats .chart-box{min-height:15rem}
 
 /* Mon espace */
 html.is-ipad #tabSettings:not(.hidden){display:flex!important;flex-direction:column!important}
-html.is-ipad #tabSettings>.mobile-installation-toggle{display:none!important}
-html.is-ipad #ipadSpaceNav{
- position:sticky;top:calc(var(--ipad-head) + .5rem);z-index:18;display:grid!important;
- grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;padding:.35rem;
- border:1px solid rgba(255,255,255,.09);border-radius:1.1rem;background:rgba(12,15,23,.88);
- backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.2)
-}
-html.is-ipad #ipadSpaceNav button{
- min-height:3.15rem;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.55rem .7rem;
- border:1px solid transparent;border-radius:.82rem;color:#8b95a7;font-size:.7rem;font-weight:750
-}
-html.is-ipad #ipadSpaceNav button.is-active{color:#cffafe;border-color:rgba(34,211,238,.2);background:rgba(34,211,238,.11)}
+
+
+
 html.is-ipad #spaceProfileSection,html.is-ipad #spaceInstallationSection,html.is-ipad #spaceSubscriptionsSection,
 html.is-ipad #tabSettings>.space-options-panel{width:100%!important;margin:0!important}
 html.is-ipad #spaceInstallationSection .equipment-group-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -5005,11 +4976,11 @@ html.is-ipad #globalSearchModal .global-search-panel{max-width:46rem!important}
  html.is-ipad #seriesSidebarLayout{grid-template-columns:minmax(15.5rem,34%) minmax(0,1fr)!important}
  html.is-ipad #trackedSeriesGrid{grid-template-columns:minmax(0,1fr)!important}
  html.is-ipad #homeCalendarLayout{grid-template-columns:minmax(0,1fr)!important}
-}
+}/* Thème clair iPad */
 
-/* Thème clair iPad */
-html.is-ipad body.theme-light>header,html.is-ipad body.theme-light #bottomNav.mobile-bottom-nav,
-html.is-ipad body.theme-light #ipadSpaceNav{
+
+
+html.is-ipad body.theme-light>header,html.is-ipad body.theme-light #bottomNav.mobile-bottom-nav {
  color:#0f172a!important;border-color:rgba(15,23,42,.1)!important;background:rgba(248,250,252,.9)!important;
  box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(15,23,42,.11)!important
 }
@@ -5017,10 +4988,7 @@ html.is-ipad body.theme-light #bottomNav .bottom-nav-btn{color:#64748b!important
 html.is-ipad body.theme-light #bottomNav .bottom-nav-btn.active{
  color:#0369a1!important;border-color:rgba(2,132,199,.16)!important;background:rgba(14,165,233,.1)!important
 }
-html.is-ipad body.theme-light #ipadSpaceNav button{color:#64748b}
-html.is-ipad body.theme-light #ipadSpaceNav button.is-active{
- color:#075985;border-color:rgba(2,132,199,.18);background:rgba(14,165,233,.1)
-}
+
 
 /* ===== CORRECTIFS DE L’INTERFACE iPAD ===== */
 
@@ -5111,7 +5079,6 @@ html.is-ipad #spaceSubscriptionsSection[style*="display: grid"],
 html.is-ipad #tabSettings>.space-options-panel[style*="display: block"]{
  visibility:visible!important;opacity:1!important
 }
-html.is-ipad #tabSettings:not(.hidden)>#ipadSpaceNav{display:grid!important}
 html.is-ipad #tabSettings>.modern-panel,
 html.is-ipad #tabSettings>.space-options-panel{
  max-width:none!important;min-width:0!important
@@ -5119,7 +5086,7 @@ html.is-ipad #tabSettings>.space-options-panel{
 html.is-ipad #spaceProfileSection{padding:1.1rem!important}
 html.is-ipad #spaceInstallationSection,
 html.is-ipad #spaceSubscriptionsSection{padding:1.1rem!important;gap:1rem!important}
-html.is-ipad #spaceOptionsHeading{display:none!important}
+
 html.is-ipad #tabSettings>.space-options-panel:not(#spaceOptionsHeading){
  padding:1.1rem!important
 }
@@ -5190,12 +5157,12 @@ html.is-ipad #tabSettings:not(.hidden)>*{
  width:100%;
  min-width:0;
  margin:0!important;
-}
+}/* Aucun contrôle secondaire ne flotte au-dessus du panneau suivant. */
 
-/* Aucun contrôle secondaire ne flotte au-dessus du panneau suivant. */
+
+
 html.is-ipad #bulkToolbar,
-html.is-ipad #seriesCalendarPanel,
-html.is-ipad #ipadSpaceNav{
+html.is-ipad #seriesCalendarPanel {
  position:relative!important;
  top:auto!important;
 }
@@ -5485,8 +5452,6 @@ html.is-ipad #tabStats .chart-box{
 }
 
 /* Mon espace : onglets clairs et formulaires adaptés au clavier tactile. */
-html.is-ipad #ipadSpaceNav{padding:.42rem!important;gap:.42rem!important;border-radius:1.15rem!important}
-html.is-ipad #ipadSpaceNav button{min-height:3.3rem!important;font-size:.73rem!important}
 html.is-ipad #tabSettings input,
 html.is-ipad #tabSettings select,
 html.is-ipad #tabSettings textarea{
@@ -5619,13 +5584,12 @@ html.is-ipad #tabHome .home-media-copy small{font-size:.55rem!important}
  html.is-ipad #ipadHomeCalendarRow{
   grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:.6rem!important;
  }
-}
+}/* iPad : sélection pleine identique aux actions cyan et calendrier compact. */
 
-/* iPad : sélection pleine identique aux actions cyan et calendrier compact. */
+
+
 html.is-ipad #bottomNav .bottom-nav-btn.active,
-html.is-ipad body.theme-light #bottomNav .bottom-nav-btn.active,
-html.is-ipad #ipadSpaceNav button.is-active,
-html.is-ipad body.theme-light #ipadSpaceNav button.is-active{
+html.is-ipad body.theme-light #bottomNav .bottom-nav-btn.active {
  background:rgb(34,211,238)!important;
  color:#062a30!important;
  border:1px solid rgba(255,255,255,.22)!important;
@@ -5633,8 +5597,7 @@ html.is-ipad body.theme-light #ipadSpaceNav button.is-active{
  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.16),0 3px 10px rgba(34,211,238,.35)!important;
 }
 html.is-ipad #bottomNav .bottom-nav-btn.active .icon-inline,
-html.is-ipad #bottomNav .bottom-nav-btn.active .bottom-nav-label,
-html.is-ipad #ipadSpaceNav button.is-active .icon-inline{
+html.is-ipad #bottomNav .bottom-nav-btn.active .bottom-nav-label {
  color:inherit!important;filter:none!important;
 }
 html.is-ipad #bottomNav .bottom-nav-btn.active::after{display:none!important}
@@ -5911,13 +5874,13 @@ html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body .mobile-section-hero h2 {
   font-weight: 800 !important;
   letter-spacing: -.025em !important;
   color: var(--v2-text) !important;
-}
+}/* ---------- Panneaux ---------- */
 
-/* ---------- Panneaux ---------- */
+
+
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body .glass-card,
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body .modern-panel,
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body .stat-tile,
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabSettings .mobile-installation-toggle,
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #modalContent .movie-detail-hero,
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #modalContent .movie-detail-info,
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #modalContent .movie-detail-editions,
@@ -6307,24 +6270,14 @@ html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabStats [id$="Grid"] > div.r
   font-variant-numeric: tabular-nums; flex: none; text-align: right !important;
 }
 
-/* ---------- Mon espace : rubriques façon réglages ---------- */
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabSettings .mobile-installation-toggle { color: var(--v2-text) !important; font-size: 16px !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabSettings .mobile-installation-toggle > span:first-child { gap: 14px !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabSettings .mobile-installation-toggle > span:first-child > .icon-inline:first-child {
-  --ico: #0a84ff;
-  width: 34px !important; height: 34px !important; padding: 8px; border-radius: 10px;
-  background: var(--ico); color: #fff;
-}
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #mobileInstallationToggle > span:first-child > .icon-inline:first-child { --ico: #4f7cf0 !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #mobileSubscriptionsToggle > span:first-child > .icon-inline:first-child { --ico: #2fae8c !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #mobileOptionsToggle > span:first-child > .icon-inline:first-child { --ico: #8e8e93 !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabSettings .mobile-installation-toggle .font-bold { font-weight: 600 !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabSettings .mobile-installation-toggle [class*="rounded-full"] {
-  font-size: 12px !important; min-width: 22px; padding: 2px 8px !important;
-  background: var(--v2-gray-soft) !important; color: var(--v2-muted) !important; border: 0 !important;
-}
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabSettings .mobile-installation-chevron { color: var(--v2-muted) !important; opacity: .7; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #ipadSpaceNav button { border-radius: 999px !important; }
+
+
+
+
+
+
+
+
 
 /* ---------- Fiche film / série ---------- */
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #detailModal { background: var(--v2-overlay) !important; }
@@ -6429,21 +6382,7 @@ html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabHome #recentGrid h4 { font
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabHome #recentGrid .absolute.bottom-0 > p { font-size: 10.5px !important; padding: 3px 7px !important; margin-top: 5px !important; }
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabHome #recentGrid > .relative.rounded-2xl.overflow-hidden > .absolute.bottom-0:not(.pointer-events-none) { padding: 7px 8px 9px !important; }
 
-/* iPad : rubriques de Mon espace */
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #ipadSpaceNav {
-  background: var(--v2-panel) !important;
-  border: 0 !important;
-  box-shadow: var(--v2-hair), var(--v2-lift) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-}
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #ipadSpaceNav button { color: var(--v2-muted) !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #ipadSpaceNav button.is-active {
-  color: var(--v2-accent) !important;
-  background: var(--v2-accent-soft) !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  box-shadow: none !important;
-}
+
 /* Teintes résiduelles de l'ancienne palette */
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body main .text-amber-200, html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body main .text-orange-300, html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body main .text-yellow-300, html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body main .text-yellow-400 { color: var(--v2-orange) !important; }
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body main .text-red-300, html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body main .text-red-400, html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body main .text-rose-400 { color: var(--v2-red) !important; }
@@ -6570,8 +6509,6 @@ html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b):not(.is-ipad) body #tabStats [id$="
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b):not(.is-ipad) body #tabStats [id$="Grid"] > div.rounded-xl > p + p { font-size: 16px !important; }
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b):not(.is-ipad) body #tabStats .choice-option { min-height: 34px !important; font-size: 13px !important; }
 
-/* Mon espace */
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b):not(.is-ipad) body #tabSettings .mobile-installation-toggle { min-height: 60px !important; padding: 10px 14px !important; border-radius: 18px !important; }
 
 /* Barre d'onglets flottante */
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b):not(.is-ipad) body #bottomNav.mobile-bottom-nav {
@@ -6846,10 +6783,7 @@ html:is(.desk-v2,#ng4):is(.desk-v2,#ng5):is(.desk-v2,#ng6):is(.desk-v2,#ng7):is(
 html:is(.desk-v2,#ng4):is(.desk-v2,#ng5):is(.desk-v2,#ng6):is(.desk-v2,#ng7):is(.desk-v2,#ng8) #deskSide .ds-brand-ico, html:is(.desk-v2,#ng4):is(.desk-v2,#ng5):is(.desk-v2,#ng6):is(.desk-v2,#ng7):is(.desk-v2,#ng8) #deskSide .ds-av { box-shadow: none !important; }
 html:is(.desk-v2,#ng4):is(.desk-v2,#ng5):is(.desk-v2,#ng6):is(.desk-v2,#ng7):is(.desk-v2,#ng8) #deskSide .ds-value { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1) !important; }
 
-/* ===== Téléphone et ordinateur : couleur principale cyan (celle du logo), panneaux et tuiles assortis ===== */
-/* Icônes de Mon espace accordées au cyan */
-html:is(.ui-v2,#cy1):is(.ui-v2,#cy2):is(.ui-v2,#cy3):not(.is-ipad) body #mobileProfileToggle > span:first-child > .icon-inline:first-child { --ico: #0891b2 !important; }
-html:is(.ui-v2,#cy1):is(.ui-v2,#cy2):is(.ui-v2,#cy3):not(.is-ipad) body #mobileInstallationToggle > span:first-child > .icon-inline:first-child { --ico: #0284c7 !important; }
+
 
 html.ui-v2:not(.is-ipad) body {
   --rgb-accent: 34, 211, 238; --on-accent: #042f37;
@@ -7022,7 +6956,6 @@ html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) .wishlist-filter-card,
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) #modalContent .movie-detail-info,
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) #modalContent .movie-detail-editions,
-html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) #ipadSpaceNav,
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) #bottomNav.mobile-bottom-nav,
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) .quick-sheet-card,
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) #detailModal > div,
@@ -7104,8 +7037,6 @@ html body #homeWidgetRandom #randomFilter { min-width: 0 !important; width: auto
 html body #homeWidgetRandom .app-action { flex: none !important; }
 /* Pastille « Tous » et rubriques de Mon espace (iPad) : verre neutre, l'icône seule colorée ; les formats gardent leur couleur */
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) .quick-chip.is-active[data-quick-format="all"] { background: var(--a3-on-bg) !important; color: var(--v2-text) !important; box-shadow: var(--a3-on-edge) !important; border-color: transparent !important; }
-html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) #ipadSpaceNav button.is-active, html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) body.theme-light #ipadSpaceNav button.is-active { background: var(--a3-on-bg) !important; color: var(--v2-text) !important; box-shadow: var(--a3-on-edge) !important; border-color: transparent !important; }
-html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f) #ipadSpaceNav button.is-active .icon-inline { color: rgb(var(--rgb-accent)) !important; }
 /* Statistiques (iPad) : libellé au-dessus du montant, plus de libellés tronqués (« Prix d'… ») */
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f).is-ipad body #tabStats #statsValueGrid > div { flex: 1 1 30% !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; gap: 4px !important; text-align: left !important; }
 html:is(.a3,#a3a):is(.a3,#a3b):is(.a3,#a3c):is(.a3,#a3d):is(.a3,#a3e):is(.a3,#a3f).is-ipad body #tabStats #statsValueGrid > div > p { position: static !important; transform: none !important; margin: 0 !important; width: auto !important; max-width: 100% !important; }
@@ -7713,15 +7644,7 @@ html body .pcard .pc-ref .ref-ic { width: 16px; height: 16px; }
 /* iPad : la page occupe toute la largeur (pas de bande noire) */
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body > main { width: auto !important; max-width: none !important; margin-left: 16px !important; margin-right: 16px !important; }
 /* iPad : rubriques de Mon espace en onglets soulignés, comme l'accueil */
-html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #ipadSpaceNav { display: flex !important; gap: 24px !important; padding: 0 !important; margin: 4px 0 16px !important; border: 0 !important; border-bottom: 1px solid rgba(var(--rgb-neutral), .14) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; justify-content: flex-start !important; }
-html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #ipadSpaceNav button { flex: none !important; width: auto !important; min-height: 0 !important; padding: 10px 0 !important; gap: 7px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--v2-muted) !important; font-size: 15px !important; font-weight: 600 !important; }
-html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #ipadSpaceNav button.is-active { color: var(--v2-text) !important; }
-html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #ipadSpaceNav .slide-pill { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: inset 0 -2px 0 var(--v2-text) !important; }
 /* PC : sous-rubriques de Mon espace (Profil, Installation, Abonnements, Options) comme sur iPad */
-html.desk-v2:is(.ui-v2,.desk-v2,#ip1):is(.ui-v2,.desk-v2,#ip2):is(.ui-v2,.desk-v2,#ip3):is(.ui-v2,.desk-v2,#ip4):is(.ui-v2,.desk-v2,#ip5):is(.ui-v2,.desk-v2,#ip6) body #ipadSpaceNav { display: flex !important; gap: 24px !important; padding: 0 !important; margin: 4px 0 16px !important; border: 0 !important; border-bottom: 1px solid rgba(var(--rgb-neutral), .14) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; justify-content: flex-start !important; }
-html.desk-v2:is(.ui-v2,.desk-v2,#ip1):is(.ui-v2,.desk-v2,#ip2):is(.ui-v2,.desk-v2,#ip3):is(.ui-v2,.desk-v2,#ip4):is(.ui-v2,.desk-v2,#ip5):is(.ui-v2,.desk-v2,#ip6) body #ipadSpaceNav button { flex: none !important; width: auto !important; min-height: 0 !important; padding: 10px 0 !important; gap: 7px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--v2-muted) !important; font-size: 15px !important; font-weight: 600 !important; }
-html.desk-v2:is(.ui-v2,.desk-v2,#ip1):is(.ui-v2,.desk-v2,#ip2):is(.ui-v2,.desk-v2,#ip3):is(.ui-v2,.desk-v2,#ip4):is(.ui-v2,.desk-v2,#ip5):is(.ui-v2,.desk-v2,#ip6) body #ipadSpaceNav button.is-active { color: var(--v2-text) !important; }
-html.desk-v2:is(.ui-v2,.desk-v2,#ip1):is(.ui-v2,.desk-v2,#ip2):is(.ui-v2,.desk-v2,#ip3):is(.ui-v2,.desk-v2,#ip4):is(.ui-v2,.desk-v2,#ip5):is(.ui-v2,.desk-v2,#ip6) body #ipadSpaceNav .slide-pill { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: inset 0 -2px 0 var(--v2-text) !important; }
 /* iPad : page Installation plus compacte */
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection { display: flex !important; flex-direction: column; gap: 12px; padding: 16px !important; }
 html.is-ipad:is(.ui-v2,#ip1):is(.ui-v2,#ip2):is(.ui-v2,#ip3):is(.ui-v2,#ip4):is(.ui-v2,#ip5):is(.ui-v2,#ip6) body #spaceInstallationSection > * { margin-top: 0 !important; margin-bottom: 0 !important; }
@@ -8256,7 +8179,6 @@ body.theme-light .mdv2-imdb b { color: #b38a00; }
  html:not(.is-ipad) #spacePersonalSection:not(.mobile-expanded) { display: none !important; }
  html:not(.is-ipad) #spacePersonalSection.mobile-expanded { display: block !important; }
 }
-html.is-ipad #ipadSpaceNav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .imdb-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
 .imdb-tip { margin: 0; padding: 10px 12px; border-radius: 14px; font-size: 11.5px; line-height: 1.45; color: var(--v2-text); background: rgba(245, 197, 24, .12); box-shadow: inset 0 0 0 1px rgba(245, 197, 24, .28); }
 #deskHome .nh-tabs[hidden] { display: none !important; }
@@ -8379,6 +8301,59 @@ html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herorow { flex: 1; flex-direction: column; justify-content: center; gap: 22px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-gauge { width: min(100%, 250px); height: auto; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herostats { flex: none; width: 100%; text-align: center; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herostats button { text-align: center; }
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-works .ck-worksrow { flex: 1; align-items: center; margin-top: 0; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-works svg { max-height: 96px; }
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen { align-items: stretch; text-align: left; justify-content: center; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen .ck-ringrow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen .ck-ring { width: 84px; height: 84px; flex: none; }
+/* ===== Mon espace, dans le style des fiches film ===== */
+#tabSettings { --fx-ink: 255, 255, 255; } body.theme-light #tabSettings { --fx-ink: 15, 23, 42; }
+.es-photo { flex: none; width: 92px; height: 92px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; display: grid; place-items: center; cursor: pointer; color: rgba(var(--fx-ink), .7); background: rgba(var(--fx-ink), .1); box-shadow: 0 8px 20px rgba(0,0,0,.35), inset 0 0 0 1px rgba(var(--fx-ink), .2); }
+.es-photo img { width: 100%; height: 100%; object-fit: cover; } .es-ht { flex: 1; min-width: 0; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-name { width: 100%; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: rgb(var(--fx-ink)) !important; font-size: 27px !important; font-weight: 800 !important; letter-spacing: -.02em; line-height: 1.15; min-height: 0 !important; height: auto !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-name:focus-visible { outline: 2px solid rgb(var(--rgb-accent)); outline-offset: 4px; }
+.es .st-bg { height: 290px; } .es .mdv2-nav { justify-content: space-between; }
+@media (max-width: 767px) { .st.es .mdv2-nav { gap: 8px; } .st.es .mdv2-nav button { font-size: 14px; } .st.es .mdv2-bar { padding: 0; } }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .modern-panel { margin: 0 !important; padding: 20px 4px !important; border: 0 !important; border-bottom: 1px solid rgba(var(--fx-ink), .12) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .modern-panel :is(.icon-chip) { display: none !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .modern-panel h3, html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .projects-section h4 { margin: 0 !important; font-size: 17px !important; font-weight: 700 !important; letter-spacing: -.01em; color: rgb(var(--fx-ink)) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .modern-panel h3 + p, html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .projects-section h4 + p { margin-top: 2px; font-size: 13px !important; color: rgba(var(--fx-ink), .66) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .modern-panel p:is([class*="text-["], .text-xs, .equipment-meta, .imdb-tip) { font-size: 13px !important; line-height: 1.45; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .modern-panel p:is([class*="text-gray"], .equipment-meta, .imdb-tip) { color: rgba(var(--fx-ink), .66) !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .modern-panel p.text-white, html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .modern-panel p.font-semibold { font-size: 15px !important; color: rgb(var(--fx-ink)) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .mdv2-kv { border-top-color: rgba(var(--fx-ink), .12); } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .mdv2-kv > span { color: rgba(var(--fx-ink), .66); } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings h3 + .mdv2-kv { border-top: 0; margin-top: 4px; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .app-action { min-height: 44px; padding: 0 18px !important; border: 0 !important; border-radius: 999px !important; font-size: 14px !important; font-weight: 700 !important; color: rgb(var(--fx-ink)) !important; background: rgba(var(--fx-ink), .1) !important; box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .18) !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .app-action .icon-inline { color: inherit !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-main { background: #fff !important; color: #0b0b0c !important; box-shadow: none !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body.theme-light #tabSettings .es-main { background: #0f172a !important; color: #fff !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .app-action.app-action-red { color: #f87171 !important; background: rgba(248, 113, 113, .14) !important; box-shadow: inset 0 0 0 1px rgba(248, 113, 113, .35) !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body.theme-light #tabSettings .app-action.app-action-red { color: #b91c1c !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .equipment-icon-button { width: 38px !important; height: 38px !important; border: 0 !important; border-radius: 50% !important; color: rgb(var(--fx-ink)) !important; background: rgba(var(--fx-ink), .1) !important; box-shadow: none !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings :is(#equipmentList, #subscriptionList, #projectList) { display: block !important; margin: 8px 0 0 !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings :is(.equipment-group, .equipment-group-items) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .equipment-group-heading { padding: 14px 0 2px !important; border: 0 !important; background: none !important; font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(var(--fx-ink), .66) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings :is(.equipment-card, .project-card) { margin: 0 !important; padding: 11px 0 !important; border: 0 !important; border-top: 1px solid rgba(var(--fx-ink), .12) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .equipment-visual { width: 46px !important; height: 46px !important; border-radius: 12px !important; border: 0 !important; background: rgba(var(--fx-ink), .1) !important; color: rgb(var(--fx-ink)) !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .equipment-price { font-size: 15px !important; font-weight: 700 !important; color: rgb(var(--fx-ink)) !important; background: none !important; border: 0 !important; padding: 0 !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .installation-count { font-size: 13px !important; font-weight: 600 !important; color: rgba(var(--fx-ink), .66) !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; min-width: 0 !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings :is(.installation-total, .imdb-tip, #plexCard, #syncStatus) { margin: 14px 0 0 !important; padding: 14px 16px !important; border: 0 !important; border-radius: 22px !important; background: rgba(var(--fx-ink), .1) !important; box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .18) !important; color: rgb(var(--fx-ink)) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .installation-total span { font-size: 14px !important; font-weight: 600; color: rgb(var(--fx-ink)) !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .installation-total strong { font-size: 18px !important; font-weight: 800 !important; color: rgb(var(--fx-ink)) !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .installation-total .icon-inline { display: none !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings :is(.installation-empty, .project-empty) { margin: 0 !important; padding: 18px 0 4px !important; border: 0 !important; background: none !important; box-shadow: none !important; font-size: 14px !important; color: rgba(var(--fx-ink), .66) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .projects-section { margin: 22px 0 0 !important; padding: 20px 0 0 !important; border: 0 !important; border-top: 1px solid rgba(var(--fx-ink), .12) !important; background: none !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .equipment-form { margin: 14px 0 0 !important; padding: 16px !important; border: 0 !important; border-radius: 22px !important; background: rgba(var(--fx-ink), .07) !important; box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .14) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings :is(input:not([type="checkbox"]):not(.es-name), select, textarea) { min-height: 46px; padding: 0 14px; border: 0 !important; border-radius: 14px !important; font-size: 16px !important; color: rgb(var(--fx-ink)) !important; background-color: rgba(var(--fx-ink), .09) !important; box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .14) !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings textarea { padding-top: 11px !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings :is(.equipment-label, .modern-panel label.block) { display: block; margin-bottom: 6px !important; font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(var(--fx-ink), .74) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-row { display: flex !important; align-items: center; justify-content: space-between; gap: 16px; margin: 0 !important; padding: 12px 0 !important; border-bottom: 1px solid rgba(var(--fx-ink), .12); font-size: 15px; font-weight: 600; color: rgb(var(--fx-ink)); } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-row:last-child { border-bottom: 0; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-row select { flex: none; width: auto !important; min-width: 128px; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-row span span:first-child { font-size: 15px !important; color: rgb(var(--fx-ink)) !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-row span span + span { font-size: 13px !important; color: rgba(var(--fx-ink), .66) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-row input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 50px; height: 30px; margin: 0; border: 0; border-radius: 15px; cursor: pointer; background: rgba(var(--fx-ink), .2); transition: background-color .2s ease; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-row input[type="checkbox"]::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); transition: transform .24s cubic-bezier(.32, 1.28, .5, 1); } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-row input[type="checkbox"]:checked { background: rgb(var(--rgb-accent)); } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings .es-row input[type="checkbox"]:checked::after { transform: translateX(20px); }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings #syncStatusLabel { font-size: 14px !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings #settingsSyncStatus { font-size: 12px !important; font-weight: 500 !important; color: rgba(var(--fx-ink), .66) !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body #tabSettings #syncStatus .font-bold { font-size: 15px !important; color: rgb(var(--fx-ink)) !important; }
+.es-cols, .es-grid { display: block; }
+html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body .es .mdv2-nav { justify-content: flex-start; gap: 26px; } html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body .es-photo { width: 128px; height: 128px; } html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body #tabSettings .es-name { font-size: 36px !important; }
+html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body .es .st-hero { min-height: 160px; } html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body .es .fx-strip { margin-top: 18px; }
+html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body #tabSettings .modern-panel { padding: 20px 22px !important; border: 0 !important; border-radius: 22px !important; background: rgba(var(--fx-ink), .07) !important; box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .12) !important; }
+html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body .es-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body .es-cols { columns: 2; column-gap: 14px; } html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body #tabSettings .es-cols > .modern-panel { break-inside: avoid; margin: 0 0 14px !important; }
+html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body.theme-light #tabSettings .modern-panel { background: rgba(255, 255, 255, .5) !important; box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .12) !important; }
+html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13) body.theme-light #tabSettings .es > .fx-strip, html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12) body.theme-light #tabSettings :is(.es > .fx-strip, .installation-total, .imdb-tip, #plexCard, #syncStatus, .app-action:not(.es-main):not(.app-action-red), select, input:not([type="checkbox"]):not(.es-name), textarea) { background-color: rgba(255, 255, 255, .72) !important; box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .16) !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .es-cols > .modern-panel { display: block !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings { overflow: visible !important; contain: none !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings #spaceProfileSection { padding: 0 !important; margin: 0 !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .installation-heading { display: flex !important; align-items: center; justify-content: space-between; margin: 0 !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .installation-heading > div, html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .installation-heading h3 { display: flex !important; visibility: visible !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .installation-heading > div:has(h4) { display: block !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .installation-heading .installation-count { display: inline !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings :is(.equipment-card) { display: grid !important; grid-template-columns: 46px minmax(0, 1fr) auto; grid-template-areas: "v t a" "v p a"; gap: 0 13px !important; align-items: center; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .equipment-card > .equipment-visual { grid-area: v; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .equipment-card > div:not(.equipment-actions) { grid-area: t; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .equipment-card > .equipment-price { grid-area: p; position: static !important; justify-self: start; max-width: none !important; width: auto !important; margin: 3px 0 0 !important; overflow: visible !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .equipment-card > .equipment-actions { grid-area: a; position: static !important; display: flex !important; gap: 8px !important; margin: 0 !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .app-action :is(svg, .icon-inline) { color: inherit !important; stroke: currentColor; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .project-card [class*="type"], html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14) body #tabSettings .project-type { color: rgb(var(--fx-ink)) !important; background: rgba(var(--fx-ink), .1) !important; border: 0 !important; }
+html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13):is(.is-ipad,.desk-v2,#es14) body .es .st-bg { height: 262px; } html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13):is(.is-ipad,.desk-v2,#es14) body #tabSettings .equipment-card { grid-template-columns: 46px minmax(0, 1fr) auto auto; grid-template-areas: "v t p a"; } html:is(.is-ipad,.desk-v2,#es1):is(.is-ipad,.desk-v2,#es2):is(.is-ipad,.desk-v2,#es3):is(.is-ipad,.desk-v2,#es4):is(.is-ipad,.desk-v2,#es5):is(.is-ipad,.desk-v2,#es6):is(.is-ipad,.desk-v2,#es7):is(.is-ipad,.desk-v2,#es8):is(.is-ipad,.desk-v2,#es9):is(.is-ipad,.desk-v2,#es10):is(.is-ipad,.desk-v2,#es11):is(.is-ipad,.desk-v2,#es12):is(.is-ipad,.desk-v2,#es13):is(.is-ipad,.desk-v2,#es14) body #tabSettings .equipment-card > .equipment-price { margin: 0 !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #syncStatus { text-align: left; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #syncStatus > span:first-child span:last-child { white-space: nowrap; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #syncStatusLabel { display: none !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #syncStatus #settingsSyncStatus { font-size: 13px !important; line-height: 1.35; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings .es-row input[type="checkbox"] { min-height: 0 !important; min-width: 0 !important; width: 50px !important; height: 30px !important; max-height: 30px; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings .es-row span span + span { font-weight: 500 !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body.theme-light #tabSettings #dangerZonePanel p[class*="red"] { color: #b91c1c !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #spaceProfileSection { width: 100% !important; max-width: none !important; } html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #spaceProfileSection > .es-grid, html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings #spaceProfileSection .modern-panel { width: 100%; max-width: none !important; }
+html:is(.ui-v2,#es1):is(.ui-v2,#es2):is(.ui-v2,#es3):is(.ui-v2,#es4):is(.ui-v2,#es5):is(.ui-v2,#es6):is(.ui-v2,#es7):is(.ui-v2,#es8):is(.ui-v2,#es9):is(.ui-v2,#es10):is(.ui-v2,#es11):is(.ui-v2,#es12):is(.ui-v2,#es13):is(.ui-v2,#es14):is(.ui-v2,#es15) body #tabSettings .es-row select { padding-right: 34px !important; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%) !important; background-size: 6px 6px !important; background-position: right 19px center, right 13px center !important; background-repeat: no-repeat !important; -webkit-appearance: none; appearance: none; }
 /* Thème clair : panneaux blancs translucides sur le fond crème */
 html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12):is(.ui-v2,#st13) body.theme-light :is(.ov-fx .fx-strip, .st > .fx-strip, .st .ck-sups, .st .ck-plex4, .st .ck-shoptop, .st .ck-chips span) { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .14); }
 html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12):is(.is-ipad,.desk-v2,#st13) body.theme-light #statsVisual .st .ck > .ck-c { background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(92, 74, 40, .12); }
@@ -8441,7 +8416,7 @@ html:is(.ui-v2,#hm1):is(.ui-v2,#hm2):is(.ui-v2,#hm3):is(.ui-v2,#hm4):is(.ui-v2,#
 .pill-host > :not(.slide-pill) { position: relative; z-index: 1; }
 .pill-hold { background: transparent !important; background-image: none !important; }
 .pill-hold, .pill-hold * { transition: none !important; }
-:is(.choice-bar, #collectionQuickChips, #ipadSpaceNav, #spaceSubmenu) button, #deskSide .ds-nav .ds-item { transition: color .22s ease, background-color .22s ease; }
+:is(.choice-bar, #collectionQuickChips, #spaceSubmenu) button, #deskSide .ds-nav .ds-item { transition: color .22s ease, background-color .22s ease; }
 
 /* ===== Ordinateur : barre latérale et boutons à la couleur cyan de l'app (comme sur téléphone) ===== */
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
@@ -9006,51 +8981,41 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <!-- PARAMETRES -->
 <div id="tabSettings" class="hidden modern-page">
 <div class="mobile-section-hero"><span class="page-hero-icon relative z-10" data-icon="user"></span><h2 class="font-black text-white relative z-10">Mon espace</h2></div>
-<nav id="ipadSpaceNav" class="ipad-space-nav" aria-label="Rubriques de Mon espace">
-<button type="button" data-ipad-space-target="profile" onclick="openSpaceSection('profile')"><span class="icon-inline w-4 h-4" data-icon="user"></span><span>Profil</span></button>
-<button type="button" data-ipad-space-target="installation" onclick="openSpaceSection('installation')"><span class="icon-inline w-4 h-4" data-icon="tv"></span><span>Installation</span></button>
-<button type="button" data-ipad-space-target="subscriptions" onclick="openSpaceSection('subscriptions')"><span class="icon-inline w-4 h-4" data-icon="wallet"></span><span>Abonnements</span></button>
-<button type="button" data-ipad-space-target="personal" onclick="openSpaceSection('personal')"><span class="icon-inline w-4 h-4" data-icon="star"></span><span>Données perso</span></button>
-<button type="button" data-ipad-space-target="options" onclick="openSpaceSection('options')"><span class="icon-inline w-4 h-4" data-icon="settings"></span><span>Options</span></button>
-</nav>
-
-<button id="mobileProfileToggle" type="button" class="mobile-installation-toggle" onclick="toggleMobileProfile()" aria-expanded="false" aria-controls="spaceProfileSection">
-<span class="flex items-center gap-2 min-w-0"><span class="icon-inline w-4 h-4" data-icon="user"></span><span class="font-bold">Mon profil</span></span>
-<span class="mobile-installation-chevron icon-inline w-4 h-4" data-icon="chevronright"></span>
-</button>
-<div id="spaceProfileSection" class="modern-panel p-4 md:p-5 space-y-3">
-<div class="flex items-center gap-3">
-<button type="button" onclick="document.getElementById('profilePhotoInput').click()" class="relative w-16 h-16 rounded-full overflow-hidden border border-white/15 flex-none group" title="Changer la photo de profil">
+<div id="esHead" class="st es">
+<div id="esBg" class="st-bg" aria-hidden="true"></div>
+<div class="st-hero">
+<button type="button" onclick="document.getElementById('profilePhotoInput').click()" class="es-photo" aria-label="Changer la photo de profil" title="Changer la photo de profil">
 <img id="profilePhotoPreview" src="" alt="Photo de profil" class="hidden w-full h-full object-cover">
 <span id="profilePhotoPlaceholder" class="w-full h-full flex items-center justify-center bg-white/5 text-gray-400"><span class="icon-inline w-6 h-6" data-icon="user"></span></span>
-<span class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-[8px] font-bold text-white text-center px-1">Modifier</span>
 </button>
 <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)">
-<div class="min-w-0 flex-1">
-<input id="profileDisplayName" type="text" placeholder="Votre nom ou pseudo" oninput="saveProfileIdentity()" class="w-full bg-transparent text-base font-black text-white placeholder-gray-500 focus:outline-none border-b border-transparent focus:border-cyan-400/40 pb-0.5">
-<p id="profileMemberSince" class="text-[10px] text-gray-500 mt-0.5">Bienvenue !</p>
+<div class="st-ht es-ht"><input id="profileDisplayName" type="text" placeholder="Votre nom ou pseudo" oninput="saveProfileIdentity()" class="es-name" aria-label="Votre nom ou pseudo">
+<p id="profileMemberSince">Bienvenue !</p>
+<p id="esLine" class="is-strong"></p></div>
 </div>
+<div class="fx-strip"><div><b id="esFilms">0</b><small id="esFilmsL">films</small></div><div><b id="esGear">0</b><small id="esGearL">appareils</small></div><div><b id="esGearCost">0 €</b><small>installation</small></div><div><b id="esSubs">0 €</b><small>par mois</small></div></div>
+<div class="mdv2-bar"><nav id="esNav" class="mdv2-nav" aria-label="Rubriques de Mon espace">
+<button type="button" data-ipad-space-target="profile" onclick="openSpaceSection('profile')">Profil</button>
+<button type="button" data-ipad-space-target="installation" onclick="openSpaceSection('installation')">Installation</button>
+<button type="button" data-ipad-space-target="subscriptions" onclick="openSpaceSection('subscriptions')">Abonnements</button>
+<button type="button" data-ipad-space-target="personal" onclick="openSpaceSection('personal')">Notes</button>
+<button type="button" data-ipad-space-target="options" onclick="openSpaceSection('options')">Options</button>
+<i class="mdv2-ink" aria-hidden="true"></i></nav></div>
 </div>
-<div class="grid grid-cols-2 gap-2 pt-1">
-<div class="rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2.5 text-center min-w-0">
-<p class="text-[9px] uppercase tracking-wide text-gray-400 font-semibold">Genre favori</p>
-<p id="profileFavoriteGenre" class="mt-1 text-xs font-black text-cyan-300 truncate">—</p>
-</div>
-<div class="rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2.5 text-center min-w-0">
-<p class="text-[9px] uppercase tracking-wide text-gray-400 font-semibold">Réalisateur favori</p>
-<p id="profileFavoriteDirector" class="mt-1 text-xs font-black text-violet-300 truncate">—</p>
-</div>
-</div>
-</div>
-
-<button id="mobileInstallationToggle" type="button" class="mobile-installation-toggle" onclick="toggleMobileInstallation()" aria-expanded="false" aria-controls="spaceInstallationSection">
-<span class="flex items-center gap-2 min-w-0"><span class="icon-inline w-4 h-4" data-icon="tv"></span><span class="font-bold">Mon installation</span><span id="mobileEquipmentCount" class="installation-count">0</span></span>
-<span class="mobile-installation-chevron icon-inline w-4 h-4" data-icon="chevronright"></span>
-</button>
+<div id="spaceProfileSection"><div class="es-grid">
+<div class="modern-panel"><h3>Mes goûts</h3>
+<div class="mdv2-kv"><span>Genre favori</span><b id="profileFavoriteGenre">—</b></div>
+<div class="mdv2-kv"><span>Réalisateur favori</span><b id="profileFavoriteDirector">—</b></div>
+<div class="mdv2-kv"><span>Film le mieux noté</span><b id="esBest">—</b></div></div>
+<div class="modern-panel"><h3>Ma collection</h3>
+<div class="mdv2-kv"><span>Titres</span><b id="settingsTotalCount">0</b></div>
+<div class="mdv2-kv"><span>Éditions</span><b id="settingsTotalEditionsCount">0</b></div>
+<div class="mdv2-kv"><span>Wishlist</span><b id="settingsWishlistCount">0</b></div></div>
+</div></div>
 <div id="spaceInstallationSection" class="modern-panel installation-panel p-4 md:p-5">
 <div class="installation-heading">
 <div class="flex items-center gap-2 min-w-0"><span class="icon-chip" data-icon="tv"></span><h3 class="text-sm font-bold text-white">Mon installation</h3><span id="equipmentCount" class="installation-count">0</span></div>
-<button type="button" onclick="openEquipmentForm()" class="app-action app-action-violet px-3 py-2 text-[10px] flex-none"><span class="icon-inline w-3.5 h-3.5" data-icon="plus"></span> Ajouter</button>
+<button type="button" onclick="openEquipmentForm()" class="app-action es-main app-action-violet px-3 py-2 text-[10px] flex-none"><span class="icon-inline w-3.5 h-3.5" data-icon="plus"></span> Ajouter</button>
 </div>
 <div id="equipmentEmptyState" class="installation-empty"><span class="icon-inline w-5 h-5" data-icon="tv"></span><div><p class="text-xs font-semibold text-gray-300">Aucun équipement</p><p class="text-[10px] text-gray-500">Ajoutez votre premier appareil.</p></div></div>
 <div id="equipmentList" class="equipment-list"></div>
@@ -9074,7 +9039,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <div><label class="equipment-label">Notes</label><textarea id="equipmentNotes" rows="1" placeholder="Branchements, réglages…" class="w-full glass-input text-white text-xs px-2.5 py-2 rounded-xl resize-y"></textarea></div>
 </div>
 </details>
-<div class="flex justify-end gap-2"><button type="button" onclick="closeEquipmentForm()" class="app-action app-action-slate px-3 py-2 text-xs">Annuler</button><button type="button" onclick="saveEquipment()" class="app-action app-action-violet px-3 py-2 text-xs"><span class="icon-inline w-3.5 h-3.5" data-icon="check"></span> Enregistrer</button></div>
+<div class="flex justify-end gap-2"><button type="button" onclick="closeEquipmentForm()" class="app-action app-action-slate px-3 py-2 text-xs">Annuler</button><button type="button" onclick="saveEquipment()" class="app-action es-main app-action-violet px-3 py-2 text-xs"><span class="icon-inline w-3.5 h-3.5" data-icon="check"></span> Enregistrer</button></div>
 </div>
 <div class="installation-total"><span><span class="icon-inline w-4 h-4" data-icon="tag"></span> Coût de l’installation</span><strong id="installationTotal">0,00 €</strong></div>
 <section class="projects-section">
@@ -9088,29 +9053,25 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <div><label class="equipment-label">Budget estimé</label><div class="relative"><input id="projectBudget" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" class="w-full glass-input text-white text-xs pl-2.5 pr-7 py-2 rounded-xl"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-gray-500">€</span></div></div>
 </div>
 <div><label class="equipment-label">Notes</label><input id="projectNotes" type="text" placeholder="Référence, priorité, détails…" class="w-full glass-input text-white text-xs px-2.5 py-2 rounded-xl"></div>
-<div class="flex justify-end gap-2"><button type="button" onclick="closeProjectForm()" class="app-action app-action-slate px-3 py-2 text-xs">Annuler</button><button type="button" onclick="saveProject()" class="app-action app-action-violet px-3 py-2 text-xs"><span class="icon-inline w-3.5 h-3.5" data-icon="check"></span> Enregistrer</button></div>
+<div class="flex justify-end gap-2"><button type="button" onclick="closeProjectForm()" class="app-action app-action-slate px-3 py-2 text-xs">Annuler</button><button type="button" onclick="saveProject()" class="app-action es-main app-action-violet px-3 py-2 text-xs"><span class="icon-inline w-3.5 h-3.5" data-icon="check"></span> Enregistrer</button></div>
 </div>
 </section>
 </div>
 
-<button id="mobileSubscriptionsToggle" type="button" class="mobile-installation-toggle" onclick="toggleMobileSubscriptions()" aria-expanded="false" aria-controls="spaceSubscriptionsSection">
-<span class="flex items-center gap-2 min-w-0"><span class="icon-inline w-4 h-4" data-icon="wallet"></span><span class="font-bold">Mes abonnements</span><span id="mobileSubscriptionCount" class="installation-count">0</span></span>
-<span class="mobile-installation-chevron icon-inline w-4 h-4" data-icon="chevronright"></span>
-</button>
 <div id="spaceSubscriptionsSection" class="modern-panel installation-panel p-4 md:p-5">
 <div class="installation-heading">
 <div class="flex items-center gap-2 min-w-0"><span class="icon-chip" data-icon="wallet"></span><h3 class="text-sm font-bold text-white">Mes abonnements</h3><span id="subscriptionCount" class="installation-count">0</span></div>
-<button type="button" onclick="openSubscriptionForm()" class="app-action app-action-violet px-3 py-2 text-[10px] flex-none"><span class="icon-inline w-3.5 h-3.5" data-icon="plus"></span> Ajouter</button>
+<button type="button" onclick="openSubscriptionForm()" class="app-action es-main app-action-violet px-3 py-2 text-[10px] flex-none"><span class="icon-inline w-3.5 h-3.5" data-icon="plus"></span> Ajouter</button>
 </div>
 <div id="plexCard" class="rounded-2xl border border-amber-400/25 bg-amber-400/[0.06] p-3">
 <div id="plexDisconnected" class="flex items-center justify-between gap-3 flex-wrap">
 <div class="flex items-center gap-2.5 min-w-0"><span class="icon-chip chip-sm" data-icon="cloud"></span><div class="min-w-0"><p class="text-xs font-bold text-white">Plex</p><p class="text-[10px] text-gray-400">Importez vos films, séries et concerts numériques.</p></div></div>
-<button type="button" onclick="startPlexLink()" class="app-action app-action-amber px-3 py-2 text-[10px] flex-none">Connecter mon compte</button>
+<button type="button" onclick="startPlexLink()" class="app-action es-main app-action-amber px-3 py-2 text-[10px] flex-none">Connecter mon compte</button>
 </div>
 <div id="plexConnected" class="hidden flex items-center justify-between gap-3 flex-wrap">
 <div class="flex items-center gap-2.5 min-w-0"><span class="icon-chip chip-sm" data-icon="cloud"></span><div class="min-w-0"><p class="text-xs font-bold text-white">Plex · <span id="plexServerName">-</span></p><p id="plexSyncStatus" class="text-[10px] text-gray-400 truncate">Jamais synchronisé</p></div></div>
 <div class="flex items-center gap-1.5 flex-wrap">
-<button type="button" onclick="syncPlexLibrary()" class="app-action app-action-cyan px-3 py-2 text-[10px]"><span class="icon-inline w-3.5 h-3.5" data-icon="refresh"></span> Synchroniser</button>
+<button type="button" onclick="syncPlexLibrary()" class="app-action es-main app-action-cyan px-3 py-2 text-[10px]"><span class="icon-inline w-3.5 h-3.5" data-icon="refresh"></span> Synchroniser</button>
 <button type="button" onclick="plexChangeServer()" class="app-action px-3 py-2 text-[10px]">Changer de serveur</button>
 <button type="button" onclick="plexReconnectAndSync()" class="app-action app-action-amber px-3 py-2 text-[10px]" title="Ouvre la page de connexion Plex, puis importe toute la bibliothèque">Se reconnecter et tout synchroniser</button>
 <button type="button" onclick="disconnectPlex()" class="equipment-icon-button danger" aria-label="Déconnecter Plex" title="Déconnecter Plex"><span class="icon-inline w-3.5 h-3.5" data-icon="x"></span></button>
@@ -9138,15 +9099,11 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <div class="sm:col-span-2"><label class="equipment-label">Notes</label><textarea id="subscriptionNotes" rows="1" placeholder="Partage familial, code promo…" class="w-full glass-input text-white text-xs px-2.5 py-2 rounded-xl resize-y"></textarea></div>
 </div>
 </details>
-<div class="flex justify-end gap-2"><button type="button" onclick="closeSubscriptionForm()" class="app-action app-action-slate px-3 py-2 text-xs">Annuler</button><button type="button" onclick="saveSubscription()" class="app-action app-action-violet px-3 py-2 text-xs"><span class="icon-inline w-3.5 h-3.5" data-icon="check"></span> Enregistrer</button></div>
+<div class="flex justify-end gap-2"><button type="button" onclick="closeSubscriptionForm()" class="app-action app-action-slate px-3 py-2 text-xs">Annuler</button><button type="button" onclick="saveSubscription()" class="app-action es-main app-action-violet px-3 py-2 text-xs"><span class="icon-inline w-3.5 h-3.5" data-icon="check"></span> Enregistrer</button></div>
 </div>
 <div class="installation-total"><span><span class="icon-inline w-4 h-4" data-icon="tag"></span> Coût mensuel total</span><strong id="subscriptionMonthlyTotal">0,00 €</strong></div>
 </div>
 
-<button id="mobilePersonalToggle" type="button" class="mobile-installation-toggle" onclick="toggleMobilePersonal()" aria-expanded="false" aria-controls="spacePersonalSection">
-<span class="flex items-center gap-2 min-w-0"><span class="icon-inline w-4 h-4" data-icon="star"></span><span class="font-bold">Données personnelles</span></span>
-<span class="mobile-installation-chevron icon-inline w-4 h-4" data-icon="chevronright"></span>
-</button>
 <div id="spacePersonalSection">
 <div class="modern-panel p-4 md:p-5 space-y-3 imdb-import" ondragover="event.preventDefault();this.classList.add('is-drop')" ondragleave="this.classList.remove('is-drop')" ondrop="event.preventDefault();this.classList.remove('is-drop');if(event.dataTransfer.files.length)importImdbRatings({target:{files:event.dataTransfer.files,value:''}})">
 <div class="flex items-center gap-2">
@@ -9161,7 +9118,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <li><span>1</span><div><b>Ouvrez vos notes sur IMDb</b><small>Connectez-vous, puis touchez « ⋯ » à côté de « Évaluations » et choisissez « Exporter ». Sur téléphone, l'export n'apparaît qu'en <b>version ordinateur</b> du site (menu du navigateur › « Site pour ordinateur »).</small><div class="imdb-links"><a class="app-action px-3 py-2 text-xs" href="https://www.imdb.com/list/ratings" target="_blank" rel="noopener">Ouvrir ↗</a><button type="button" class="app-action px-3 py-2 text-xs" onclick="copyImdbLink('https://www.imdb.com/list/ratings', this)">Copier le lien</button></div></div></li>
 <li><span>2</span><div><b>Téléchargez le fichier</b><small>IMDb prépare le fichier (de quelques secondes à quelques minutes) puis l'ajoute à la page « Mes exports », aussi accessible par votre profil › « Exports ». Rechargez la page si elle est vide, puis téléchargez le fichier .csv.</small><div class="imdb-links"><a class="app-action px-3 py-2 text-xs" href="https://www.imdb.com/exports/" target="_blank" rel="noopener">Ouvrir ↗</a><button type="button" class="app-action px-3 py-2 text-xs" onclick="copyImdbLink('https://www.imdb.com/exports/', this)">Copier le lien</button></div></div></li>
 <li><span>3</span><div><b>Importez-le ici</b><small>Choisissez le fichier, ou glissez-le sur ce cadre depuis un ordinateur.</small>
-<label class="app-action app-action-amber w-full px-3 py-2.5 text-xs cursor-pointer">
+<label class="app-action es-main w-full px-3 py-2.5 text-xs cursor-pointer">
 <span class="icon-inline w-3.5 h-3.5" data-icon="upload"></span><span>Importer ratings.csv</span>
 <input type="file" id="imdbCsvInput" accept=".csv,text/csv" class="hidden" onchange="importImdbRatings(event)">
 </label></div></li>
@@ -9169,11 +9126,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <p class="text-[10px] text-gray-500">La correspondance se fait par l'identifiant IMDb du film, pas par le titre. Vous pouvez réimporter à tout moment : les notes sont simplement mises à jour.</p>
 </div>
 </div>
-<button id="mobileOptionsToggle" type="button" class="mobile-installation-toggle" onclick="toggleMobileOptions()" aria-expanded="false" aria-controls="spaceOptionsHeading">
-<span class="flex items-center gap-2 min-w-0"><span class="icon-inline w-4 h-4" data-icon="settings"></span><span class="font-bold">Options</span></span>
-<span class="mobile-installation-chevron icon-inline w-4 h-4" data-icon="chevronright"></span>
-</button>
-<div id="spaceOptionsHeading" class="space-options-panel flex items-center gap-2 px-1 pt-1"><span class="icon-chip chip-sm" data-icon="settings"></span><div><h3 class="text-sm font-bold text-white">Options de l’application</h3><p class="text-[11px] text-gray-400">Préférences, synchronisation, sauvegardes et configuration.</p></div></div>
+<div id="spaceOptionsGrid" class="es-cols">
 <div class="modern-panel space-options-panel p-4 md:p-5 space-y-3">
 <button id="syncStatus" onclick="syncAllData()" class="w-full flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 text-gray-400" title="Synchroniser maintenant">
 <span class="flex items-center gap-2"><span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-gray-500"></span><span class="text-xs font-bold text-white">Synchronisation cloud</span></span>
@@ -9190,36 +9143,37 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 </div>
 </div>
 
-<div class="space-y-2">
-<label class="block text-xs font-semibold text-gray-300">Vue par défaut au démarrage :</label>
+<div class="es-row">
+<label for="defaultViewSelect">Vue par défaut</label>
 <select id="defaultViewSelect" onchange="saveDefaultViewPref(this.value)" class="w-full glass-input text-white text-xs p-2 rounded-xl focus:outline-none">
-<option class="bg-gray-900" value="grid">Vue Grille (Miniatures)</option>
-<option class="bg-gray-900" value="list">Vue Liste (Compacte)</option>
+<option class="bg-gray-900" value="grid">Grille</option>
+<option class="bg-gray-900" value="list">Liste</option>
 </select>
 </div>
 
 <div class="space-y-2">
-<label class="block text-xs font-semibold text-gray-300">Interface · couleur du fond :</label>
+<label class="block text-xs font-semibold text-gray-300">Couleur du fond</label>
 <p class="text-[10px] text-gray-500">Les textes passent en noir sur un fond clair et en blanc sur un fond foncé.</p>
 <div id="appBgGrid" class="app-bg-grid" role="group" aria-label="Couleur du fond"></div>
 </div>
 
-<div class="space-y-2">
-<label class="block text-xs font-semibold text-gray-300">Thème de l'interface :</label>
+<div class="es-row">
+<label for="themeSelect">Thème</label>
 <select id="themeSelect" onchange="changeTheme(this.value)" class="w-full glass-input text-white text-xs p-2 rounded-xl focus:outline-none">
-<option class="bg-gray-900" value="theme-noir">🌙 Sombre (défaut)</option>
-<option class="bg-gray-900" value="theme-light">☀️ Clair</option>
+<option class="bg-gray-900" value="auto">Automatique</option>
+<option class="bg-gray-900" value="theme-noir">Sombre</option>
+<option class="bg-gray-900" value="theme-light">Clair</option>
 </select>
 </div>
-<label class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2.5">
+<label class="es-row es-toggle">
 <span><span class="block text-xs font-semibold text-gray-300">Retours tactiles</span><span class="block text-[10px] text-gray-500 mt-0.5">Vibration légère pour les actions importantes</span></span>
 <input id="hapticsToggle" type="checkbox" onchange="setHapticsEnabled(this.checked)" class="w-4 h-4 accent-cyan-400">
 </label>
-<label class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2.5">
+<label class="es-row es-toggle">
 <span><span class="block text-xs font-semibold text-gray-300">Nouvelle interface</span><span class="block text-[10px] text-gray-500 mt-0.5">Téléphone et iPad. Désactiver pour retrouver l’ancienne apparence</span></span>
 <input id="uiV2Toggle" type="checkbox" onchange="setUiV2Enabled(this.checked)" class="w-4 h-4 accent-cyan-400">
 </label>
-<label id="deskV2Row" class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2.5">
+<label id="deskV2Row" class="es-row es-toggle">
 <span><span class="block text-xs font-semibold text-gray-300">Nouvelle interface ordinateur</span><span class="block text-[10px] text-gray-500 mt-0.5">Barre latérale et fiches en panneau. Désactiver pour retrouver l’ancienne apparence</span></span>
 <input id="deskV2Toggle" type="checkbox" onchange="setDeskV2Enabled(this.checked)" class="w-4 h-4 accent-cyan-400">
 </label>
@@ -9236,15 +9190,15 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 
 <div class="space-y-2 text-xs">
 <div>
-<label class="block text-[10px] text-gray-400 font-semibold mb-1">Clé API TMDB :</label>
+<label class="block text-[10px] text-gray-400 font-semibold mb-1">Clé API TMDB</label>
 <input type="password" id="settingTmdbKey" class="w-full glass-input text-white text-xs p-2 rounded-xl focus:outline-none">
 </div>
 <div>
-<label class="block text-[10px] text-gray-400 font-semibold mb-1">URL Supabase :</label>
+<label class="block text-[10px] text-gray-400 font-semibold mb-1">URL Supabase</label>
 <input type="text" id="settingSupaUrl" class="w-full glass-input text-white text-xs p-2 rounded-xl focus:outline-none">
 </div>
 <div>
-<label class="block text-[10px] text-gray-400 font-semibold mb-1">Clé Anon Supabase :</label>
+<label class="block text-[10px] text-gray-400 font-semibold mb-1">Clé Anon Supabase</label>
 <input type="password" id="settingSupaKey" class="w-full glass-input text-white text-xs p-2 rounded-xl focus:outline-none">
 </div>
 <button onclick="saveApiKeysFromSettings()" class="app-action app-action-cyan w-full px-3 py-2 text-xs">
@@ -9264,7 +9218,7 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <p class="text-[11px] text-gray-400">Mettre à jour les fiches films déjà ajoutées.</p>
 </div>
 </div>
-<button id="refreshTmdbBtn" onclick="refreshWholeCollection()" class="app-action app-action-cyan w-full px-3 py-2.5 text-xs">
+<button id="refreshTmdbBtn" onclick="refreshWholeCollection()" class="app-action es-main app-action-cyan w-full px-3 py-2.5 text-xs">
 <span class="icon-inline w-3.5 h-3.5" data-icon="refresh"></span><span id="refreshTmdbBtnText">Actualiser toute la collection</span>
 </button>
 <p class="text-[10px] text-gray-500">Met à jour les infos des films (durée, réalisateur, acteurs, notes, sagas) puis complète les éditions depuis Blu-ray.com (jaquettes, pistes audio, sous-titres). Peut prendre quelques minutes ; l'écran n'est redessiné qu'une fois à la fin. Pour un seul film, utilisez « Actualiser les infos » en bas de sa fiche.</p>
@@ -9312,20 +9266,6 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <p class="text-[10px] text-red-300/70">Cette action supprimera tous les films de la collection <strong>et de la wishlist</strong> dans Supabase. Cette action est irréversible.</p>
 </div>
 
-<div class="modern-panel space-options-panel p-4 md:p-5 space-y-2 text-xs text-gray-300">
-<div class="flex items-center gap-2 mb-1"><span class="icon-chip chip-sm" data-icon="info"></span><h3 class="text-sm font-bold text-white">Informations</h3></div>
-<div class="flex justify-between border-b border-white/10 py-1.5">
-<span class="text-gray-400">Total Films :</span>
-<span id="settingsTotalCount" class="font-bold text-cyan-300">0</span>
-</div>
-<div class="flex justify-between border-b border-white/10 py-1.5">
-<span class="text-gray-400">Total Éditions :</span>
-<span id="settingsTotalEditionsCount" class="font-bold text-cyan-300">0</span>
-</div>
-<div class="flex justify-between border-b border-white/10 py-1.5">
-<span class="text-gray-400">Films en Wishlist :</span>
-<span id="settingsWishlistCount" class="font-bold text-pink-300">0</span>
-</div>
 </div>
 </div>
 </main>
@@ -10254,13 +10194,21 @@ function renderAppBgGrid() {
 }
 function changeTheme(themeClass, keepBg) {
  setTimeout(syncBarColor, 0);
-const selectedTheme = themeClass === 'theme-light' ? 'theme-light' : 'theme-noir';
+// « auto » suit le réglage clair / sombre de l'appareil.
+const choice = ['theme-light', 'auto'].includes(themeClass) ? themeClass : 'theme-noir';
+const selectedTheme = choice === 'theme-light' || (choice === 'auto' && matchMedia('(prefers-color-scheme: light)').matches) ? 'theme-light' : 'theme-noir';
 if (!keepBg && typeof applyAppBg === 'function' && document.body.style.getPropertyValue('--rgb-bg')) { try { localStorage.removeItem('app_bg'); } catch (_) {} setTimeout(() => applyAppBg('', false)); }
 document.body.className = `${selectedTheme} text-gray-100 min-h-screen pb-10 selection:bg-cyan-500 selection:text-white`;
-localStorage.setItem('app_theme', selectedTheme);
+localStorage.setItem('app_theme', choice);
 const themeSelect = document.getElementById('themeSelect');
-if (themeSelect) themeSelect.value = selectedTheme;
+if (themeSelect) themeSelect.value = choice;
 }
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => {
+ if (localStorage.getItem('app_theme') !== 'auto') return;
+ changeTheme('auto', true); renderAppBgGrid();
+ const sheet = document.querySelector('#modalContent .mdv2.fx'), tint = sheet && filmBgAll()[filmFile(sheet.dataset.tint)]?.[0];
+ if (tint) sheet.style.setProperty('--film', filmTintTone(tint));
+});
 
 function saveDefaultViewPref(val) {
 localStorage.setItem('default_view', val);
@@ -10510,6 +10458,7 @@ function renderProfileCard() {
  }
  const nameInput = document.getElementById('profileDisplayName');
  if (nameInput && document.activeElement !== nameInput) nameInput.value = profile.displayName || '';
+ renderSpaceHead();
  const memberSince = document.getElementById('profileMemberSince');
  if (memberSince) {
   memberSince.textContent = profile.createdAt
@@ -10880,16 +10829,6 @@ async function deleteSubscription(subscriptionId) {
   renderSubscriptions();
   showToast('⚠️ Suppression non enregistrée.');
  } else showToast('Abonnement supprimé.');
-}
-
-function toggleMobileSubscriptions(forceOpen) {
- const section = document.getElementById('spaceSubscriptionsSection');
- const button = document.getElementById('mobileSubscriptionsToggle');
- if (!section || !button) return;
- const open = typeof forceOpen === 'boolean' ? forceOpen : !section.classList.contains('mobile-expanded');
- section.classList.toggle('mobile-expanded', open);
- button.setAttribute('aria-expanded', String(open));
- if (open) setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
 }
 
 // --- PLEX : connexion au compte et synchronisation de la bibliotheque ---
@@ -12114,88 +12053,48 @@ function copyImdbLink(url, btn) {
  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done).catch(() => prompt('Copiez ce lien :', url));
  else prompt('Copiez ce lien :', url);
 }
-function toggleMobilePersonal(forceOpen) {
- const section = document.getElementById('spacePersonalSection');
- const button = document.getElementById('mobilePersonalToggle');
- if (!section || !button) return;
- const open = typeof forceOpen === 'boolean' ? forceOpen : !section.classList.contains('mobile-expanded');
- section.classList.toggle('mobile-expanded', open);
- button.setAttribute('aria-expanded', String(open));
- if (open) setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-}
-function toggleMobileProfile(forceOpen) {
- const section = document.getElementById('spaceProfileSection');
- const button = document.getElementById('mobileProfileToggle');
- if (!section || !button) return;
- const open = typeof forceOpen === 'boolean' ? forceOpen : !section.classList.contains('mobile-expanded');
- section.classList.toggle('mobile-expanded', open);
- button.setAttribute('aria-expanded', String(open));
- if (open) setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-}
-
-function toggleMobileInstallation(forceOpen) {
- const section = document.getElementById('spaceInstallationSection');
- const button = document.getElementById('mobileInstallationToggle');
- if (!section || !button) return;
- const open = typeof forceOpen === 'boolean' ? forceOpen : !section.classList.contains('mobile-expanded');
- section.classList.toggle('mobile-expanded', open);
- button.setAttribute('aria-expanded', String(open));
- if (open) setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-}
-
-function toggleMobileOptions(forceOpen) {
- const tab = document.getElementById('tabSettings');
- const button = document.getElementById('mobileOptionsToggle');
- if (!tab || !button) return;
- const open = typeof forceOpen === 'boolean' ? forceOpen : !tab.classList.contains('mobile-options-expanded');
- tab.classList.toggle('mobile-options-expanded', open);
- button.setAttribute('aria-expanded', String(open));
- if (open) setTimeout(() => button.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-}
-
 function applySpaceSection(section = 'installation') {
  activeSpaceSection = ['options', 'subscriptions', 'profile', 'personal'].includes(section) ? section : 'installation';
- const desktop = document.documentElement.classList.contains('is-ipad') || window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches;
- const profile = document.getElementById('spaceProfileSection');
- const installation = document.getElementById('spaceInstallationSection');
- const subscriptions = document.getElementById('spaceSubscriptionsSection');
- const optionPanels = document.querySelectorAll('#tabSettings .space-options-panel');
- const showProfile = !desktop || activeSpaceSection === 'profile';
- const showInstallation = !desktop || activeSpaceSection === 'installation';
- const showSubscriptions = !desktop || activeSpaceSection === 'subscriptions';
- const showOptions = !desktop || activeSpaceSection === 'options';
- const showPersonal = !desktop || activeSpaceSection === 'personal';
- const isIPad = document.documentElement.classList.contains('is-ipad');
- const applyVisibility = (el, show) => {
-  if (!el) return;
-  if (isIPad) {
-   const visibleDisplay = el.classList.contains('installation-panel') ? 'grid' : 'block';
-   el.style.setProperty('display', show ? visibleDisplay : 'none', 'important');
-  } else if (show) el.style.removeProperty('display');
-  else el.style.setProperty('display', 'none', 'important');
- };
- applyVisibility(profile, showProfile);
- applyVisibility(installation, showInstallation);
- applyVisibility(subscriptions, showSubscriptions);
- applyVisibility(document.getElementById('spacePersonalSection'), showPersonal);
- optionPanels.forEach(panel => applyVisibility(panel, showOptions));
+ const show = (el, on, display = 'block') => el?.style.setProperty('display', on ? display : 'none', 'important');
+ const is = k => activeSpaceSection === k;
+ show(document.getElementById('spaceProfileSection'), is('profile'));
+ show(document.getElementById('spaceInstallationSection'), is('installation'));
+ show(document.getElementById('spaceSubscriptionsSection'), is('subscriptions'));
+ show(document.getElementById('spacePersonalSection'), is('personal'));
+ show(document.getElementById('spaceOptionsGrid'), is('options'));
  document.querySelectorAll('#spaceSubmenu [data-space-target]').forEach(button => {
   button.classList.toggle('is-active', button.dataset.spaceTarget === activeSpaceSection);
  });
- document.querySelectorAll('#ipadSpaceNav [data-ipad-space-target]').forEach(button => {
-  const selected=button.dataset.ipadSpaceTarget===activeSpaceSection;
-  button.classList.toggle('is-active',selected);
-  button.setAttribute('aria-current',selected?'page':'false');
+ document.querySelectorAll('#esNav [data-ipad-space-target]').forEach(button => {
+  const selected = button.dataset.ipadSpaceTarget === activeSpaceSection;
+  button.classList.toggle('is-active', selected);
+  button.setAttribute('aria-current', selected ? 'page' : 'false');
  });
+ renderSpaceHead();
+}
+// En-tête de Mon espace : film le mieux noté en image, chiffres clés.
+function renderSpaceHead() {
+ const head = document.getElementById('esHead'); if (!head) return;
+ const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+ const eur = v => Math.round(v).toLocaleString('fr-FR') + ' €', data = normalizeProfileData(profileData), pl = n => n > 1 ? 's' : '';
+ const films = collection.filter(m => !isSeries(m)), gear = data.equipment || [], subs = data.subscriptions || [];
+ const best = collection.map(m => ({ m, r: homeMovieRating(m).value })).filter(x => x.r > 0).sort((a, b) => b.r - a.r || String(a.m.title).localeCompare(String(b.m.title)))[0];
+ set('esFilms', films.length.toLocaleString('fr-FR')); set('esFilmsL', 'film' + pl(films.length));
+ set('esGear', gear.length); set('esGearL', 'appareil' + pl(gear.length)); set('esGearCost', eur(gear.reduce((t, x) => t + (Number(x.price) || 0), 0)));
+ set('esSubs', eur(subs.reduce((t, x) => t + (Number(x.price) || 0) / (x.billingCycle === 'Annuel' ? 12 : 1), 0)));
+ const seen = films.filter(m => m.seen).length; set('esLine', films.length ? `${seen.toLocaleString('fr-FR')} film${pl(seen)} vu${pl(seen)} sur ${films.length.toLocaleString('fr-FR')}` : '');
+ set('esBest', best ? `${best.m.title} · ${String(best.r).replace('.', ',')}` : '—');
+ const back = best?.m.backdrop || collection.find(m => m.backdrop)?.backdrop || '', bg = document.getElementById('esBg');
+ if (bg && bg.dataset.src !== back) { bg.dataset.src = back; bg.style.backgroundImage = back ? filmBgCss(back).replace(/&amp;/g, '&') : ''; }
+ requestAnimationFrame(() => mdv2Ink(head));
 }
 
 function openSpaceSection(section) {
+ const same = currentTab === 'settings', sc = getAppScroller() || window, y = same ? (sc === window ? scrollY : sc.scrollTop) : 0;
  activeSpaceSection = ['options', 'subscriptions', 'profile', 'personal'].includes(section) ? section : 'installation';
- switchTab('settings');
+ if (!same) switchTab('settings');
  applySpaceSection(activeSpaceSection);
- if (document.documentElement.classList.contains('is-ipad') || window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches) {
-  (getAppScroller() || window).scrollTo({ top: 0 });
- }
+ sc.scrollTo({ top: same ? Math.min(y, (document.getElementById('esNav')?.offsetTop || 0)) : 0 });
 }
 
 let currentTab = 'home';
@@ -12310,10 +12209,6 @@ function scrollAppToTop() {
 
 // Revenir à la liste principale de Mon espace : rubriques repliées, formulaires fermés.
 function resetSpaceToMainList() {
- toggleMobileProfile(false);
- toggleMobileInstallation(false);
- toggleMobileSubscriptions(false);
- toggleMobileOptions(false);
  closeEquipmentForm();
  if (activeSpaceSection !== 'installation') applySpaceSection('installation');
 }
@@ -16108,7 +16003,7 @@ function ckShowTab(k) {
  box.querySelectorAll('.mdv2-nav button').forEach(b => { const on = b.dataset.t === k; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
  mdv2Ink(box);
 }
-window.addEventListener('resize', () => { const box = document.getElementById('statsVisual'); if (box?.offsetParent) mdv2Ink(box); });
+window.addEventListener('resize', () => ['statsVisual', 'esHead'].forEach(id => { const box = document.getElementById(id); if (box?.offsetParent) mdv2Ink(box); }));
 function ckSetPeriod(p) { ckPeriod = p; try { localStorage.setItem('ck_period', p); } catch (_) {} renderStatsVisual(); }
 function ckEditionDate(m, e) { const d = new Date(e.purchaseDate ? e.purchaseDate + 'T12:00:00' : (m.addedAt || 0)); return isNaN(d) ? new Date(0) : d; }
 function renderStatsVisual() {
@@ -18467,7 +18362,7 @@ async function refreshWholeCollection() {
 // rebond. Démarre dès le clic ; un nouveau clic pendant le glissé repart de la position en cours (aucun saut).
 // Barres de choix, pastilles de format, rubriques de Mon espace (iPad) et barre latérale (ordinateur).
 (() => {
- const GROUPS = ['.choice-bar', '#collectionQuickChips', '#ipadSpaceNav', '#spaceSubmenu', '#deskSide .ds-nav'];
+ const GROUPS = ['.choice-bar', '#collectionQuickChips', '#spaceSubmenu', '#deskSide .ds-nav'];
  const isOn = el => el.classList.contains('is-active') || el.classList.contains('on') || el.classList.contains('active') || el.getAttribute('aria-pressed') === 'true';
  const label = el => (el.querySelector('.ds-l')?.textContent || el.textContent || '').replace(/\s+/g, ' ').replace(/\d+$/, '').trim();
  const visible = el => el.offsetParent !== null && el.getClientRects().length > 0;
