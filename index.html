@@ -6278,12 +6278,6 @@ html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body .home-media-card { border-radi
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body .home-watch-next-row img { border-radius: 8px !important; }
 
 /* ---------- Bilan de la collection ---------- */
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body :is(#collectionOverviewBar,#digitalOverviewBar) strong { font-size: 26px !important; letter-spacing: -.02em; color: var(--v2-text) !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body :is(#collectionOverviewBar,#digitalOverviewBar) .text-\[11px\] { font-size: 14px !important; color: var(--v2-muted) !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #collectionOverviewValue { background: var(--v2-green-soft); color: var(--v2-green) !important; padding: 5px 11px; border-radius: 999px; font-size: 14px !important; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body :is(#collectionOverviewBarTrack,#digitalOverviewBarTrack) { height: 8px !important; background: var(--v2-gray-soft) !important; gap: 3px; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body :is(#collectionOverviewBarTrack,#digitalOverviewBarTrack) > * { border-radius: 999px; }
-html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body :is(#collectionOverviewLegend,#digitalOverviewLegend) { font-size: 12px !important; color: var(--v2-muted) !important; }
 
 /* ---------- Statistiques : tuiles libellé + valeur ---------- */
 html:is(.ui-v2,#ui-v2-a):is(.ui-v2,#ui-v2-b) body #tabStats [id$="Grid"] { gap: 8px !important; }
@@ -7398,7 +7392,6 @@ html:is(.ui-v2,#ed1):is(.ui-v2,#ed2):is(.ui-v2,#ed3):is(.ui-v2,#ed4):is(.ui-v2,#
 html:is(.ui-v2,#ed1):is(.ui-v2,#ed2):is(.ui-v2,#ed3):is(.ui-v2,#ed4):is(.ui-v2,#ed5):is(.ui-v2,#ed6) body #modalContent .movie-detail-editions > .grid:last-child p:first-child { font-size: 11px !important; text-transform: none !important; color: var(--v2-muted) !important; letter-spacing: 0 !important; }
 html:is(.ui-v2,#ed1):is(.ui-v2,#ed2):is(.ui-v2,#ed3):is(.ui-v2,#ed4):is(.ui-v2,#ed5):is(.ui-v2,#ed6) body #modalContent .movie-detail-editions > .grid:last-child p:last-child { font-size: 20px !important; font-weight: 800 !important; color: var(--v2-text) !important; }
 /* Digital : même présentation que Ma collection */
-#digitalOverviewBarTrack i { display: block; height: 100%; } #digitalOverviewBarTrack i + i { margin-left: 2px; }
 .digital-server-chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: #1a1a1a; background: #e5a00d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
 #digitalFilterPanel > .choice-bar { display: none !important; }
 .pcard.is-digital .pc-img[src=""] { visibility: hidden; }
@@ -7416,19 +7409,6 @@ html:is(.ui-v2,#fd1):is(.ui-v2,#fd2):is(.ui-v2,#fd3):is(.ui-v2,#fd4):is(.ui-v2,#
 html:is(.ui-v2,#fd1):is(.ui-v2,#fd2):is(.ui-v2,#fd3):is(.ui-v2,#fd4):is(.ui-v2,#fd5):is(.ui-v2,#fd6) body #modalContent .edition-card { box-shadow: none !important; }
 /* Téléphone : pas de bande-annonce ni de « Où regarder » dans la fiche (gardés sur iPad et ordinateur) */
 @media (max-width: 767px) { html:not(.is-ipad):not(.desk-v2) #modalContent .detail-watch { display: none !important; } }
-/* Carte compteur : anneau des formats, compacte (tous appareils). */
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-ring-card{display:flex!important;align-items:center;gap:14px;padding:10px 14px!important}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-ring-card>*{margin:0!important}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-ring-card .ov-track-hidden{display:none!important}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-ring{position:relative;flex:0 0 60px;width:60px;height:60px;display:grid;place-items:center}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ring,rgba(var(--rgb-accent),.18));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6.5px))}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-ring>span{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-ring strong{font-size:20px!important;font-weight:800;letter-spacing:-.02em;color:var(--v2-text)!important}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-ring small{font-size:10px;margin-top:2px;color:var(--v2-muted)}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--v2-muted)}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-head b{color:var(--v2-text);font-weight:700}
-html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-head #collectionOverviewValue{font-size:12px!important;font-weight:700;padding:3px 9px}
 html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--v2-muted)}
 html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-legend>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 html:is(.ui-v2,#ov1):is(.ui-v2,#ov2):is(.ui-v2,#ov3) body .ov-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
@@ -8029,10 +8009,6 @@ img.ed-flat { opacity: 0; transition: none; } img.ed-flat.is-flat { opacity: 1; 
 .flat-zoom img { max-width: min(78vw, 420px); max-height: 70vh; border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8); transform: scale(.94); transition: transform .26s cubic-bezier(.32, 1.28, .5, 1); }
 .flat-zoom.is-on img { transform: scale(1); }
 /* Bilan annuel */
-.ck-yearbtn { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; text-align: left; font: inherit; color: var(--v2-text); cursor: pointer; order: 0; background: linear-gradient(120deg, rgba(var(--rgb-accent), .2), rgba(59, 130, 246, .12)) !important; }
-.ck-yb-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: rgb(var(--rgb-accent)); background: rgba(var(--rgb-accent), .16); } .ck-yb-ic svg { width: 21px; height: 21px; }
-.ck-yb-tx { flex: 1; min-width: 0; } .ck-yb-tx b { display: block; font-size: 16px; } .ck-yb-tx small { display: block; font-size: 12px; color: var(--v2-muted); margin-top: 2px; }
-.ck-yb-go { font-size: 26px; color: var(--v2-muted); line-height: 1; }
 html.yr-lock, html.yr-lock body { overflow: hidden; }
 .yr { position: fixed; inset: 0; z-index: 9000; display: flex; justify-content: center; align-items: flex-end; background: rgba(0, 0, 0, .45); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
 .yr.is-open { opacity: 1; pointer-events: auto; }
@@ -8092,7 +8068,6 @@ html:is(.is-ipad,#ip1):is(.is-ipad,#ip2):is(.is-ipad,#ip3):is(.is-ipad,#ip4) bod
 /* iPad : statistiques en grille sans vide (paires de cartes, courbe flanquée de trois petites cartes) */
 html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,#sp3) #statsVisual .ck { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; grid-auto-flow: row dense; }
 html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,#sp3) #statsVisual .ck > .ck-c { grid-column: span 6; grid-row: auto; display: flex; flex-direction: column; }
-html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,#sp3) #statsVisual .ck > .ck-yearbtn { grid-column: span 5; flex-direction: row; }
 html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,#sp3) #statsVisual .ck > .ck-hero { grid-column: span 7; }
 html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,#sp3) #statsVisual .ck > .ck-time { grid-column: span 8; grid-row: span 3; }
 html:is(.is-ipad,.desk-v2,#sp1):is(.is-ipad,.desk-v2,#sp2):is(.is-ipad,.desk-v2,#sp3) #statsVisual .ck > :is(.ck-seen, .ck-dec, .ck-run) { grid-column: span 4; }
@@ -8351,6 +8326,64 @@ html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#
  html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-acts { top: calc(14px + env(safe-area-inset-top, 0px)); }
  html:is(.ui-v2,#fx1):is(.ui-v2,#fx2):is(.ui-v2,#fx3):is(.ui-v2,#fx4):is(.ui-v2,#fx5):is(.ui-v2,#fx6):is(.ui-v2,#fx7):is(.ui-v2,#fx8):is(.ui-v2,#fx9):is(.ui-v2,#fx10):not(.is-ipad):not(.desk-v2) body .fx .mdv2-body { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 }
+/* ===== Panneaux de chiffres et page Stats, dans le style des fiches film ===== */
+.st, .ov-fx { --fx-ink: 255, 255, 255; } body.theme-light :is(.st, .ov-fx) { --fx-ink: 15, 23, 42; }
+.st .ck-t em { white-space: nowrap; }
+.st .up { color: #34d399 !important; } .st .down { color: #f87171 !important; } body.theme-light .st .up { color: #047857 !important; } body.theme-light .st .down { color: #b91c1c !important; }
+.ov-fx .fx-strip { margin: 0; }
+.ov-fxtrack { display: flex; gap: 3px; height: 5px; margin: 12px 4px 0; } .ov-fxtrack i { min-width: 5px; border-radius: 3px; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .ov-fx .ov-legend { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; margin: 9px 4px 0; font-size: 12.5px; color: rgba(var(--fx-ink), .7); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .ov-fx .ov-legend > span:first-child { display: flex; flex-wrap: wrap; gap: 3px 14px; } html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .ov-fx .ov-legend > span:first-child > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .ov-fx .ov-legend b { color: rgb(var(--fx-ink)); } .ov-series { white-space: nowrap; }
+.st { position: relative; color: var(--v2-text); }
+.st-bg { position: absolute; z-index: -1; left: 50%; width: 100vw; margin-left: -50vw; top: -64px; height: 300px; pointer-events: none; background: center 25% / cover no-repeat; opacity: .5; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, rgba(0,0,0,.5) 58%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, rgba(0,0,0,.5) 58%, transparent 100%); }
+body.theme-light .st-bg { opacity: .34; }
+.st-hero { display: flex; align-items: center; gap: 18px; padding: 10px 4px 0; }
+.st-fan { position: relative; flex: none; width: 142px; height: 138px; }
+.st-fan img { position: absolute; left: 0; top: 0; width: 92px; height: 138px; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.12); z-index: 3; }
+.st-fan img:nth-child(2) { left: 32px; top: 8px; height: 122px; width: 82px; z-index: 2; filter: brightness(.8); } .st-fan img:nth-child(3) { left: 64px; top: 16px; height: 106px; width: 71px; z-index: 1; filter: brightness(.6); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st-ht h2 { margin: 0 !important; font-size: 27px !important; font-weight: 800 !important; line-height: 1.1; letter-spacing: -.02em; color: var(--v2-text) !important; }
+.st-ht p { margin: 6px 0 0; font-size: 13.5px; font-weight: 600; color: rgba(var(--fx-ink), .74); } .st-ht p.is-strong { color: rgb(var(--fx-ink)); }
+.st .fx-strip { margin: 18px 0 0; } @media (max-width: 767px) { .st .fx-strip b { font-size: 17px; } }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .fx-acts { margin: 14px 0 0; }
+.st .mdv2-bar { margin-top: 12px; padding: 0 4px; border-bottom-color: rgba(var(--fx-ink), .16); } .st .mdv2-nav { gap: 22px; } .st .mdv2-nav button { min-height: 44px; font-size: 15px; color: rgba(var(--fx-ink), .66); } .st .mdv2-nav button.is-active { color: rgb(var(--fx-ink)); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck[data-t="coll"] > :not(.ck-works, .ck-fmts, .ck-sup, .ck-cases, .ck-seen) { display: none !important; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck[data-t="val"] > :not(.ck-hero, .ck-time, .ck-shops, .ck-tops, .ck-scat) { display: none !important; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck[data-t="taste"] > :not(.ck-genres, .ck-dirs, .ck-actors, .ck-dec, .ck-run) { display: none !important; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck[data-t="plex"] > :not(.ck-plex) { display: none !important; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck > .ck-c { grid-column: 1 / -1; border-radius: 0; padding: 20px 4px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid rgba(var(--fx-ink), .12); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck > :is(.ck-dec, .ck-run) { grid-column: span 1; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-t { font-size: 17px; font-weight: 700; letter-spacing: -.01em; color: rgb(var(--fx-ink)); } html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-t .ck-dot { display: none; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-t em { padding: 0; background: none; font-size: 13px; font-weight: 600; } html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-t em:not(.up):not(.down) { color: rgba(var(--fx-ink), .66); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-seen > .ck-s:first-child { font-size: 17px; font-weight: 700; color: rgb(var(--fx-ink)); margin-bottom: 10px; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st :is(.ck-s, .ck-sub, .ck-leg, .ck-axr, .ck-cavg) { font-size: 12.5px; color: rgba(var(--fx-ink), .7); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups, html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-plex4 { display: flex; flex-wrap: nowrap; gap: 0; margin-top: 12px; padding: 13px 4px; border-radius: 22px; background: rgba(var(--fx-ink), .1); box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .18); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups > div, html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-plex4 > div { flex: 1 1 0; min-width: 0; min-height: 0; padding: 0 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; border-radius: 0; background: none !important; box-shadow: none; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups > div + div, html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-plex4 > div + div { border-left: 1px solid rgba(var(--fx-ink), .16); } html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups > div::after { display: none; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups > div > :is(.ck-fmtb, .ck-disc) { align-self: center; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups b { margin-top: 7px; font-size: 21px; font-weight: 800; line-height: 1.15; } html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups small { max-width: 100%; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgb(var(--fx-ink)); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups em { position: static; font-size: 12px; font-weight: 600; margin-top: 1px; color: rgba(var(--fx-ink), .66); } html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups .ck-s { font-size: 11.5px; margin-top: 3px; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-plex4 b { font-size: 18px; font-weight: 800; white-space: nowrap; } html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-plex4 small { font-size: 12px; color: rgba(var(--fx-ink), .66); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-shoptop { padding: 11px 14px; border-radius: 22px; background: rgba(var(--fx-ink), .1); box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .18); margin: 10px 0 12px; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-chips span { font-size: 13px; padding: 7px 13px; border-radius: 999px; background: rgba(var(--fx-ink), .1); color: rgba(var(--fx-ink), .74); }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st :is(.ck-caselist, .ck-shoplist) > div { border-radius: 0; background: none; box-shadow: none; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-caselist { gap: 0; } html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-caselist > div { padding: 9px 0; font-size: 14px; } html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-caselist > div + div { border-top: 1px solid rgba(var(--fx-ink), .12); }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st-bg { left: 0; width: 100%; margin-left: 0; top: 0; height: 330px; border-radius: 26px; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st-hero { padding: 26px 26px 0; gap: 26px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st-fan { width: 178px; height: 174px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st-fan img { width: 116px; height: 174px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st-fan img:nth-child(2) { left: 40px; top: 10px; width: 103px; height: 154px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st-fan img:nth-child(3) { left: 80px; top: 20px; width: 89px; height: 134px; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st-ht h2 { font-size: 36px !important; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st-ht p { font-size: 15px; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st .fx-strip { margin: 22px 26px 0; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st .fx-acts { margin: 14px 26px 0; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body .st .mdv2-bar { margin: 14px 0 16px; padding: 0 26px; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-c { grid-column: span 6; grid-row: auto; order: 0; padding: 18px 20px; border: 0; border-radius: 22px; background: rgba(var(--fx-ink), .07); box-shadow: inset 0 0 0 1px rgba(var(--fx-ink), .12); }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > :is(.ck-cases, .ck-shops, .ck-tops, .ck-scat, .ck-plex) { grid-column: 1 / -1; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > :is(.ck-works, .ck-seen) { order: 1; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-works { grid-column: span 7; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-seen { grid-column: span 5; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-cases { order: 5; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-hero { grid-column: span 4; order: 1; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-time { grid-column: span 8; order: 1; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-shops { order: 2; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-tops { order: 3; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-scat { order: 4; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > .ck-genres { grid-column: span 8; grid-row: span 2; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > :is(.ck-dec, .ck-run) { grid-column: span 4; order: 1; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck > :is(.ck-dirs, .ck-actors) { order: 2; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups > div:has(> [style*="rgb-neutral"]) > b { color: rgb(var(--fx-ink)); background: none; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-sups:has(> div:nth-child(5)) small { font-size: 11px; letter-spacing: -.02em; }
+html:is(.ui-v2,#st1):is(.ui-v2,#st2):is(.ui-v2,#st3):is(.ui-v2,#st4):is(.ui-v2,#st5):is(.ui-v2,#st6):is(.ui-v2,#st7):is(.ui-v2,#st8):is(.ui-v2,#st9):is(.ui-v2,#st10):is(.ui-v2,#st11):is(.ui-v2,#st12) body .st .ck-scinfo { margin-top: 8px; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herorow { flex: 1; flex-direction: column; justify-content: center; gap: 22px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-gauge { width: min(100%, 250px); height: auto; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herostats { flex: none; width: 100%; text-align: center; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-hero .ck-herostats button { text-align: center; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-works .ck-worksrow { flex: 1; align-items: center; margin-top: 0; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-works svg { max-height: 96px; }
+html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen { align-items: stretch; text-align: left; justify-content: center; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen .ck-ringrow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; } html:is(.is-ipad,.desk-v2,#st1):is(.is-ipad,.desk-v2,#st2):is(.is-ipad,.desk-v2,#st3):is(.is-ipad,.desk-v2,#st4):is(.is-ipad,.desk-v2,#st5):is(.is-ipad,.desk-v2,#st6):is(.is-ipad,.desk-v2,#st7):is(.is-ipad,.desk-v2,#st8):is(.is-ipad,.desk-v2,#st9):is(.is-ipad,.desk-v2,#st10):is(.is-ipad,.desk-v2,#st11):is(.is-ipad,.desk-v2,#st12) body #statsVisual .st .ck-seen .ck-ring { width: 84px; height: 84px; flex: none; }
 @media (prefers-reduced-motion: reduce) { .mdv2.fx-fade .fx-tint { transition: none; } }
 /* ===== Accueil chaleureux : mot d'accueil, films à la une, mieux notés, idées d'achat ===== */
 html.has-amb body:has(#tabHome:not(.hidden)) #ambLayer .amb-img { background: linear-gradient(180deg, rgb(var(--amb-rgb)) 0, rgb(var(--amb-rgb)) 38%, rgba(var(--amb-rgb), .42) 100%); }
@@ -8661,13 +8694,10 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 </div>
 </div>
 
-<div id="collectionOverviewBar" class="glass-card rounded-2xl ov-ring-card">
-<div id="collectionOverviewRing" class="ov-ring"><span><strong id="collectionMovieCount">0</strong><small>film<span id="collectionMoviePlural"></span></small></span></div>
-<div class="ov-body">
-<div class="ov-head"><span class="ov-sub"><b id="collectionSeriesCount">0</b> série<span id="collectionSeriesPlural"></span></span><span id="collectionOverviewValue">0,00 €</span></div>
-<div id="collectionOverviewLegend" class="ov-legend"></div>
-</div>
-<div id="collectionOverviewBarTrack" class="ov-track-hidden"></div>
+<div id="collectionFx" class="ov-fx">
+<div class="fx-strip"><div><b id="collectionMovieCount">0</b><small>film<span id="collectionMoviePlural"></span></small></div><div><b id="collectionFxValue">0 €</b><small>valeur</small></div><div><b id="collectionFxSeen">0 %</b><small>vus</small></div><div><b id="collectionFxEds">0</b><small>éditions</small></div></div>
+<div id="collectionFxTrack" class="ov-fxtrack" aria-hidden="true"></div>
+<div class="ov-legend"><span id="collectionFxLegend"></span><span class="ov-series"><b id="collectionSeriesCount">0</b> série<span id="collectionSeriesPlural"></span></span></div>
 </div>
 
 <div id="collectionFilterRow" class="flex flex-col md:flex-row md:items-center gap-2">
@@ -8798,13 +8828,10 @@ html.desk-v2.ui-v2:not(.is-ipad) body.theme-light {
 <button type="button" onclick="setCollectionView('unseen')" class="choice-option refs-tab" aria-pressed="false">À voir</button>
 <button type="button" onclick="setCollectionView('refs')" class="choice-option refs-tab" aria-pressed="false">Références</button>
 </div>
-<div id="digitalOverviewBar" class="glass-card rounded-2xl ov-ring-card">
-<div id="digitalOverviewRing" class="ov-ring"><span><strong id="digitalMovieCountTop">0</strong><small>film<span id="digitalMoviePlural"></span></small></span></div>
-<div class="ov-body">
-<div class="ov-head"><span class="ov-sub"><b id="digitalSeriesCountTop">0</b> série<span id="digitalSeriesPlural"></span></span><span id="digitalOverviewServer" class="digital-server-chip"></span></div>
-<div id="digitalOverviewLegend" class="ov-legend"></div>
-</div>
-<div id="digitalOverviewBarTrack" class="ov-track-hidden"></div>
+<div id="digitalFx" class="ov-fx">
+<div class="fx-strip"><div><b id="digitalMovieCountTop">0</b><small>film<span id="digitalMoviePlural"></span></small></div><div><b id="digitalSeriesCountTop">0</b><small>série<span id="digitalSeriesPlural"></span></small></div><div><b id="digitalFx4k">0</b><small>en 4K</small></div><div><b id="digitalFxSize">—</b><small>stockage</small></div></div>
+<div id="digitalFxTrack" class="ov-fxtrack" aria-hidden="true"></div>
+<div class="ov-legend"><span id="digitalFxLegend"></span><span id="digitalOverviewServer" class="digital-server-chip"></span></div>
 </div>
 <div id="digitalQuickRow" class="flex items-center gap-2 flex-wrap">
 <button type="button" onclick="toggleDigitalFilters()" class="glass-pill px-3 py-2 rounded-xl text-[11px] font-semibold text-cyan-300 hover:text-white flex items-center gap-1.5"><span class="icon-inline w-3.5 h-3.5" data-icon="filter"></span> Filtrer</button>
@@ -13866,45 +13893,22 @@ function toggleWishlistFilters() {
 }
 
 function renderCollectionOverview() {
-const track = document.getElementById('collectionOverviewBarTrack');
-const legend = document.getElementById('collectionOverviewLegend');
-const valueEl = document.getElementById('collectionOverviewValue');
-if (!track || !legend) return;
-const counts = { '4K UHD': 0, 'Blu-ray 1080p': 0, 'DVD': 0, autres: 0 };
-let totalValue = 0;
-collection.forEach(m => {
-(m.editions || []).forEach(ed => {
-const fmt = ed.format || 'Blu-ray 1080p';
-if (counts[fmt] !== undefined) counts[fmt]++; else counts.autres++;
-totalValue += parseFloat(ed.estimatedPrice) || 0;
-});
-});
-if (valueEl) valueEl.textContent = `${totalValue.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
-const total = counts['4K UHD'] + counts['Blu-ray 1080p'] + counts['DVD'] + counts.autres;
-if (!total) {
-track.innerHTML = '';
-legend.innerHTML = '<span>Aucune édition enregistrée.</span>';
-setOverviewRing('collectionOverviewRing', []);
-return;
+ const track = document.getElementById('collectionFxTrack'), legend = document.getElementById('collectionFxLegend');
+ if (!track || !legend) return;
+ const F = [['4K UHD', '4K', '#5fb0ff'], ['Blu-ray 1080p', 'Blu-ray', '#a79bff'], ['DVD', 'DVD', '#f6c18a'], ['', 'Autres', '#64748b']], counts = [0, 0, 0, 0];
+ let value = 0, eds = 0;
+ collection.forEach(m => (m.editions || []).forEach(ed => { const i = F.findIndex(f => f[0] === (ed.format || 'Blu-ray 1080p')); counts[i < 0 ? 3 : i]++; eds++; value += parseFloat(ed.estimatedPrice) || 0; }));
+ const films = collection.filter(m => !isSeries(m)), set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+ set('collectionFxValue', Math.round(value).toLocaleString('fr-FR') + ' €');
+ set('collectionFxSeen', (films.length ? Math.round(films.filter(m => m.seen).length / films.length * 100) : 0) + ' %');
+ set('collectionFxEds', eds.toLocaleString('fr-FR'));
+ fxFormats(track, legend, F.map((f, i) => [f[1], f[2], counts[i]]));
 }
-const segments = [
-{ key: '4K UHD', label: '4K UHD', color: '#5fb0ff' },
-{ key: 'Blu-ray 1080p', label: 'Blu-ray', color: '#a79bff' },
-{ key: 'DVD', label: 'DVD', color: '#f6c18a' },
-{ key: 'autres', label: 'Autres', color: '#64748b' }
-].filter(s => counts[s.key] > 0);
-track.innerHTML = segments.map(s => `<span style="width:${(counts[s.key] / total * 100).toFixed(1)}%; background:${s.color};" class="h-full"></span>`).join('');
-legend.innerHTML = segments.map(s => `<span><i style="background:${s.color}"></i>${s.label} <b>${counts[s.key]}</b></span>`).join('');
-setOverviewRing('collectionOverviewRing', segments.map(s => [counts[s.key], s.color]));
-}
-// Anneau des formats de la carte compteur (Collection / Digital)
-function setOverviewRing(id, parts) {
- const el = document.getElementById(id); if (!el) return;
- const tot = parts.reduce((a, [n]) => a + n, 0);
- if (!tot) { el.style.removeProperty('--ring'); return; }
- let acc = 0; const gap = parts.length > 1 ? 1.2 : 0;
- const stops = parts.map(([n, c]) => { const a = acc / tot * 360, b = (acc += n) / tot * 360; return `${c} ${a.toFixed(2)}deg ${Math.max(a, b - gap).toFixed(2)}deg, transparent ${Math.max(a, b - gap).toFixed(2)}deg ${b.toFixed(2)}deg`; });
- el.style.setProperty('--ring', `conic-gradient(${stops.join(',')})`);
+// Barre et légende des formats, sous le bandeau de chiffres (Collection / Digital)
+function fxFormats(track, legend, rows) {
+ rows = rows.filter(x => x[2] > 0);
+ track.innerHTML = rows.map(x => `<i style="flex:${x[2]};background:${x[1]}"></i>`).join('');
+ legend.innerHTML = rows.length ? rows.map(x => `<span><i style="background:${x[1]}"></i>${escapeHtml(x[0])} <b>${x[2]}</b></span>`).join('') : 'Aucune édition enregistrée.';
 }
 
 function syncCollectionQuickChips(formatFilter) {
@@ -14364,15 +14368,16 @@ function renderDigital() {
  const digitalSeriesPluralEl = document.getElementById('digitalSeriesPlural');
  if (digitalSeriesPluralEl) digitalSeriesPluralEl.textContent = digitalSeriesCount > 1 ? 's' : '';
 
- document.getElementById('digitalOverviewBar')?.classList.toggle('hidden', !hasItems);
+ document.getElementById('digitalFx')?.classList.toggle('hidden', !hasItems);
  document.getElementById('digitalQuickRow')?.classList.toggle('hidden', !hasItems);
  document.querySelectorAll('#digitalQuickChips [data-digital-type]').forEach(b => { const on = b.dataset.digitalType === digitalTypeFilter; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
  { const res = {}; library.forEach(d => { const r = String(d.resolution || '').toLowerCase(); const k = r === '4k' ? '4K' : /^(1080|720)$/.test(r) ? 'HD ' + r + 'p' : r ? 'SD' : 'Inconnue'; res[k] = (res[k] || 0) + 1; });
    const col = { '4K': '#5fb0ff', 'HD 1080p': '#a79bff', 'HD 720p': '#c4b5fd', 'SD': '#f6c18a', 'Inconnue': 'rgba(150,150,150,.5)' };
    const rows = Object.entries(res).sort((a, b) => b[1] - a[1]);
-   const track = document.getElementById('digitalOverviewBarTrack'); if (track) track.innerHTML = rows.map(([k, n]) => `<i style="flex:${n};background:${col[k] || '#888'}"></i>`).join('');
-   const lg = document.getElementById('digitalOverviewLegend'); if (lg) lg.innerHTML = rows.map(([k, n]) => `<span><i style="background:${col[k] || '#888'}"></i>${escapeHtml(k)} <b>${n}</b></span>`).join('');
-   setOverviewRing('digitalOverviewRing', rows.map(([k, n]) => [n, col[k] || '#888']));
+   const track = document.getElementById('digitalFxTrack'), lg = document.getElementById('digitalFxLegend');
+   if (track && lg) fxFormats(track, lg, rows.map(([k, n]) => [k, col[k] || '#888888', n]));
+   const size = library.reduce((t, d) => t + (Number(d.fileSize) || 0), 0), q4 = document.getElementById('digitalFx4k'), qs = document.getElementById('digitalFxSize');
+   if (q4) q4.textContent = res['4K'] || 0; if (qs) qs.textContent = size ? formatDigitalSize(size) : '—';
    const sv = document.getElementById('digitalOverviewServer'); if (sv) sv.textContent = profileData?.plex?.serverName ? 'Plex · ' + profileData.plex.serverName : 'Plex'; }
  if (hasItems) setTimeout(backfillDigitalPosters, 300);
  if (!hasItems) { grid.classList.add('hidden'); if (noResults) noResults.classList.add('hidden'); grid.innerHTML = ''; return; }
@@ -16024,6 +16029,14 @@ function renderYearReview() {
  </div></div>`;
  window.slidingPillRefresh?.();
 }
+let ckTab = 'coll';
+function ckShowTab(k) {
+ ckTab = k; const box = document.getElementById('statsVisual'), ck = box?.querySelector('.ck'); if (!ck) return;
+ ck.dataset.t = k;
+ box.querySelectorAll('.mdv2-nav button').forEach(b => { const on = b.dataset.t === k; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+ mdv2Ink(box);
+}
+window.addEventListener('resize', () => { const box = document.getElementById('statsVisual'); if (box?.offsetParent) mdv2Ink(box); });
 function ckSetPeriod(p) { ckPeriod = p; try { localStorage.setItem('ck_period', p); } catch (_) {} renderStatsVisual(); }
 function ckEditionDate(m, e) { const d = new Date(e.purchaseDate ? e.purchaseDate + 'T12:00:00' : (m.addedAt || 0)); return isNaN(d) ? new Date(0) : d; }
 function renderStatsVisual() {
@@ -16116,10 +16129,21 @@ function renderStatsVisual() {
  const sxMax = Math.max(20, ...sc.map(p => p.x)), syMin = Math.min(5, ...sc.map(p => p.y)), SX = v => 22 + v / sxMax * 270, SY = v => 108 - (v - syMin) / (10 - syMin) * 98;
  const seg = (k, l) => `<button type="button" class="choice-option ${ckPeriod === k ? 'is-active' : ''}" aria-pressed="${ckPeriod === k}" onclick="ckSetPeriod('${k}')">${l}</button>`;
  const yrNow = new Date().getFullYear();
- box.innerHTML = `<div class="ck">
- <button type="button" class="ck-c ck-full ck-yearbtn" onclick="openYearReview()"><span class="ck-yb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></span><span class="ck-yb-tx"><b>Mon année ${yrNow}</b><small>Bilan : achats, dépenses, genres, formats…</small></span><span class="ck-yb-go" aria-hidden="true">›</span></button>
+ // En-tête façon fiche film : image du dernier ajout, jaquettes, bandeau de chiffres, bouton principal, onglets.
+ const recent = collection.slice().sort((a, b) => String(b.addedAt || '').localeCompare(String(a.addedAt || '')));
+ const fan = recent.filter(m => m.poster).slice(0, 3), bgM = recent.find(m => m.backdrop), n4k = eds.filter(x => x.k === '4K UHD').length, pl = n => n > 1 ? 's' : '';
+ const tabs = [['coll', 'Collection'], ['val', 'Valeur'], ['taste', 'Goûts'], ...(dl.length ? [['plex', 'Plex']] : [])];
+ if (!tabs.some(t => t[0] === ckTab)) ckTab = 'coll';
+ box.innerHTML = `<div class="st">
+ ${bgM ? `<div class="st-bg" aria-hidden="true" style="background-image:url('${safeImageUrl(bgM.backdrop)}')"></div>` : ''}
+ <div class="st-hero"><div class="st-fan" aria-hidden="true">${fan.map(m => `<img src="${safeImageUrl(m.poster)}" alt="" decoding="async" onerror="this.remove()">`).join('')}</div>
+  <div class="st-ht"><h2>${nFilms} film${pl(nFilms)}</h2><p>${eds.length} édition${pl(eds.length)}${nSeries ? ` · ${nSeries} série${pl(nSeries)}` : ''}</p><p class="is-strong">${n4k} en 4K · ${steel} steelbook${pl(steel)}</p>${thisMonth ? `<p class="up">+${thisMonth} ce mois-ci</p>` : '<p>Aucun ajout ce mois-ci</p>'}</div></div>
+ <div class="fx-strip"><div><b>${eur(est)}</b><small>valeur</small></div><div><b class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${eur(Math.abs(gain))}</b><small>plus-value</small></div><div><b>${pctSeen} %</b><small>vus</small></div><div><b>${discs}</b><small>disque${pl(discs)}</small></div></div>
+ <div class="fx-acts"><button type="button" class="fx-main" onclick="openYearReview()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg><span>Mon année ${yrNow}</span></button></div>
+ <div class="mdv2-bar"><div class="mdv2-nav" role="group" aria-label="Rubriques des statistiques">${tabs.map(([k, l]) => `<button type="button" data-t="${k}" class="${ckTab === k ? 'is-active' : ''}" aria-pressed="${ckTab === k}" onclick="ckShowTab('${k}')">${l}</button>`).join('')}<i class="mdv2-ink" aria-hidden="true"></i></div></div>
+ <div class="ck" data-t="${ckTab}">
  <div class="ck-c ck-hero">
-  <p class="ck-t"><i class="ck-dot"></i>Valeur de la collection${buy ? `<em class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : ''}${String(pct).replace('.', ',')} %</em>` : ''}</p>
+  <p class="ck-t"><i class="ck-dot"></i>Valeur totale${buy ? `<em class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : ''}${String(pct).replace('.', ',')} %</em>` : ''}</p>
   <div class="ck-herorow">
    <svg viewBox="0 0 150 92" class="ck-gauge" role="img" aria-label="Valeur ${eur(est)} pour ${eur(buy)} payés">
     <defs><linearGradient id="ckg" x1="0" x2="1"><stop offset="0" stop-color="#5fb0ff"/><stop offset="1" stop-color="rgb(var(--rgb-accent))"/></linearGradient></defs>
@@ -16135,7 +16159,7 @@ function renderStatsVisual() {
    </div>
   </div>
  </div>
- <div class="ck-c ck-full ck-works"><p class="ck-t"><i class="ck-dot"></i>Films au total<em class="${thisMonth ? 'up' : ''}">${thisMonth ? `+${thisMonth} ce mois-ci` : 'rien ce mois-ci'}</em></p>
+ <div class="ck-c ck-full ck-works"><p class="ck-t"><i class="ck-dot"></i>Titres au total<em class="${thisMonth ? 'up' : ''}">${thisMonth ? `+${thisMonth} ce mois-ci` : 'rien ce mois-ci'}</em></p>
   <div class="ck-worksrow"><div><b class="ck-n" style="font-size:44px">${collection.length}</b><p class="ck-s">${nFilms} film${nFilms > 1 ? 's' : ''} · ${nSeries} série${nSeries > 1 ? 's' : ''} · ${eds.length} édition${eds.length > 1 ? 's' : ''}</p></div>
   <div class="ck-wspark"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="ckwk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgb(var(--rgb-accent))" stop-opacity=".3"/><stop offset="1" stop-color="rgb(var(--rgb-accent))" stop-opacity="0"/></linearGradient></defs><path d="M${spark40} L100 40 L0 40Z" fill="url(#ckwk)"/><path d="M${spark40}" fill="none" stroke="rgb(var(--rgb-accent))" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><p class="ck-axr"><span>il y a 12 mois</span><span>aujourd’hui</span></p></div></div></div>
  <div class="ck-c ck-full ck-fmts"><p class="ck-t"><i class="ck-dot"></i>Formats<em>${eds.length} édition${eds.length > 1 ? 's' : ''}</em></p>
@@ -16204,8 +16228,8 @@ function renderStatsVisual() {
    <text x="22" y="119" class="ck-ax">0 €</text><text x="295" y="119" text-anchor="end" class="ck-ax">${Math.round(sxMax)} €</text>
    ${sc.map(p => `<circle cx="${SX(p.x).toFixed(1)}" cy="${SY(p.y).toFixed(1)}" r="4.5" fill="${colorOf(p.k)}" fill-opacity=".8" data-id='${escapeHtml(JSON.stringify(p.id))}' data-t="${escapeHtml(p.t)} · ${String(p.y.toFixed(1)).replace('.', ',')} · ${Math.round(p.x)} €"/>`).join('')}
   </svg><p class="ck-s ck-scinfo">En haut à gauche : tes meilleures affaires (bien notés, peu chers).</p></div>` : ''}
- </div>`;
- ckWire(box);
+ </div></div>`;
+ ckWire(box); requestAnimationFrame(() => mdv2Ink(box));
  try { ckGradients(box); } catch (e) { console.warn('dégradés stats', e); }
 }
 // Style « dégradés lumineux » : chaque couleur unie des stats devient un dégradé de sa teinte.
